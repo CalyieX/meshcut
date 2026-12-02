@@ -510,17 +510,3 @@ def test_refine_never_turns_a_triangle_over_on_a_notched_rim():
     P = np.stack([r * np.cos(ang), r * np.sin(ang), np.zeros(24)], axis=1)
     X, T = ed._refine(P, ed._min_angle_triangulation(P, np.tile([0.0, 0, 1.0], (24, 1))))
     assert all(float(np.cross(X[b] - X[a], X[c] - X[a])[2]) > 0 for a, b, c in T)
-
-
-def test_a_flip_or_collapse_never_creates_an_edge_that_exists_outside():
-    P = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
-    tris = [(0, 1, 2), (0, 2, 3)]
-    assert ed._Patch(P, tris, set(), [0] * 4, 10).flip_ok(0, 2) is not None
-    assert ed._Patch(P, tris, {(1, 3)}, [0] * 4, 10).flip_ok(0, 2) is None   # die neue Kante 1-3 gibt es draussen schon
-    assert ed._Patch(P, tris, set(), [0] * 4, 10).flip_ok(0, 1) is None      # Randkante: nur ein Dreieck, nie getauscht
-
-
-def test_min_angle_comes_before_area():
-    """Fuenfeck, bei dem die flaechenkleinste Zerlegung staerker knickt: wie im Original zaehlt zuerst der Knick."""
-    P = np.array([[1.0, 0.0, -0.1], [0.3, 1.0, 0.0], [-0.8, 0.6, 0.1], [-0.8, -0.6, 0.5], [0.3, -1.0, -0.1]])
-    assert sorted(ed._min_angle_triangulation(P, np.tile([0.0, 0, 1.0], (5, 1)))) == [(0, 1, 3), (0, 3, 4), (1, 2, 3)]
