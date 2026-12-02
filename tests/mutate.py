@@ -387,7 +387,6 @@ MUTANTS = [
     ('r32 pmp: verbotene Diagonale erlaubt', 'w = np.full(len(j), np.inf)', 'w = w', 'kkmeshcut_edit.py'),
     ('r32 pmp: Nachbarnormalen ignoriert', 'N[i, i + 1] = opp[i]', 'N[i, i + 1] = (0.0, 0.0, 1.0)', 'kkmeshcut_edit.py'),
     ('r32 pmp: Flaeche vor Knick', 'pick = int(np.lexsort((tot, w))[0])', 'pick = int(np.lexsort((w, tot))[0])', 'kkmeshcut_edit.py'),
-    ('r32 pmp: Randkanten nicht gesperrt', 'return a < self.m and b < self.m and (abs(a - b) == 1', 'return False and (abs(a - b) == 1', 'kkmeshcut_edit.py'),
     ('r32 pmp: Aussenkanten ignoriert', 'return a < self.m and b < self.m and (min(a, b), max(a, b)) in self.existing', 'return False', 'kkmeshcut_edit.py'),
     ('r32 pmp: kein Teilen', 'pa.split_long(1.5 * mean)', 'pa.split_long(1000 * mean)', 'kkmeshcut_edit.py'),
     ('r32 pmp: kein Zusammenziehen', 'pa.collapse_short(0.7 * mean)', 'pa.collapse_short(0.0 * mean)', 'kkmeshcut_edit.py'),

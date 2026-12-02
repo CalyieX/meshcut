@@ -1055,7 +1055,8 @@ def _min_angle_triangulation(Pr, opp, bad=None):
 
 
 class _Patch:
-    """Die neuen Dreiecke eines Lochs. Die ersten m Punkte sind der Rand und fest; Randkanten werden nie veraendert (sie gehoeren auch den Nachbarn)."""
+    """Die neuen Dreiecke eines Lochs. Die ersten m Punkte sind der Rand und fest; Randkanten werden nie veraendert (sie gehoeren auch den Nachbarn): sie haben
+    in der Fuellung nur ein Dreieck, und jede Aenderung hier braucht zwei (sides)."""
 
     def __init__(self, Pr, tris, existing, outer, max_free):
         self.m = len(Pr)
@@ -1088,9 +1089,6 @@ class _Patch:
 
     def nb(self, v):
         return {x for ti in self.vt[v] for x in self.T[ti] if x != v}
-
-    def locked_edge(self, a, b):
-        return a < self.m and b < self.m and (abs(a - b) == 1 or abs(a - b) == self.m - 1)
 
     def has_outside(self, a, b):
         return a < self.m and b < self.m and (min(a, b), max(a, b)) in self.existing
@@ -1133,7 +1131,7 @@ class _Patch:
             for a, b in self.edges():
                 if sum(self.alive) - self.m >= self.max_free:
                     return
-                if self.locked_edge(a, b) or self.length(a, b) <= lmax:
+                if self.length(a, b) <= lmax:
                     continue
                 s = self.sides(a, b)
                 if s is None:
@@ -1155,7 +1153,7 @@ class _Patch:
         for _ in range(10):
             changed = False
             for a, b in self.edges():
-                if not (self.alive[a] and self.alive[b]) or self.locked_edge(a, b) or self.length(a, b) >= lmin:
+                if not (self.alive[a] and self.alive[b]) or self.length(a, b) >= lmin:
                     continue
                 if b >= self.m:
                     u, v = a, b                                   # v (frei) wandert nach u
@@ -1187,13 +1185,11 @@ class _Patch:
                 return
 
     def flip_ok(self, a, b):
-        if self.locked_edge(a, b):
-            return None
         s = self.sides(a, b)
         if s is None:
             return None
         c, d = s[0][1], s[1][1]
-        if c == d or d in self.nb(c) or self.has_outside(c, d) or self.locked_edge(c, d):
+        if c == d or d in self.nb(c) or self.has_outside(c, d):
             return None
         if not self.keeps_facing([(a, d, c), (b, c, d)], [self.T[s[0][0]], self.T[s[1][0]]]):
             return None
