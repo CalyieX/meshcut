@@ -19,3 +19,6 @@
 `python bench/real_bench.py --set held`: armadillo, beast, beetle-alt, horse, max-planck, ogre; Flecken 1/3/6 %, Startwerte ab 5000.
 Nie zur Entwicklung benutzt: je einmal mit 0.3.1 (Ausgangswert) und einmal mit dem fertigen Umbau.
 Erfolg: mehr „ok und gut“ auf gekrümmten Flecken als 0.3.1, 0 verschwiegene Fehler, Entwicklungsmenge nicht schlechter. Schwellen bleiben unverändert.
+
+Nachtrag vor dem Ansehen der ersten Ergebnisse: Zweite Messgröße ist der Anteil „gut“ auf gekrümmten Flecken **unabhängig vom Urteil** (reine Füllqualität).
+Grund: die eingefrorene Urteilsregel „Loch ab 2 % in gewölbter Umgebung“ meldet große Löcher immer „unsicher“ und deckelt damit die erste Größe.
