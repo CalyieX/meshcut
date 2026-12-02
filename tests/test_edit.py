@@ -1978,7 +1978,8 @@ def test_a_volume_change_over_two_percent_is_always_reported_with_the_number(tmp
     """Spock R18: schraege Kappen auf Ellipsoiden wurden mit -56 Prozent Volumen gefuellt, ohne dass der Bericht es erwaehnte."""
     p, v0 = _scaled_sphere_obj(tmp_path, (1, 0.6, 0.3), 0.2)
     r = mc.remove(p, name="red", out=tmp_path / "o.obj")
-    assert "Das Volumen aendert sich um " in r["text"] and " %" in r["text"]
+    assert "Das Volumen aendert sich um -" in r["text"]
+
 
 def test_a_volume_change_under_two_percent_is_not_noise(tmp_path):
     p, v0 = _scaled_sphere_obj(tmp_path, (1, 1, 1), 0.9)

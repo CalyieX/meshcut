@@ -24,8 +24,3 @@ liess aber 7 verschwiegene Fehler stehen (REAL_RESULTS_glaettung_v1.md). Deshalb
 (Rand + erster Ring) um mehr als 2 % des Durchmessers von der Randebene abweicht und das nicht mit einer belegten Kugel-/Paraboloidflaeche gefuellt wurde, ist 'unsicher'.
 Kalibriert an alligator, beetle, cheburashka, cow, fandisk, homer (Schwellen 0,02/0,02 liegen zwischen den guten und den verschwiegenen Faellen dort);
 geprueft an den uebrigen fuenf (rocker-arm, spot, suzanne, teapot, woody), die dabei nicht angepasst wurden. Ergebnis steht in REAL_RESULTS.md.
-
-## Nachtrag 02.12.2026, nach dem Umbau des Fuellers auf das pmp-Verfahren (aus der Entwicklungsmenge abgeleitet)
-Befund: 1 verschwiegener Fehler (teapot 6 %): die Glaettung zieht die Randkruemmung in eine eigentlich flachere Mitte.
-Regel MID_SPREAD: liegen die ungeglaettete und die geglaettete Fuellung quer zur Flaeche mehr als 2 % der Netzdiagonale auseinander (dieselbe 2 %, die als Qualitaetsschwelle gilt), ist das Urteil 'unsicher'.
-Auf der Entwicklungsmenge trifft sie unter den 'ok'-Faellen nur teapot 6 % (3,5 %; alle anderen 'ok' unter 1 %). Die blinde Menge (--set held) war dabei nicht bekannt.

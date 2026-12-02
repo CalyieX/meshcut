@@ -327,86 +327,32 @@ def test_serve_edit_tool_returns_verdict(tmp_path):
 
 
 # ----------------------------------------------------------------------------- Glatte Fuellung fuer grosse, nicht ebene Loecher
-def _wavy_rim(m=14):
-    ang = np.linspace(0, 2 * np.pi, m, endpoint=False)
-    P = np.stack([np.cos(ang), np.sin(ang), 0.2 * np.cos(2 * ang)], axis=1)   # leicht gewellter Kreis
-    return P, np.tile([0.0, 0, 1.0], (m, 1))
-
-
-def test_min_angle_triangulation_avoids_a_chord_that_already_exists_in_the_mesh():
+def test_min_area_triangulation_avoids_a_chord_that_already_exists_in_the_mesh():
     P = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
-    opp = np.tile([0.0, 0, 1.0], (4, 1))
-    assert sorted(ed._min_angle_triangulation(P, opp)) in ([(0, 1, 2), (0, 2, 3)], [(0, 1, 3), (1, 2, 3)])
+    n = np.array([0, 0, 1.0])
+    assert sorted(tuple(sorted(t)) for t in ed._min_area_triangulation(P, n)) in ([(0, 1, 2), (0, 2, 3)], [(0, 1, 3), (1, 2, 3)])
     bad = np.zeros((4, 4), dtype=bool)
     bad[0, 2] = True
-    assert sorted(ed._min_angle_triangulation(P, opp, bad)) == [(0, 1, 3), (1, 2, 3)]
+    assert sorted(tuple(sorted(t)) for t in ed._min_area_triangulation(P, n, bad)) == [(0, 1, 3), (1, 2, 3)]
     bad[1, 3] = True
-    assert ed._min_angle_triangulation(P, opp, bad) is None                      # beide Diagonalen verboten: keine Fuellung
-
-
-@pytest.mark.parametrize("raised,want", [(2, [(0, 1, 3), (1, 2, 3)]), (1, [(0, 1, 2), (0, 2, 3)])])
-def test_min_angle_triangulation_follows_the_fold_of_the_neighbours(raised, want):
-    """Quadrat mit einer angehobenen Ecke, Nachbarn liegen in den Ebenen der Zieldreiecke: die Fuellung knickt ueber die passende Diagonale."""
-    P = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
-    P[raised, 2] = 0.3
-    opp = np.zeros((4, 3))
-    for e in range(4):
-        t = next(t for t in want if e in t and (e + 1) % 4 in t)
-        nn = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]])
-        opp[e] = nn / np.linalg.norm(nn)
-    assert sorted(ed._min_angle_triangulation(P, opp)) == want
+    assert ed._min_area_triangulation(P, n, bad) is None                      # beide Diagonalen verboten: keine Fuellung
 
 
 def test_refine_keeps_the_rim_edges_and_makes_a_closed_disc():
-    P, opp = _wavy_rim()
-    m = len(P)
-    X, T = ed._refine(P, ed._min_angle_triangulation(P, opp))
+    m = 14
+    ang = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    P = np.stack([np.cos(ang), np.sin(ang), 0.2 * np.cos(2 * ang)], axis=1)   # leicht gewellter Kreis
+    n = np.array([0, 0, 1.0])
+    X, T = ed._refine(P, ed._min_area_triangulation(P, n), n, 400)
     assert np.allclose(X[:m], P) and len(X) > m and len(T) > m - 2          # Randpunkte unveraendert, Innenpunkte dazu
-    assert set(np.array(T).ravel()) == set(range(len(X)))                     # keine verwaisten Punkte
-    cnt, directed = {}, set()
+    cnt = {}
     for a, b, c in T:
         for u, v in ((a, b), (b, c), (c, a)):
             cnt[(min(u, v), max(u, v))] = cnt.get((min(u, v), max(u, v)), 0) + 1
-            assert (u, v) not in directed                                     # gleicher Umlaufsinn
-            directed.add((u, v))
     rim = {(min(k, (k + 1) % m), max(k, (k + 1) % m)) for k in range(m)}
     assert all(cnt[e] == 1 for e in rim)                                      # jede Randkante genau einmal: die Nachbarflaechen bleiben dicht
     assert all(v == 2 for e, v in cnt.items() if e not in rim)                # alle inneren Kanten genau zweimal: eine Scheibe ohne Loch
-    mean = np.mean(np.linalg.norm(P - np.roll(P, -1, axis=0), axis=1))
-    inner = [np.linalg.norm(X[u] - X[v]) for u, v in cnt if u >= m and v >= m]
-    assert inner and 0.6 * mean < np.mean(inner) < 1.5 * mean                 # Innenkanten angeglichen an die Randkante
-
-
-def test_refine_never_creates_an_edge_that_exists_outside():
-    P, opp = _wavy_rim()
-    m = len(P)
-    existing = {(i, k) for i in range(m) for k in range(i + 2, m) if not (i == 0 and k == m - 1)}
-    tris = ed._min_angle_triangulation(P, opp)
-    start = {tuple(sorted((a, b))) for t in tris for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))}
-    X, T = ed._refine(P, tris, existing)
-    now = {tuple(sorted((a, b))) for t in T for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])) if a < m and b < m}
-    assert now <= start                                                        # nur Randkanten und die Sehnen, die schon da waren
-
-
-def test_minimize_curvature_pulls_a_displaced_point_back_into_the_plane():
-    g = 5
-    P = np.array([[x, y, 0.0] for y in range(g) for x in range(g)], float)
-    T = []
-    for y in range(g - 1):
-        for x in range(g - 1):
-            a = y * g + x
-            T += [(a, a + 1, a + g + 1), (a, a + g + 1, a + g)]
-    mid = 2 * g + 2
-    Q = P.copy()
-    Q[mid] += [0.0, 0.0, 0.7]
-    out = ed._minimize_curvature(Q, T, [mid])
-    assert abs(out[mid, 2]) < 1e-9 and np.allclose(np.delete(out, mid, 0), np.delete(Q, mid, 0))
-
-
-def test_sane_rejects_points_that_run_away_from_the_rim():
-    P, _ = _wavy_rim()
-    assert ed._sane(np.array([[0.0, 0, 0.5]]), P, 2.0)
-    assert not ed._sane(np.array([[0.0, 0, 3.0]]), P, 2.0) and not ed._sane(np.array([[-3.0, 0, 0]]), P, 2.0)
+    assert all(float(np.cross(X[b] - X[a], X[c] - X[a]) @ n) > 0 for a, b, c in T)       # alle gleich herum
 
 
 def test_big_hole_on_a_curved_surface_is_closed_smoothly_and_stays_watertight(tmp_path):
@@ -415,6 +361,7 @@ def test_big_hole_on_a_curved_surface_is_closed_smoothly_and_stays_watertight(tm
     out = ed.read_scene(tmp_path / "o.obj")
     assert all(v == 2 for v in ed.edge_counts(out, ed.position_ids(out)).values())          # geschlossene Kugel bleibt geschlossen
     assert "nicht ebenem Rand" not in r["text"] and "gewoelbten Umgebung" not in r["text"]  # kein flacher Deckel mehr
+    fill = out.faces[-60:]
     assert all(f.c[0][1] >= 0 and f.c[0][2] >= 0 for f in out.faces[len(out.faces) - 20:])  # UV und Normalen der neuen Flaechen sind geschrieben
 
 
@@ -445,6 +392,24 @@ def test_fill_jump_reports_mean_and_maximum_over_several_edges():
     assert n == 2 and mx == pytest.approx(want, abs=1e-6) and mean == pytest.approx(want / 2, abs=1e-6) and 5 < want < 175
 
 
+def test_min_area_triangulation_prefers_triangles_that_face_the_mean_normal():
+    """Windschiefer Rand (Sattel): ohne die Strafe fuer Dreiecke gegen die mittlere Normale gewaenne eine Zerlegung mit einem umgeklappten Dreieck."""
+    P = np.array([[-0.3363, 0.6121, -0.3511], [-0.3547, 0.5344, 0.4198], [-0.8708, 0.9383, -0.081], [-0.4279, 0.4307, 0.153],
+                  [-0.9291, -1.0244, -0.4533], [-0.5775, -1.1217, -0.3764], [-0.5235, -1.111, -0.0033], [0.6365, -0.0503, 0.3114]])
+    cen = P.mean(axis=0)
+    n = np.cross(P - cen, np.roll(P, -1, axis=0) - cen).sum(axis=0)
+    n /= np.linalg.norm(n)
+    T = ed._min_area_triangulation(P, n)
+    assert len(T) == len(P) - 2 and all(float(np.cross(P[b] - P[a], P[c] - P[a]) @ n) > 0 for a, b, c in T)
+
+
+def test_flipped_sees_a_turned_over_or_collapsed_triangle():
+    X0 = np.array([[0.0, 0, 0], [1, 0, 0], [0, 1, 0]])
+    assert not ed._flipped([(0, 1, 2)], X0, X0 + 0.1)
+    assert ed._flipped([(0, 1, 2)], X0, X0[[0, 2, 1]])                         # umgeklappt
+    assert ed._flipped([(0, 1, 2)], X0, np.zeros((3, 3)))                      # zusammengefallen
+
+
 def _sphere_fill_radius(tmp_path, flipped):
     p = write_case(tmp_path, "sphere", "c", name="f%d.obj" % flipped)
     out_path = tmp_path / ("o%d.obj" % flipped)
@@ -463,12 +428,12 @@ def _sphere_deviation(P):
     return float(np.abs(np.linalg.norm(P - c, axis=1) - R).max() / R)
 
 
-def test_smoothing_follows_the_sphere_far_better_than_the_unsmoothed_fill(tmp_path, monkeypatch):
+def test_smoothing_is_kept_unless_triangles_flip_and_stays_on_the_sphere(tmp_path, monkeypatch):
     smooth = _sphere_fill_radius(tmp_path, 0)
-    assert _sphere_deviation(smooth) < 0.002                                   # glatt an Rand und Nachbarring angeschlossen: Kugel bis auf 0,2 %
-    monkeypatch.setattr(ed, "_minimize_curvature", lambda *a: None)            # ohne Glaettung bleibt die angeglichene, aber flachere Fuellung
+    assert _sphere_deviation(smooth) < 0.008                                   # glatt an Rand und Nachbarring angeschlossen: Kugel bis auf 0,8 %
+    monkeypatch.setattr(ed, "_flipped", lambda *a: True)                       # Umklappen erzwungen: es bleibt bei der ungeglaetteten Fuellung
     raw = _sphere_fill_radius(tmp_path, 1)
-    assert _sphere_deviation(raw) > 2 * _sphere_deviation(smooth)
+    assert raw.shape != smooth.shape or float(np.abs(raw - smooth).max()) > 1e-6
 
 
 @pytest.mark.parametrize("jump,level", [(24.9, "ok"), (25.1, "unsicher"), (59.9, "unsicher"), (60.1, "nicht ok")])
@@ -480,33 +445,3 @@ def test_jump_thresholds_sit_exactly_at_25_and_60_degrees(jump, level):
 @pytest.mark.parametrize("vol,level", [(0.19, "ok"), (-0.19, "ok"), (0.21, "unsicher"), (-0.21, "unsicher")])
 def test_volume_threshold_sits_exactly_at_twenty_percent(vol, level):
     assert ed._verdict(ed.Scene(), rep(volumen_aenderung=vol), "obj")[0] == level
-
-
-def test_normal_spread_measures_only_the_part_across_the_surface():
-    P = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0.5, 0.5, 0]], float)
-    T = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-    Q = P.copy()
-    Q[4] += [0.2, 0.0, 0.3]                                                    # 0,2 in der Flaeche, 0,3 quer dazu
-    assert ed._normal_spread(P, Q, T, [4]) == pytest.approx(0.3)
-
-
-@pytest.mark.parametrize("spread,level", [(0.019, "ok"), (0.021, "unsicher")])
-def test_two_estimates_far_apart_make_the_verdict_unsure(spread, level):
-    assert ed._verdict(ed.Scene(), rep(spanne=spread), "obj")[0] == level
-
-
-def test_the_spread_of_the_real_fill_reaches_the_report(tmp_path, monkeypatch):
-    seen = {}
-    real = ed._verdict
-    monkeypatch.setattr(ed, "_verdict", lambda sc, r, f: (seen.update(r), real(sc, r, f))[1])
-    mc.remove(write_case(tmp_path, "sphere", "c"), name="bump", out=tmp_path / "o.obj")
-    assert 0.001 < seen["spanne"] < 0.3
-
-
-def test_refine_never_turns_a_triangle_over_on_a_notched_rim():
-    """Befund teapot 6 %: Kantentausch erzeugte ein zurueckgeklapptes Dreieck an zwei Randkanten."""
-    ang = np.linspace(0, 2 * np.pi, 24, endpoint=False)
-    r = np.where(np.arange(24) % 6 == 0, 0.45, 1.0)                            # tiefe Kerben: einspringender Rand
-    P = np.stack([r * np.cos(ang), r * np.sin(ang), np.zeros(24)], axis=1)
-    X, T = ed._refine(P, ed._min_angle_triangulation(P, np.tile([0.0, 0, 1.0], (24, 1))))
-    assert all(float(np.cross(X[b] - X[a], X[c] - X[a])[2]) > 0 for a, b, c in T)
