@@ -31,6 +31,7 @@ import kkmeshcut_edit as ed  # noqa: E402
 
 BASE = "https://raw.githubusercontent.com/alecjacobson/common-3d-test-models/master/data/"
 MODELS = ["alligator", "beetle", "cheburashka", "cow", "fandisk", "homer", "rocker-arm", "spot", "suzanne", "teapot", "woody"]
+HELD = ["armadillo", "beast", "beetle-alt", "horse", "max-planck", "ogre"]      # blinde Pruefmenge, nie zur Entwicklung benutzt (specs/00-research.md)
 FRACTIONS = (0.01, 0.03, 0.06)
 TH_DEV, TH_NORMAL_DEG, TARGET_OK = 0.02, 30.0, 0.85
 
@@ -146,15 +147,17 @@ def run_case(name, src, frac, work, idx):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=str(Path(tempfile.gettempdir()) / "meshcut_fremd"))
+    ap.add_argument("--set", choices=("dev", "held"), default="dev", help="held: blinde Pruefmenge mit eigenen Startwerten")
     ap.add_argument("--write", action="store_true", help="Ergebnis nach bench/REAL_RESULTS.md schreiben")
     a = ap.parse_args()
     rows = []
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
-        for mi, name in enumerate(MODELS):
+        names, seed0 = (HELD, 5000) if a.set == "held" else (MODELS, 0)
+        for mi, name in enumerate(names):
             src = fetch(name, a.cache)
             for fi, frac in enumerate(FRACTIONS):
-                row = run_case(name, src, frac, work, mi * 10 + fi)
+                row = run_case(name, src, frac, work, seed0 + mi * 10 + fi)
                 rows.append(row)
                 print("%-12s %4.0f%%  %-9s dev %-7s n %-6s %s" % (name, 100 * frac, row["verdict"], row.get("abweichung", "-"), row.get("normale_grad", "-"),
                                                                   ("verschwiegen!" if row["verschwiegen"] else (row["grund"] or ""))[:90]), flush=True)
@@ -174,7 +177,7 @@ def main():
             "  davon 'ok' gemeldet insgesamt: %d; unsicher/nicht ok/abgelehnt: %d\n"
             "  verschwiegene Fehler ('ok', aber nicht gut): %d\n"
             "  bestanden (gut oder gemeldet): %d von %d = %.0f %% (Intervall %.0f-%.0f %%)\n"
-            % (n, len(MODELS), len(FRACTIONS), ok_good, n, 100 * ok_good / n, 100 * lo, 100 * hi, 100 * TARGET_OK, cg, len(curved), 100 * cg / max(1, len(curved)), 100 * clo, 100 * chi, ok, n - ok, len(hidden), passed, n, 100 * passed / n,
+            % (n, len(names), len(FRACTIONS), ok_good, n, 100 * ok_good / n, 100 * lo, 100 * hi, 100 * TARGET_OK, cg, len(curved), 100 * cg / max(1, len(curved)), 100 * clo, 100 * chi, ok, n - ok, len(hidden), passed, n, 100 * passed / n,
                100 * plo, 100 * phi_))
     print("\n" + text)
     if a.write:
@@ -183,8 +186,8 @@ def main():
         for r in rows:
             lines.append("| %s | %.0f %% | %s | %s | %s | %s | %s | %s |" % (r["modell"], 100 * r["anteil"], r["dreiecke"], r["verdict"], r.get("abweichung", "-"),
                                                                        r.get("normale_grad", "-"), {True: "ja", False: "nein", None: "-"}[r["gut"]], (r["grund"] or "")[:110]))
-        (Path(__file__).resolve().parent / "REAL_RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        (Path(__file__).resolve().parent / "real_results.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+        (Path(__file__).resolve().parent / ("REAL_RESULTS%s.md" % ("_held" if a.set == "held" else ""))).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (Path(__file__).resolve().parent / ("real_results%s.json" % ("_held" if a.set == "held" else ""))).write_text(json.dumps(rows, indent=1), encoding="utf-8")
     return 1 if hidden else 0
 
 
