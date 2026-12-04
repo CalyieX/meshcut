@@ -38,10 +38,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, engine: webkit }      # die Engine von Safari, auch auf dem iPhone
+          - { os: ubuntu-24.04, engine: webkit }      # die Engine von Safari, auch auf dem iPhone (unter Linux: macOS-arm64-Runner wurden im Dez. 2026 mehrfach nicht zugeteilt)
           - { os: ubuntu-24.04, engine: chromium }
           - { os: ubuntu-24.04, engine: firefox }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
