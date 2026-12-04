@@ -1,6 +1,6 @@
 # meshcut – Stand
 
-Stand: 03.12.2026 (Betreuungs-Sitzung)
+Stand: 04.12.2026 (Betreuungs-Sitzung)
 
 ## Version
 | lokal (`pyproject.toml`) | GitHub-Tag | PyPI (`kk-meshcut`) |
@@ -15,6 +15,7 @@ CI: der rote `tests`-Lauf vom 02.12. war ein macOS-Runner, der nach 32 min abgeb
 - `regions` (Bild + JSON, Nummern), `tools` (Schema aus dem Parser), Prüfzeile nach `remove`/`swap`, Urteil `ok/unsicher/nicht ok` mit vorab eingefrorenen Schwellen (`bench/OK_SCHWELLEN.md`), Ein-Satz-Befehl `edit`. Der Punkt „meshcut zieht pixelcut-Harness nach“ ist damit erledigt.
 
 ## Offen (wichtigstes zuerst)
+0. **M1-Diagnose 04.12.2026** (`specs/02-m1-diagnose.md`): die zwei verschwiegenen Fehler des pmp-Füllers (horse/ogre 1 %) sind kein Anschlussproblem (Rand 1-3°), sondern Detail unter dem Loch (Originalnormalen streuen 62-73°), das keine glatte Füllung kennen kann -> zuerst das Urteil („unsicher“ bei gewellter Umgebung), dann pmp-Füller erneut auf neuer blinder Menge (Vorschlag dort). Paketcode unverändert, kein Release.
 1. **Lochfüller auf gekrümmten Flächen.** Blinde Menge: nur 4 von 18 Fällen „ok und gut“ (0.3.1). Der pmp-Port (Zweig `fueller-pmp`) war auf der Entwicklungsmenge besser, auf der blinden Menge aber mit 2 verschwiegenen Fehlern (horse, ogre: Normalen 40°/61°) → nicht freigegeben. Nächster Versuch: Ursache der zwei Fälle belegen, Umklapp-/Normalenprüfung je Schritt, dann NEUE vorab eingefrorene blinde Menge (`specs/01-ergebnis.md`).
 2. `split`/`join`/`segment` führen UV, Farben, Materialien nicht mit (nur `regions`/`remove`/`swap` in OBJ).
 3. STL/PLY/3MF/GLB werden bei Bearbeitung nur mit Geometrie geschrieben (Materialien/UV gehen verloren).
