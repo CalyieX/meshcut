@@ -152,6 +152,14 @@ def sequence_hash(V, F, precision="float64"):
     return h.hexdigest()
 
 
+def _volume_about(V, F, c):
+    """Vorzeichenbehaftetes Volumen relativ zum Punkt c (bei offenen Netzen haengt es von c ab; bei geschlossenen nicht)."""
+    if len(F) == 0:
+        return 0.0
+    P = np.asarray(V, np.float64)[np.asarray(F, np.int64)] - c
+    return float(np.einsum("ij,ij->i", P[:, 0], np.cross(P[:, 1], P[:, 2])).sum() / 6.0)
+
+
 def volume_area(V, F):
     """Vorzeichenbehaftetes Volumen und Flaeche (relativ zum Schwerpunkt der Eckpunkte, das haelt die Rundung klein)."""
     if len(F) == 0:
@@ -738,6 +746,39 @@ def _alias_flat_edges(V, Fc, Sc, emap, nV):
             emap[key] = b
 
 
+def _open_edge_keys(F, nV):
+    """Ungerichtete Kanten, die im ganzen Netz nur einmal vorkommen (Loecher der Eingabe), als Schluessel lo*nV+hi."""
+    a, b = directed_edges(F)
+    k = np.minimum(a, b) * nV + np.maximum(a, b)
+    u, c = np.unique(k, return_counts=True)
+    return u[c == 1]
+
+
+def _cut_loop_edges(ba, bb, onp, mode, nV, lab, report):
+    """Offenes Netz (Schritt 2, M1 aus dem Vorbildbericht): von den Randkanten eines Teils gehoeren nur die neuen Kanten auf der Ebene zum Schnitt;
+    die uebrigen sind Loecher der Eingabe und bleiben offen. Die Schnittkanten muessen geschlossene Schleifen bilden (jede Ecke gleich oft
+    hinein wie hinaus, keine Ecke auf einem Loch der Eingabe) - sonst trifft der Schnitt ein Loch: 'strict' bricht ab, 'auto' laesst dieses Teil
+    ohne Deckel und meldet es. Rueckgabe: (ba, bb) der Schnittkanten oder (None, None)."""
+    pre = report["pre_open"]
+    lo, hi = np.minimum(ba, bb), np.maximum(ba, bb)
+    on = onp[ba] & onp[bb] & ~np.isin(lo * nV + hi, pre)          # neu und auf der Ebene
+    ca, cb = ba[on], bb[on]
+    ra, rb = ba[~on], bb[~on]
+    if not len(ca):                                              # dieses Teil beruehrt die Ebene nicht mit einer Schnittkante: nichts zu deckeln
+        return None, None
+    out_deg = np.bincount(ca, minlength=len(onp))
+    in_deg = np.bincount(cb, minlength=len(onp))
+    touch = np.intersect1d(np.r_[ca, cb], np.r_[ra, rb])
+    if (out_deg != in_deg).any() or len(touch):
+        if mode == "auto":
+            report["open_cuts"] = report.get("open_cuts", 0) + 1
+            return None, None
+        raise MeshcutError("Der Schnitt trifft ein Loch im Netz: die Schnittkante laeuft in eine offene Kante hinein und laesst sich nicht deckeln. "
+                           "Ebene verschieben, das Loch vorher schliessen (meshcut remove/fill) oder mit --cap auto dieses Teil ohne Deckel lassen.")
+    report["open_parts"] = report.get("open_parts", 0) + (1 if len(ra) else 0)
+    return ca, cb
+
+
 def _cut_once(st, plane, cap, report, snap):
     V, F = st.V, st.F
     s = plane.signed(V)
@@ -841,7 +882,11 @@ def _cut_once(st, plane, cap, report, snap):
             if not bnd.any():
                 continue
             ba, bb = a[bnd], b[bnd]
-            if not (onp[ba] & onp[bb]).all():
+            if report.get("open_input"):                            # Netz mit Loechern: auch ein Lochrand, der ganz auf der Ebene liegt, ist kein Schnitt
+                ba, bb = _cut_loop_edges(ba, bb, onp, report["open_input"], nV, lab, report)
+                if ba is None:
+                    continue
+            elif not (onp[ba] & onp[bb]).all():
                 raise MeshcutError("Das Netz ist nicht geschlossen: der Schnitt trifft eine offene Kante (--no-cap schneidet ohne Deckel).")
             tris, emerg = cap_triangles(list(zip(ba.tolist(), bb.tolist())), V2, plane.n, flip=True)
             report["cap_emergencies"] += emerg
@@ -895,7 +940,7 @@ def _build_parts(V, F, src, kind, label, table=None, compress=False):
 
 def check_cuttable(mesh, flip=False):
     er = edge_report(mesh.F, len(mesh.V))
-    if not er["watertight"]:
+    if er["bad"]:                                                # offene Kanten (Loecher) sind erlaubt: je Schnitt wird geprueft, ob er geschlossen ist
         fail("Das Netz ist nicht wasserdicht (%d offene, %d mehrfach/falsch orientierte Kanten) - ein Deckel ist nicht moeglich. "
              "Mit --no-cap ohne Deckel schneiden." % (er["open"], er["bad"]))
     vol, _ = volume_area(mesh.V, mesh.F)
@@ -929,10 +974,15 @@ def split_planes(mesh, planes, cap=True, table=None, mode="plane", snap=1e-12):
     st = _State(mesh.V.copy(), mesh.F.copy(), np.arange(len(mesh.F), dtype=np.int64),
                 np.zeros(len(mesh.F), np.int8), np.zeros(len(mesh.F), np.int64))
     report = {"cap_emergencies": 0}
+    if cap and not edge_report(mesh.F, len(mesh.V))["watertight"]:    # offenes Netz: Deckel nur, wo der Schnitt eine geschlossene Schleife ist
+        report["open_input"] = "auto" if cap == "auto" else "strict"
     for k, p in enumerate(planes):
         if p.weight is None:
             p.weight = 1 << k
+        if report.get("open_input"):
+            report["pre_open"] = _open_edge_keys(st.F, len(st.V))
         st = _cut_once(st, p, cap, report, snap)
+    report.pop("pre_open", None)
     parts = _build_parts(st.V, st.F, st.src, st.kind, st.label, table, compress=(mode == "plane"))
     if len(parts) > MAX_PARTS:
         fail("Das ergibt %d Teile - mehr als %d sind nicht erlaubt." % (len(parts), MAX_PARTS))
@@ -1844,6 +1894,10 @@ def make_sidecar(res, fmt, stats, files):
                        "hash": triangle_hash(p.V, p.F, precision), "src": enc_array(p.src.astype(np.int64))} for i, p in enumerate(res.parts)]}
     if res.names:
         side["names"] = {str(k): v for k, v in sorted(res.names.items())}
+    if res.report.get("open_input"):                                  # nur bei Netzen mit Loechern: geschlossene Netze behalten dieselbe Begleitdatei wie 0.3.1
+        side["source"]["open_edges"] = int(edge_report(src.F, len(src.V))["open"])
+        side["source"]["open_cuts"] = int(res.report.get("open_cuts", 0))
+        side["source"]["volume_origin"] = _volume_about(src.V, src.F, np.zeros(3))      # offenes Netz: Volumen haengt vom Bezugspunkt ab, darum fester Punkt
     return side
 
 
@@ -2206,9 +2260,24 @@ def verify_folder(folder, source=None):
     else:
         has_cap = any(m["cap_faces"] for m in side["parts"])
         skipped = "" if has_cap else "ohne Deckel nicht geprueft: "
-        add("wasserdicht", all_tight or not has_cap, "jedes Teil wasserdicht" if all_tight else skipped + "; ".join(notes))
-        add("euler", all_even or not has_cap, "Euler-Zahl je Teil gerade" if all_even else skipped + "; ".join(notes))
-        if has_cap:
+        src_open = side["source"].get("open_edges", 0) if isinstance(side["source"].get("open_edges", 0), int) else -1
+        if src_open and has_cap:                                          # Netz mit Loechern: offen bleiben darf genau, was die Eingabe offen hatte
+            part_open = sum(mesh_stats(V, F, prec)["open_edges"] for _, V, F in parts)
+            cuts_open = side["source"].get("open_cuts", 0)
+            add("wasserdicht", part_open == src_open and not cuts_open,
+                "Schnitte gedeckelt, offen sind nur die %d Kanten der Loecher der Eingabe" % src_open if part_open == src_open and not cuts_open
+                else "%d offene Kanten in den Teilen, die Eingabe hatte %d%s" % (part_open, src_open, " (%d Schnitte ohne Deckel, --cap auto)" % cuts_open if cuts_open else ""))
+            add("euler", True, "Euler-Zahl bei Teilen mit Loechern nicht geprueft")
+        else:
+            add("wasserdicht", all_tight or not has_cap, "jedes Teil wasserdicht" if all_tight else skipped + "; ".join(notes))
+            add("euler", all_even or not has_cap, "Euler-Zahl je Teil gerade" if all_even else skipped + "; ".join(notes))
+        if has_cap and src_open and isinstance(side["source"].get("volume_origin"), float):
+            vo = sum(_volume_about(V, F, np.zeros(3)) for _, V, F in parts)
+            so = side["source"]["volume_origin"]
+            mag = float(np.abs(np.concatenate([V for _, V, _ in parts])).max()) if parts else 0.0
+            add("volumen", abs(vo - so) <= rel_v * max(abs(so), mag * mag * mag * 1e-6, diag * sa * 1e-6, 1e-300),
+                "Summe der Teile %.12g, Original %.12g (bezogen auf den Ursprung, Netz mit Loechern)" % (vo, so))
+        elif has_cap:
             add("volumen", abs(vol_sum - sv) <= rel_v * max(abs(sv), diag * sa * 1e-6, 1e-300),
                 "Summe der Teile %.12g, Original %.12g" % (vol_sum, sv))
         add("flaeche", abs(area_sum - sa) <= rel_a * max(sa, 1e-300), "Flaeche ohne Deckel %.9g, Original %.9g" % (area_sum, sa))
@@ -2290,7 +2359,7 @@ def cmd_split(a):
     if sum(modes) != 1:
         fail("Genau eine Art zu zerlegen angeben: --plane, --grid, --max, --wedges oder --labels.")
     lo, hi = mesh.V.min(axis=0), mesh.V.max(axis=0)
-    cap = not a.no_cap
+    cap = False if a.no_cap else ("auto" if a.cap == "auto" else True)
     if a.labels:
         res = split_labels(mesh, read_label_file(a.labels))
         if a.no_cap:
@@ -2355,10 +2424,18 @@ def cmd_split(a):
             step32 = float(np.finfo(np.float32).eps) * float(np.abs(mesh.V).max())
             if ext32 > 0 and step32 / ext32 > 1e-4:
                 say("Hinweis: Die Zahlen in %s sind hier nur auf etwa %.3g genau (Entfernung vom Ursprung); Schnittflaechen und Summen weichen darum messbar ab (verify toleriert das bis zu dieser Genauigkeit). Zum Ursprung verschieben oder --format obj/ply/3mf nehmen." % (a.format, step32))
+        holes_in = res.report.get("open_input")
+        if holes_in:
+            say("Hinweis: Das Netz hat Loecher (%d offene Kanten). Jeder Schnitt, der eine geschlossene Schleife bildet, ist gedeckelt; die Loecher der Eingabe bleiben offen." % edge_report(mesh.F, len(mesh.V))["open"])
+        if res.report.get("open_cuts"):
+            say("Hinweis: %d Schnitt(e) treffen ein Loch und bleiben ohne Deckel (--cap auto): diese Teile sind an der Schnittflaeche offen." % res.report["open_cuts"])
         for p in res.parts:
             er = edge_report(p.F, len(p.V))
             if cap and not er["watertight"]:
-                say("Hinweis: Teil %d ist nicht wasserdicht (%d offene, %d falsch orientierte Kanten) - die Ebene beruehrt das Netz vermutlich an einer Kante oder Flaeche." % (p.id, er["open"], er["bad"]))
+                if holes_in:
+                    say("Hinweis: Teil %d ist offen (%d offene Kanten): Loch der Eingabe%s." % (p.id, er["open"], " oder ungedeckelter Schnitt" if res.report.get("open_cuts") else ""))
+                else:
+                    say("Hinweis: Teil %d ist nicht wasserdicht (%d offene, %d falsch orientierte Kanten) - die Ebene beruehrt das Netz vermutlich an einer Kante oder Flaeche." % (p.id, er["open"], er["bad"]))
         if res.report["cap_emergencies"]:
             say("Hinweis: %d Deckel-Dreiecke mussten im Notverfahren gebildet werden - bitte mit `verify` pruefen." % res.report["cap_emergencies"])
     side = write_split(res, a.outdir, a.format, inputs=[a.input])
@@ -2489,7 +2566,8 @@ def build_parser(parser_class=argparse.ArgumentParser):
     s.add_argument("--center", default="auto", help="Lage der Achse: zwei Zahlen quer zur Achse oder 'auto' (Mitte des Netzes)")
     s.add_argument("--labels", help="Zuordnungskarte (.npy/.json/.csv): ein Teilnummer pro Dreieck, Geometrie bleibt unveraendert")
     s.add_argument("--format", choices=FORMATS, default="stl", help="Dateiformat der Teile (3mf und glb: alle Teile in einer Datei)")
-    s.add_argument("--no-cap", action="store_true", help="ohne Deckel schneiden (fuer offene Netze)")
+    s.add_argument("--no-cap", action="store_true", help="ohne Deckel schneiden")
+    s.add_argument("--cap", choices=("on", "auto"), default="on", help="Netz mit Loechern: on = Schnitt, der ein Loch trifft, bricht ab; auto = dieses Teil bleibt ohne Deckel und wird gemeldet")
     s.add_argument("--snap", type=float, default=1e-12, help="Eckpunkte naeher als dieser Anteil der Koordinatengroesse an der Ebene gelten als auf der Ebene (Rundungsrauschen); 0 = exakter Vorzeichentest")
     s.add_argument("--flip", action="store_true", help="Umlaufsinn der Dreiecke umdrehen (Netz ist nach innen orientiert)")
     s.add_argument("--verify", action="store_true", help="danach die gespeicherten Dateien einlesen und den Rundlauf pruefen")

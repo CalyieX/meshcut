@@ -307,7 +307,7 @@ def test_non_watertight_part_gets_a_hint(tmp_path, monkeypatch, capsys):
 
     def leaky(F, nv=None):
         r = dict(real(F, nv))
-        if len(F) and nv is not None:
+        if len(F) and nv is not None and len(F) != 12:              # nur die Teile: die Eingabe (12 Dreiecke) bleibt geschlossen, sonst gilt der Hinweis fuer Netze mit Loch
             r.update(watertight=False, open=2, bad=0)
         return r
     monkeypatch.setattr(mc, "edge_report", leaky)

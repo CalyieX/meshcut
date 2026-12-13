@@ -150,10 +150,11 @@ def test_new_vertices_once_per_edge():
     assert set(c.tolist()) <= {1, 2}                            # Nahtpunkt: genau in beiden Teilen, nie in einem dritten
 
 
-def test_open_mesh_is_refused_and_no_cap_works():
+def test_open_mesh_cut_through_the_hole_is_refused_and_no_cap_works():
+    """Seit Schritt 2 (KI-Niveau-Plan) ist ein Netz mit Loch nicht mehr pauschal abgelehnt; trifft der Schnitt das Loch, bricht er klar ab."""
     m = shapes.cube(2.0)
     open_ = mc.Mesh(m.V, m.F[:-1])
-    with pytest.raises(mc.MeshcutError, match="wasserdicht"):
+    with pytest.raises(mc.MeshcutError, match="Loch|wasserdicht"):
         mc.split_planes(open_, [mc.parse_plane("x=1")])
     res = mc.split_planes(open_, [mc.parse_plane("x=1")], cap=False)
     assert all(p.n_cap == 0 for p in res.parts)
