@@ -46,6 +46,7 @@ UV_FIT = 0.1                                                     # UV der gewoel
 BAD_SHAPE = 0.15                                                 # swap auto: ab dieser Abweichung (Anteil der Diagonale) sagt meshcut, dass keine Form gut passt
 # --- Nachtrag 17.11.2026 NACH dem ersten Fremdmodell-Lauf (siehe bench/OK_SCHWELLEN.md, Abschnitt 'Nachtrag'): kalibriert an 6 Modellen, an 5 anderen geprueft
 LARGE_HOLE = 0.02                                                # Loch ab diesem Anteil der Oberflaeche ...
+MID_SPREAD = 0.02                                                # pmp-Fueller: liegen ungeglaettete und geglaettete Fuellung weiter auseinander (Anteil der Netzdiagonale), ist die Mitte geraten
 BENT_NOTE = 0.02                                                 # ... in einer Umgebung, deren Rand und erster Ring mehr als dieser Anteil des Durchmessers von der Randebene abweichen: Mitte geschaetzt
 # --- Urteil (verdict). EINGEFROREN am 17.11.2026 VOR der ersten Messung; Aenderung nur mit Eintrag in bench/OK_SCHWELLEN.md ---
 JUMP_UNSURE = 25.0                                               # mittlerer Knickwinkel (Grad) zwischen Fuellung und angrenzender Flaeche: darueber "unsicher"
@@ -1337,6 +1338,439 @@ class CommandFiller(Filler):
 FILLERS = {c.name: c for c in (BuiltinFiller, CommandFiller)}
 
 
+# Die folgenden Schritte sind eine Portierung von pmp-library (MIT, third_party/pmp/hole_filling.cpp, fairing.cpp, laplace.cpp), Reihenfolge wie dort:
+# triangulieren (Diederwinkel vor Flaeche), Dreiecke angleichen (teilen, zusammenziehen, Kanten tauschen, entspannen), Kappen tauschen, Kruemmung minimieren.
+
+def _min_angle_triangulation(Pr, opp, bad=None):
+    """Zerlegung des Randes in Dreiecke (i < j < k) mit dem kleinsten groessten Knick, bei Gleichstand kleinste Flaeche (dynamische Programmierung).
+    opp[i] ist die Normale der behaltenen Flaeche an der Randkante (i, i+1). Eine Diagonale (i, k), die im Netz schon besteht (bad[i, k]), ist verboten.
+    Rueckgabe: Liste von Index-Tripeln oder None."""
+    m = len(Pr)
+    ang = np.zeros((m, m))
+    area = np.zeros((m, m))
+    S = np.zeros((m, m), dtype=np.int64)
+    N = np.zeros((m, m, 3))                                       # Normale des Dreiecks an der Sehne (i, k); fuer Randkanten die der Nachbarflaeche
+    for i in range(m - 1):
+        N[i, i + 1] = opp[i]
+    for g in range(2, m):
+        for i in range(0, m - g):
+            k = i + g
+            j = np.arange(i + 1, k)
+            cr = np.cross(Pr[j] - Pr[i], Pr[k] - Pr[i])
+            sq = (cr * cr).sum(axis=1)
+            nrm = cr / np.maximum(np.sqrt(sq), 1e-300)[:, None]
+            w = np.maximum(1.0 - (nrm * N[i, j]).sum(axis=1), 1.0 - (nrm * N[j, k]).sum(axis=1))
+            if i == 0 and k == m - 1:
+                w = np.maximum(w, 1.0 - nrm @ opp[m - 1])
+            w = np.maximum(w, np.maximum(ang[i, j], ang[j, k]))
+            if bad is not None and bad[i, k] and not (i == 0 and k == m - 1):
+                w = np.full(len(j), np.inf)
+            tot = area[i, j] + area[j, k] + sq
+            pick = int(np.lexsort((tot, w))[0])
+            ang[i, k], area[i, k], S[i, k], N[i, k] = w[pick], tot[pick], j[pick], nrm[pick]
+    if not np.isfinite(ang[0, m - 1]):
+        return None
+    out, stack = [], [(0, m - 1)]
+    while stack:
+        i, k = stack.pop()
+        if k - i < 2:
+            continue
+        j = int(S[i, k])
+        out.append((i, j, k))
+        stack += [(i, j), (j, k)]
+    return out
+
+
+class _PmpPatch:
+    """Die neuen Dreiecke eines Lochs. Die ersten m Punkte sind der Rand und fest; Randkanten werden nie veraendert (sie gehoeren auch den Nachbarn): sie haben
+    in der Fuellung nur ein Dreieck, und jede Aenderung hier braucht zwei (sides)."""
+
+    def __init__(self, Pr, tris, existing, outer, max_free):
+        self.m = len(Pr)
+        self.X = [np.array(p, dtype=float) for p in Pr]
+        self.T = {}
+        self.vt = [set() for _ in range(self.m)]
+        self.next = 0
+        self.existing = existing                                  # Paare (i, k) von Randpunkten, die schon ausserhalb der Fuellung eine Kante haben
+        self.outer = outer                                        # je Randpunkt: Zahl der Kanten, die nur ausserhalb liegen
+        self.max_free = max_free
+        self.alive = [True] * self.m
+        for t in tris:
+            self.add(t)
+
+    def add(self, t):
+        self.T[self.next] = t
+        for v in t:
+            self.vt[v].add(self.next)
+        self.next += 1
+
+    def drop(self, ti):
+        for v in self.T.pop(ti):
+            self.vt[v].discard(ti)
+
+    def edges(self):
+        out = set()
+        for a, b, c in self.T.values():
+            out |= {(a, b) if a < b else (b, a), (b, c) if b < c else (c, b), (c, a) if c < a else (a, c)}
+        return sorted(out)
+
+    def nb(self, v):
+        return {x for ti in self.vt[v] for x in self.T[ti] if x != v}
+
+    def has_outside(self, a, b):
+        return a < self.m and b < self.m and (min(a, b), max(a, b)) in self.existing
+
+    def sides(self, a, b):
+        """((Dreieck mit a->b, dritter Punkt), (Dreieck mit b->a, dritter Punkt)) oder None, wenn die Kante nicht innen liegt."""
+        shared = self.vt[a] & self.vt[b]
+        if len(shared) != 2:
+            return None
+        left = right = None
+        for ti in shared:
+            t = self.T[ti]
+            k = t.index(a)
+            if t[(k + 1) % 3] == b:
+                left = (ti, t[(k + 2) % 3])
+            else:
+                right = (ti, t[(k + 1) % 3])
+        if left is None or right is None:
+            return None
+        return left, right
+
+    def length(self, a, b):
+        return float(np.linalg.norm(self.X[a] - self.X[b]))
+
+    def valence(self, v):
+        return len(self.nb(v)) + (self.outer[v] if v < self.m else 0)
+
+    def normal(self, t):
+        a, b, c = (self.X[x] for x in t)
+        return np.cross(b - a, c - a)
+
+    def keeps_facing(self, new, old):
+        """Zusatz gegenueber dem Original (das nur die Verbindungen prueft): kein neues Dreieck darf gegen die bisherige Richtung zeigen."""
+        ref = sum(self.normal(t) for t in old)
+        return all(float(self.normal(t) @ ref) > 0 for t in new)
+
+    def split_long(self, lmax):
+        for _ in range(10):
+            changed = False
+            for a, b in self.edges():
+                if sum(self.alive) - self.m >= self.max_free:
+                    return
+                if self.length(a, b) <= lmax:
+                    continue
+                s = self.sides(a, b)
+                if s is None:
+                    continue
+                (t1, c), (t2, d) = s
+                v = len(self.X)
+                self.X.append((self.X[a] + self.X[b]) / 2)
+                self.vt.append(set())
+                self.alive.append(True)
+                self.drop(t1)
+                self.drop(t2)
+                for t in ((a, v, c), (v, b, c), (b, v, d), (v, a, d)):
+                    self.add(t)
+                changed = True
+            if not changed:
+                return
+
+    def collapse_short(self, lmin):
+        for _ in range(10):
+            changed = False
+            for a, b in self.edges():
+                if not (self.alive[a] and self.alive[b]) or self.length(a, b) >= lmin:
+                    continue
+                if b >= self.m:
+                    u, v = a, b                                   # v (frei) wandert nach u
+                elif a >= self.m:
+                    u, v = b, a
+                else:
+                    continue
+                s = self.sides(u, v)
+                if s is None:
+                    continue
+                (t1, c), (t2, d) = s
+                nu, nv = self.nb(u), self.nb(v)
+                if (nu & nv) != {c, d} or self.valence(c) <= 3 or self.valence(d) <= 3:
+                    continue
+                if any(self.has_outside(u, w) for w in nv - nu - {u}):
+                    continue
+                moved = [self.T[ti] for ti in self.vt[v] if ti not in (t1, t2)]
+                if not all(self.keeps_facing([tuple(u if x == v else x for x in t)], [t]) for t in moved):
+                    continue
+                self.drop(t1)
+                self.drop(t2)
+                for ti in list(self.vt[v]):
+                    t = self.T[ti]
+                    self.drop(ti)
+                    self.add(tuple(u if x == v else x for x in t))
+                self.alive[v] = False
+                changed = True
+            if not changed:
+                return
+
+    def flip_ok(self, a, b):
+        s = self.sides(a, b)
+        if s is None:
+            return None
+        c, d = s[0][1], s[1][1]
+        if c == d or d in self.nb(c) or self.has_outside(c, d):
+            return None
+        if not self.keeps_facing([(a, d, c), (b, c, d)], [self.T[s[0][0]], self.T[s[1][0]]]):
+            return None
+        return s
+
+    def flip(self, a, b, s):
+        (t1, c), (t2, d) = s
+        self.drop(t1)
+        self.drop(t2)
+        self.add((a, d, c))
+        self.add((b, c, d))
+
+    def flip_valence(self):
+        for _ in range(10):
+            changed = False
+            for a, b in self.edges():
+                s = self.flip_ok(a, b)
+                if s is None:
+                    continue
+                va, vb, vc, vd = (self.valence(x) for x in (a, b, s[0][1], s[1][1]))
+                before = (va - 6) ** 2 + (vb - 6) ** 2 + (vc - 6) ** 2 + (vd - 6) ** 2
+                after = (va - 7) ** 2 + (vb - 7) ** 2 + (vc - 5) ** 2 + (vd - 5) ** 2
+                if before > after:
+                    self.flip(a, b, s)
+                    changed = True
+            if not changed:
+                return
+
+    def relax(self):
+        free = [v for v in range(self.m, len(self.X)) if self.alive[v]]
+        if not free:
+            return
+        idx = {v: i for i, v in enumerate(free)}
+        A = np.zeros((len(free), len(free)))
+        rhs = np.zeros((len(free), 3))
+        for v, i in idx.items():
+            for w in self.nb(v):
+                A[i, i] += 1
+                if w in idx:
+                    A[i, idx[w]] -= 1
+                else:
+                    rhs[i] += self.X[w]
+        sol = np.linalg.solve(A, rhs)
+        for v, i in idx.items():                                   # Zusatz gegenueber dem Original: nur verschieben, wenn dabei nichts umklappt
+            old_pos = self.X[v]
+            around = [self.T[ti] for ti in self.vt[v]]
+            before = [self.normal(t) for t in around]
+            self.X[v] = sol[i]
+            if any(float(self.normal(t) @ n0) <= 0 for t, n0 in zip(around, before)):
+                self.X[v] = old_pos
+
+    def remove_caps(self):
+        limit = math.cos(170.0 * math.pi / 180.0)
+        for a, b in self.edges():
+            s = self.flip_ok(a, b)
+            if s is None:
+                continue
+            cos = []
+            for x in (s[0][1], s[1][1]):
+                u, w = self.X[a] - self.X[x], self.X[b] - self.X[x]
+                cos.append(float(u @ w) / max(float(np.linalg.norm(u) * np.linalg.norm(w)), 1e-300))
+            if min(cos) < limit:
+                self.flip(a, b, s)
+
+    def result(self):
+        """(Punkte, Dreiecke) ohne die beim Zusammenziehen entfallenen Punkte; die ersten m Punkte bleiben der Rand."""
+        keep = [v for v in range(len(self.X)) if self.alive[v]]
+        new = {v: i for i, v in enumerate(keep)}
+        return np.array([self.X[v] for v in keep]), [tuple(new[x] for x in t) for t in self.T.values()]
+
+
+def _pmp_refine(Pr, tris, existing=frozenset(), outer=None, max_free=1200):
+    """Angleichen der neuen Dreiecke an die Kantenlaenge des Randes (isotropes Remeshing nur innerhalb der Fuellung). Rueckgabe: (Punkte, Dreiecke)."""
+    m = len(Pr)
+    pa = _PmpPatch(Pr, tris, existing, outer if outer is not None else [0] * m, max_free)
+    mean = float(np.mean(np.linalg.norm(Pr - np.roll(Pr, -1, axis=0), axis=1)))
+    for _ in range(10):
+        pa.split_long(1.5 * mean)
+        pa.collapse_short(0.7 * mean)
+        pa.flip_valence()
+        pa.relax()
+    pa.remove_caps()
+    return pa.result()
+
+
+def _minimize_curvature(P, tris, free):
+    """Verschiebt die Punkte free so, dass die Kruemmung minimal wird (Bi-Laplace L M^-1 L mit Kotangens-Gewichten und gemischter Voronoi-Masse); alle
+    anderen Punkte sind fest. tris muss um die freien Punkte und ihre Nachbarn vollstaendig sein. Rueckgabe: neue Punkte oder None."""
+    T = np.array(tris, dtype=np.int64)
+    p = P[T]
+    e = np.stack([p[:, 1] - p[:, 0], p[:, 2] - p[:, 1], p[:, 0] - p[:, 2]], axis=1)
+    dbl = np.linalg.norm(np.cross(e[:, 0], e[:, 1]), axis=1)       # doppelte Dreiecksflaeche
+    l2 = (e * e).sum(axis=2)
+    good = dbl > 1e-12 * float(l2.mean())
+    T, e, dbl, l2 = T[good], e[good], dbl[good], l2[good]
+    d = -(e * e[:, [2, 0, 1]]).sum(axis=2)                         # Skalarprodukt an jeder Ecke
+    cot = d / dbl[:, None]
+    obtuse = d < 0
+    area = np.empty_like(d)
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        area[:, i] = np.where(obtuse[:, i], 0.25 * dbl,
+                              np.where(obtuse[:, j] | obtuse[:, k], 0.125 * dbl, 0.125 * (l2[:, i] * cot[:, k] + l2[:, k] * cot[:, j])))
+    n = len(P)
+    mass = np.zeros(n)
+    np.add.at(mass, T.ravel(), area.ravel())
+    L = np.zeros((n, n))
+    for i in range(3):                                             # Gewicht der Kante gegenueber der Ecke i
+        a, b = T[:, (i + 1) % 3], T[:, (i + 2) % 3]
+        w = 0.5 * cot[:, i]
+        np.add.at(L, (a, b), w)
+        np.add.at(L, (b, a), w)
+        np.add.at(L, (a, a), -w)
+        np.add.at(L, (b, b), -w)
+    free = np.asarray(free)
+    near = np.nonzero(np.abs(L[free]).sum(axis=0))[0]
+    if not len(near) or np.any(mass[near] <= 0):
+        return None
+    A = (L[np.ix_(free, near)] / mass[near]) @ L[near]
+    fixed = np.setdiff1d(np.arange(n), free)
+    sol = np.linalg.solve(A[:, free], -A[:, fixed] @ P[fixed])
+    if not np.isfinite(sol).all():
+        return None
+    out = P.copy()
+    out[free] = sol
+    return out
+
+
+def _normal_spread(P, Q, tris, free):
+    """Groesste Verschiebung der Punkte free von P nach Q, quer zur Flaeche (entlang der Punktnormalen von P)."""
+    N = np.zeros_like(P)
+    for a, b, c in tris:
+        nn = np.cross(P[b] - P[a], P[c] - P[a])
+        N[a] += nn
+        N[b] += nn
+        N[c] += nn
+    f = np.asarray(free)
+    unit = N[f] / np.maximum(np.linalg.norm(N[f], axis=1, keepdims=True), 1e-300)
+    return float(np.abs(((Q[f] - P[f]) * unit).sum(axis=1)).max())
+
+
+def _sane(new_pts, Pr, span):
+    """Die geglaetteten Punkte duerfen den Kasten um den Rand hoechstens um eine halbe Randbreite verlassen (sonst ist die Rechnung entglitten)."""
+    return bool(len(new_pts) == 0 or (np.all(new_pts >= Pr.min(axis=0) - 0.5 * span) and np.all(new_pts <= Pr.max(axis=0) + 0.5 * span)))
+
+
+def _pmp_patch(sc, rloop, Pr, n):
+    """pmp-Fueller (Zweig fueller-pmp): Zerlegung mit kleinstem Knick, angeglichene Dreiecke, dann kleinste Kruemmung mit Anschluss an die
+    Nachbarflaechen (diese bleiben unberuehrt). Vorpruefungen nach den Fehlerberichten von pmp-library: entartete Dreiecke am Rand (#225) - dann
+    wird nicht geglaettet und das Urteil ist 'unsicher'; Randlaenge (#27, Rechenzeit O(m^3)) - darueber faellt der eingebaute Fueller ein.
+    Nach dem Glaetten darf kein Dreieck umklappen (sonst bleibt die ungeglaettete Fuellung). Rueckgabe: (Punkte, Dreiecke) oder None."""
+    m = len(rloop)
+    if m < 3:
+        return None
+    if m > PMP_MAX_RIM:
+        sc.filler_notes.append("Fueller pmp: Rand mit %d Punkten ist laenger als %d (Rechenzeit, pmp-library #27) - eingebauter Fueller" % (m, PMP_MAX_RIM))
+        return _builtin_patch(sc, rloop, Pr, n)
+    pid = sc.hole_ctx[0] if getattr(sc, "hole_ctx", None) else position_ids(sc)
+    removed = sc.hole_ctx[1] if getattr(sc, "hole_ctx", None) else set()
+    rp = [int(pid[x[1]]) for x in rloop]
+    at = {q: i for i, q in enumerate(rp)}                          # Positionsnummer -> Randindex
+    if len(at) != m:
+        return None
+    mesh_edges, ring_faces = {}, []
+    for fi, f in enumerate(sc.faces):
+        if fi in removed:
+            continue
+        cc = f.c
+        ids = [int(pid[c[0]]) for c in cc]
+        if not any(q in at for q in ids):
+            continue
+        ring_faces.append(fi)
+        for k in range(len(cc)):
+            a_, b_ = ids[k], ids[(k + 1) % len(cc)]
+            mesh_edges.setdefault((min(a_, b_), max(a_, b_)), []).append(fi)
+    existing, nbrs = set(), [set() for _ in range(m)]
+    for a_, b_ in mesh_edges:
+        for u, v in ((a_, b_), (b_, a_)):
+            if u in at:
+                nbrs[at[u]].add(v)
+        if a_ in at and b_ in at:
+            i, k = at[a_], at[b_]
+            existing.add((min(i, k), max(i, k)))
+    outer = [len(nbrs[i] - {rp[i - 1], rp[(i + 1) % m]}) for i in range(m)]
+    opp = np.zeros((m, 3))
+    for i in range(m):
+        for fi in mesh_edges.get((min(rp[i], rp[(i + 1) % m]), max(rp[i], rp[(i + 1) % m])), [])[:1]:
+            q = sc.V[[c[0] for c in sc.faces[fi].c]]
+            tn = np.cross(q - q.mean(axis=0), np.roll(q, -1, axis=0) - q.mean(axis=0)).sum(axis=0)
+            opp[i] = tn / max(float(np.linalg.norm(tn)), 1e-300)
+    bad = np.zeros((m, m), dtype=bool)
+    for i, k in existing:
+        bad[i, k] = k - i >= 2
+    tris = _min_angle_triangulation(Pr, opp, bad)
+    if tris is None or len(tris) != m - 2:
+        return None
+    X, tris = _pmp_refine(Pr, tris, existing, outer, FAIR_MAX_FREE)
+    if _degenerate_ring(sc, ring_faces):                           # pmp-library #225: entartete Randdreiecke verderben die Kotangens-Gewichte
+        sc.fill_unsure.append("am Lochrand liegen entartete Dreiecke (Flaeche fast null): die Fuellung wurde nicht geglaettet, ihre Mitte ist geschaetzt")
+        return X, tris
+    if len(X) > m:
+        local = dict(at)                                           # Positionsnummer -> Punkt im Rechennetz (Rand zuerst, dann neue Punkte)
+        P = list(X)
+        patch_tris = list(tris)
+        for fi in ring_faces:
+            ids = []
+            for c in sc.faces[fi].c:
+                q = int(pid[c[0]])
+                if q not in local:
+                    local[q] = len(P)
+                    P.append(sc.V[c[0]])
+                ids.append(local[q])
+            patch_tris += [(ids[0], ids[t], ids[t + 1]) for t in range(1, len(ids) - 1)]
+        P = np.array(P, dtype=float)
+        faired = _minimize_curvature(P, patch_tris, range(m, len(X)))
+        span_rim = float(np.linalg.norm(Pr.max(axis=0) - Pr.min(axis=0)))
+        if faired is not None and _sane(faired[m:len(X)], Pr, span_rim):
+            diag_mesh = float(np.linalg.norm(sc.V.max(axis=0) - sc.V.min(axis=0)))
+            spread = _normal_spread(P, faired, patch_tris, range(m, len(X))) / max(diag_mesh, 1e-300)
+            if _flipped(tris, X, faired[:len(X)]):                 # Umklapp-Pruefung nach dem Glaetten (wie beim eingebauten Fueller)
+                return X, tris
+            sc.hole_spread = max(getattr(sc, "hole_spread", 0.0), spread)
+            X = faired[:len(X)]
+    return X, tris
+
+
+PMP_MAX_RIM = 300                                                # pmp-Fueller: laengere Raender rechnet der eingebaute Fueller (pmp-library #27, O(m^3))
+DEGENERATE_ANGLE = 1.0                                           # Grad: ein Dreieck am Rand mit so kleinem Innenwinkel gilt als entartet (pmp-library #225)
+
+
+def _degenerate_ring(sc, ring_faces):
+    """Wahr, wenn eine behaltene Flaeche am Lochrand (fast) keine Flaeche hat: kleinster Innenwinkel unter DEGENERATE_ANGLE."""
+    lim = math.cos(math.radians(DEGENERATE_ANGLE))
+    for fi in ring_faces:
+        q = sc.V[[c[0] for c in sc.faces[fi].c]]
+        k = len(q)
+        for i in range(k):
+            u, w = q[(i + 1) % k] - q[i], q[i - 1] - q[i]
+            lu, lw = float(np.linalg.norm(u)), float(np.linalg.norm(w))
+            if lu <= 0 or lw <= 0 or float(u @ w) / (lu * lw) > lim:
+                return True
+    return False
+
+
+class PmpFiller(Filler):
+    name = "pmp"
+
+    def patch(self, sc, rloop, Pr, n):
+        return _pmp_patch(sc, rloop, Pr, n)
+
+
+FILLERS["pmp"] = PmpFiller
+
+
 def get_filler(name):
     if name not in FILLERS:
         fail("Unbekannter Fueller %r (erlaubt: %s)." % (name, ", ".join(sorted(FILLERS))))
@@ -2117,6 +2551,8 @@ def _verdict(sc, rep, fmt):
     if rep.get("fuell_umgeklappt"):
         bad.append("%d Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn)" % rep["fuell_umgeklappt"])
     unsure += list(rep.get("fuell_unsicher", []))
+    if rep.get("spanne", 0.0) > MID_SPREAD:
+        unsure.append("die Mitte der Fuellung ist unsicher: zwei Schaetzungen liegen %.0f %% der Modellgroesse auseinander" % (100 * rep["spanne"]))
     kn = rep.get("knick")
     if kn is not None and kn[0] > JUMP_BAD:
         bad.append("die Oberflaeche knickt an der Fuellung stark ab (im Mittel %.0f Grad)" % kn[0])
@@ -2388,7 +2824,7 @@ def register(sub):
         s.add_argument("--out", help="Ausgabedatei (Vorgabe: <Eingabe>_edit.<Endung>; die Eingabe wird nie ueberschrieben)")
         s.add_argument("--json", action="store_true", help="Ergebnis als ein JSON-Objekt (verdict, grund, Zahlen) statt als Text")
         s.add_argument("--filler", choices=sorted(FILLERS), default="builtin",
-                       help="Fueller fuer nicht ebene Loecher: builtin (Vorgabe), command (Programm aus MESHCUT_FILLER_CMD; meshcut prueft das Ergebnis)")
+                       help="Fueller fuer nicht ebene Loecher: builtin (Vorgabe), pmp (Verfahren aus pmp-library, bis zur blinden Abnahme nur auf Wunsch), command (Programm aus MESHCUT_FILLER_CMD; meshcut prueft das Ergebnis)")
 
     s = sub.add_parser("edit", help="EIN SATZ genuegt: 'entferne den Hoecker', 'ersetze das groesste Teil durch eine Kugel' - meshcut waehlt alles Weitere selbst und urteilt am Ende")
     s.add_argument("input")
