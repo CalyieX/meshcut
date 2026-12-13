@@ -149,6 +149,125 @@ def _no_window_run(cmd, timeout):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, creationflags=NO_WINDOW, shell=False, stdin=subprocess.DEVNULL)   # stdin: ohne Konsole (versteckter Server) ist das geerbte Handle ungueltig
 
 
+GEO_CONCAVE = 25.0                                               # Grad: Kanten mit staerkerem Innenknick trennen Teile (eingebautes Verfahren)
+GEO_MIN_PART = 0.03                                              # Teile unter diesem Flaechenanteil werden mit dem Nachbarn verschmolzen
+
+
+def _face_pairs(F):
+    """Paare benachbarter Dreiecke ueber Kanten, die genau zwei Dreiecke haben: (f1, f2, Ecke a, Ecke b)."""
+    F = np.asarray(F, np.int64)
+    a = F.reshape(-1)
+    b = F[:, [1, 2, 0]].reshape(-1)
+    fid = np.repeat(np.arange(len(F)), 3)
+    nv = int(F.max()) + 1 if len(F) else 1
+    key = np.minimum(a, b) * nv + np.maximum(a, b)
+    uk, inv, cnt = np.unique(key, return_inverse=True, return_counts=True)
+    order = np.argsort(inv, kind="stable")
+    two = cnt[inv[order]] == 2
+    o = order[two]
+    first, second = o[0::2], o[1::2]
+    return fid[first], fid[second], a[first], b[first]
+
+
+class GeometricSegmenter(Segmenter):
+    """Eingebautes Verfahren ohne Modell (nur numpy) fuer eine einzige Huelle, etwa Teile, die zu einem Koerper verschmolzen sind: Dreiecke wachsen
+    zu Bereichen zusammen, solange die Kante zwischen ihnen keinen starken Innenknick hat (Grenze GEO_CONCAVE); dann werden kleine Bereiche
+    (unter GEO_MIN_PART der Flaeche) und Grenzen mit schwachem Knick aufgeloest - mit Teilezahl so lange, bis sie erreicht ist (die schwaechste
+    Grenze zuerst). Vorbild: Zerlegung nach Diederwinkeln mit Regionenwachstum (Plan Schritt 4); die Konkavitaet ist das Merkmal, das auch die
+    Shape Diameter Function (Shapira et al. 2008) an Einschnuerungen ausnutzt - deren CGAL-Code ist GPL und wird nicht benutzt."""
+    name = "geometric"
+
+    def labels(self, mesh, parts=None):
+        V, F = mesh.V, mesh.F
+        if parts is not None and (parts < 2 or parts > mc.MAX_PARTS):
+            fail("geometric: Teilezahl zwischen 2 und %d noetig." % mc.MAX_PARTS)
+        P = V[F]
+        nrm = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        area = np.linalg.norm(nrm, axis=1) / 2
+        n = nrm / np.maximum(2 * area, 1e-300)[:, None]
+        cen = P.mean(axis=1)
+        f1, f2, ea, eb = _face_pairs(F)
+        elen = np.linalg.norm(V[ea] - V[eb], axis=1)
+        ang = np.degrees(np.arccos(np.clip((n[f1] * n[f2]).sum(axis=1), -1.0, 1.0)))
+        cang = np.where(((cen[f2] - cen[f1]) * n[f1]).sum(axis=1) > 0, ang, 0.0)       # nur Innenknicke (konkav) trennen
+        lab = _union_labels(len(F), f1[cang < GEO_CONCAVE], f2[cang < GEO_CONCAVE])
+        total = float(area.sum()) or 1.0
+        while True:
+            k = int(lab.max()) + 1
+            ra = np.bincount(lab, weights=area, minlength=k)
+            l1, l2 = lab[f1], lab[f2]
+            cross = l1 != l2
+            if not cross.any():
+                break
+            pa_, pb_ = np.minimum(l1[cross], l2[cross]), np.maximum(l1[cross], l2[cross])
+            uk, inv = np.unique(pa_ * k + pb_, return_inverse=True)
+            blen = np.bincount(inv, weights=elen[cross])
+            bcon = np.bincount(inv, weights=(elen * cang)[cross]) / np.maximum(blen, 1e-300)
+            pa, pb = uk // k, uk % k
+            alive = np.unique(lab)
+            e = None
+            if parts is not None:
+                if len(alive) <= parts:
+                    break
+                e = int(np.argmin(bcon * np.sqrt(np.minimum(ra[pa], ra[pb]) / total)))
+            else:
+                small = alive[ra[alive] < GEO_MIN_PART * total]
+                for r in small[np.argsort(ra[small], kind="stable")].tolist():
+                    m = np.nonzero((pa == r) | (pb == r))[0]
+                    if len(m):
+                        e = int(m[np.argmax(blen[m])])                # mit dem Nachbarn, an den es am laengsten grenzt
+                        break
+                if e is None:
+                    weak = np.nonzero(bcon < 0.5 * GEO_CONCAVE)[0]
+                    if not len(weak):
+                        break
+                    e = int(weak[np.argmin(bcon[weak])])
+            lab[lab == int(pb[e])] = int(pa[e])
+            lab = np.unique(lab, return_inverse=True)[1].astype(np.int64)
+        if len(np.unique(lab)) < 2:
+            fail("geometric: keine Teilgrenze gefunden (kein Innenknick ueber %.0f Grad)." % GEO_CONCAVE)
+        if parts is not None and len(np.unique(lab)) != parts:
+            fail("geometric: nur %d Teile gefunden, gewuenscht waren %d." % (len(np.unique(lab)), parts))
+        return order_by_height(mesh, lab)
+
+
+def _union_labels(nf, u, v):
+    """Zusammenhang der Dreiecke ueber die Paare (u, v): Etikett je Dreieck (Union-Find mit Pfadhalbierung)."""
+    parent = np.arange(nf)
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b in zip(u.tolist(), v.tolist()):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+    root = np.array([find(x) for x in range(nf)])
+    return np.unique(root, return_inverse=True)[1].astype(np.int64)
+
+
+class AutoSegmenter(Segmenter):
+    """Vorgabe-Kette: getrennte Huellen -> components; sonst ein Modell-Befehl, wenn MESHCUT_SEGMENTER_CMD gesetzt ist; sonst das eingebaute
+    geometrische Verfahren. `used` nennt, was lief."""
+    name = "auto"
+    used = hit_rate = None
+
+    def labels(self, mesh, parts=None):
+        shells = int(shell_labels(mesh).max()) + 1 if len(mesh.F) else 0
+        if shells > 1 and (parts is None or parts == shells):
+            self.used = "components"
+        elif os.environ.get("MESHCUT_SEGMENTER_CMD", "").strip():
+            self.used = "command"
+        else:
+            self.used = "geometric"
+        inner = SEGMENTERS[self.used]()
+        lab = inner.labels(mesh, parts)
+        self.hit_rate = getattr(inner, "hit_rate", None)
+        return lab
+
+
 class CommandSegmenter(Segmenter):
     """Lokales Modell als Befehl (PartField, SAMesh, eigenes Skript). Der Befehl steht in MESHCUT_SEGMENTER_CMD, z. B.
     `python partfield_run.py --mesh {input} --parts {parts} --out {output}`. meshcut schreibt das Netz als OBJ nach {input} und liest
@@ -165,10 +284,11 @@ class CommandSegmenter(Segmenter):
         with tempfile.TemporaryDirectory(prefix="meshcut_seg_") as d:
             inp, outp = Path(d) / "mesh.obj", Path(d) / "labels.npy"
             inp.write_bytes(mc.obj_bytes(mesh.V, mesh.F, "mesh"))
+            outm = Path(d) / "result.obj"
             try:
-                argv = [a.format(input=str(inp), output=str(outp), parts=str(parts or "")) for a in split_command(tpl)]
+                argv = [a.format(input=str(inp), output=str(outp), parts=str(parts or ""), output_mesh=str(outm)) for a in split_command(tpl)]
             except (KeyError, IndexError, ValueError) as e:
-                fail("MESHCUT_SEGMENTER_CMD ist unbrauchbar (%s). Erlaubt sind {input}, {output}, {parts}." % e)
+                fail("MESHCUT_SEGMENTER_CMD ist unbrauchbar (%s). Erlaubt sind {input}, {output}, {parts}, {output_mesh}." % e)
             try:
                 r = _no_window_run(argv, self.timeout)
             except (OSError, subprocess.TimeoutExpired) as e:
@@ -178,6 +298,11 @@ class CommandSegmenter(Segmenter):
                 fail("Der Segmentierungsbefehl endete mit Code %d - zum Nachsehen den Befehl von Hand ausfuehren." % r.returncode)
             if not outp.is_file():
                 fail("Der Segmentierungsbefehl hat %s nicht geschrieben." % outp.name)
+            if outm.is_file():                                          # das Modell hat ein eigenes (veraendertes) Netz geliefert: Karte uebertragen
+                other = mc.load_mesh(outm)
+                lab2 = validate_labels(mc.read_label_file(outp), len(other.F))
+                lab, self.hit_rate = transfer_labels(mesh, other, lab2)
+                return order_by_height(mesh, lab)
             return order_by_height(mesh, validate_labels(mc.read_label_file(outp), len(mesh.F)))
 
 
@@ -209,13 +334,42 @@ class HttpSegmenter(Segmenter):
         return order_by_height(mesh, validate_labels(lab, len(mesh.F)))
 
 
-SEGMENTERS = {c.name: c for c in (ComponentsSegmenter, KMeansSegmenter, CommandSegmenter, HttpSegmenter)}
+SEGMENTERS = {c.name: c for c in (AutoSegmenter, ComponentsSegmenter, GeometricSegmenter, KMeansSegmenter, CommandSegmenter, HttpSegmenter)}
 
 
 def get_segmenter(name):
     if name not in SEGMENTERS:
         fail("Unbekanntes Verfahren '%s' - moeglich: %s." % (name, ", ".join(sorted(SEGMENTERS))))
     return SEGMENTERS[name]()
+
+
+TRANSFER_MIN = 0.95                                              # Kartenuebertragung: so viel der Flaeche muss ein Gegenstueck im gelieferten Netz haben
+TRANSFER_TOL = 0.01                                              # ... naeher als dieser Anteil der Diagonale
+
+
+def transfer_labels(mesh, other, lab2):
+    """Karte eines anderen (z. B. vom Modell neu vernetzten) Netzes auf `mesh` uebertragen: jedes Dreieck bekommt das Etikett des naechsten
+    Dreiecksschwerpunkts. Trefferquote = Flaechenanteil, dessen Gegenstueck naeher als TRANSFER_TOL der Diagonale liegt; unter TRANSFER_MIN
+    wird abgelehnt. Rueckgabe: (Karte, Trefferquote)."""
+    c1 = mesh.V[mesh.F].mean(axis=1)
+    c2 = other.V[other.F].mean(axis=1)
+    if not len(c2):
+        fail("Das gelieferte Netz ist leer.")
+    diag = float(np.linalg.norm(mesh.V.max(axis=0) - mesh.V.min(axis=0))) or 1.0
+    n2 = (c2 * c2).sum(axis=1)
+    best = np.empty(len(c1), np.int64)
+    dist = np.empty(len(c1))
+    for s0 in range(0, len(c1), 256):
+        a = c1[s0:s0 + 256]
+        d2 = (a * a).sum(axis=1)[:, None] + n2[None, :] - 2.0 * (a @ c2.T)
+        j = d2.argmin(axis=1)
+        best[s0:s0 + 256] = j
+        dist[s0:s0 + 256] = np.sqrt(np.maximum(d2[np.arange(len(a)), j], 0.0))
+    area = np.linalg.norm(np.cross(mesh.V[mesh.F[:, 1]] - mesh.V[mesh.F[:, 0]], mesh.V[mesh.F[:, 2]] - mesh.V[mesh.F[:, 0]]), axis=1)
+    hit = float(area[dist <= TRANSFER_TOL * diag].sum() / max(area.sum(), 1e-300))
+    if hit < TRANSFER_MIN:
+        fail("Das Modell hat ein anderes Netz geliefert; die Karte passt nur auf %.0f %% der Flaeche (noetig: %.0f %%) - abgelehnt." % (100 * hit, 100 * TRANSFER_MIN))
+    return np.asarray(lab2, np.int64)[best], hit
 
 
 def validate_labels(lab, nfaces):
@@ -409,7 +563,7 @@ def assign_names(mesh, labels, names, llm=None):
 
 
 # ============================================================================= Gesamtablauf
-def segment_mesh(mesh, backend="kmeans", parts=None, names=None, prompt=None, llm=None):
+def segment_mesh(mesh, backend="auto", parts=None, names=None, prompt=None, llm=None, info=None):
     if parts is not None and (isinstance(parts, bool) or not isinstance(parts, int) or parts < 1):
         fail("--parts: eine ganze Zahl ab 1 noetig.")
     names = clean_names(names) if names else None
@@ -424,6 +578,10 @@ def segment_mesh(mesh, backend="kmeans", parts=None, names=None, prompt=None, ll
         parts = len(names)
     seg = get_segmenter(backend)
     labels = validate_labels(seg.labels(mesh, parts), len(mesh.F))
+    if info is not None:                                              # was lief (bei auto: das gewaehlte Verfahren), Trefferquote einer Uebertragung
+        info["verfahren"] = getattr(seg, "used", None) or seg.name
+        if getattr(seg, "hit_rate", None) is not None:
+            info["trefferquote"] = seg.hit_rate
     found = len(np.unique(labels))
     if found < 2:
         fail("Das Verfahren '%s' hat nur ein Teil gefunden." % backend)
@@ -436,10 +594,18 @@ def segment_mesh(mesh, backend="kmeans", parts=None, names=None, prompt=None, ll
     return labels, named
 
 
-def segment_file(src, outdir, backend="kmeans", parts=None, names=None, prompt=None, fmt="stl", llm=None):
-    """Datei laden, Teile finden (optional benennen), als Zuordnungskarte schreiben. Rueckgabe: Begleitdaten wie bei `split`."""
+def segment_file(src, outdir, backend="auto", parts=None, names=None, prompt=None, fmt="stl", llm=None):
+    """Datei laden, Teile finden (optional benennen), als Zuordnungskarte schreiben. Rueckgabe: Begleitdaten wie bei `split`, dazu `verfahren`
+    und bei einer Uebertragung `trefferquote` (nur in der Rueckgabe, nicht in der Datei)."""
+    if fmt not in mc.FORMATS:                                         # vor der (womoeglich langen) Zerlegung, wie write_split
+        fail("Format '%s' gibt es nicht - moeglich: %s." % (str(fmt)[:20], ", ".join(mc.FORMATS)))
     mesh = mc.load_mesh(src)
-    labels, named = segment_mesh(mesh, backend=backend, parts=parts, names=names, prompt=prompt, llm=llm)
+    info = {}
+    labels, named = segment_mesh(mesh, backend=backend, parts=parts, names=names, prompt=prompt, llm=llm, info=info)
     res = mc.split_labels(mesh, labels)
     res.names = named
-    return mc.write_split(res, outdir, fmt, inputs=[src])
+    side = mc.write_split(res, outdir, fmt, inputs=[src])
+    side["verfahren"] = info.get("verfahren", backend)
+    if info.get("trefferquote") is not None:
+        side["trefferquote"] = info["trefferquote"]
+    return side

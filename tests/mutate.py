@@ -402,6 +402,12 @@ MUTANTS = [
     ('ki3 pmp: entarteter Rand egal', '    if _degenerate_ring(sc, ring_faces):', '    if False:', 'kkmeshcut_edit.py'),
     ('ki3 pmp: Umklappen nach Glaetten egal', '            if _flipped(tris, X, faired[:len(X)]):                 # Umklapp', '            if False:                 # Umklapp', 'kkmeshcut_edit.py'),
     ('ki3 pmp: Grenzwinkel 0', 'DEGENERATE_ANGLE = 1.0 ', 'DEGENERATE_ANGLE = 0.0 ', 'kkmeshcut_edit.py'),
+    ('ki4 auto: immer kmeans', '            self.used = "geometric"', '            self.used = "kmeans"', 'kkmeshcut_ai.py'),
+    ('ki4 auto: Huellen egal', '        if shells > 1 and (parts is None or parts == shells):', '        if False:', 'kkmeshcut_ai.py'),
+    ('ki4 auto: Modell-Befehl egal', '        elif os.environ.get("MESHCUT_SEGMENTER_CMD", "").strip():', '        elif False:', 'kkmeshcut_ai.py'),
+    ('ki4 Uebertragung: Grenze 0', 'TRANSFER_MIN = 0.95 ', 'TRANSFER_MIN = 0.0 ', 'kkmeshcut_ai.py'),
+    ('ki4 Vorgabe wieder kmeans', 'def segment_file(src, outdir, backend="auto"', 'def segment_file(src, outdir, backend="kmeans"', 'kkmeshcut_ai.py'),
+    ('ki4 geometric: Knickgrenze 60', 'GEO_CONCAVE = 25.0 ', 'GEO_CONCAVE = 60.0 ', 'kkmeshcut_ai.py'),
     ('serve: Body vor Ablehnung nicht lesen', '                self._drain()\n', '', 'kkmeshcut_serve.py'),
 ]
 

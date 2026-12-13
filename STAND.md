@@ -11,6 +11,10 @@ Stand: 04.12.2026 (Betreuungs-Sitzung)
 
 CI: der rote `tests`-Lauf vom 02.12. war ein macOS-Runner, der nach 32 min abgebrochen ist (Kapazität), kein Testfehler; neu angestoßen.
 
+## Zweig `ki-niveau` (13.12.2026, nicht veröffentlicht)
+Plan `specs/meshcut-ki-niveau-plan-2026-12-08.md`, je Schritt ein Commit; Abnahme durch Spock (Paket `abnahme/`).
+- **Verhaltensänderung `segment`:** Vorgabe ist jetzt `--backend auto` statt `kmeans` (getrennte Hüllen → `components`, sonst `MESHCUT_SEGMENTER_CMD`, wenn gesetzt, sonst das eingebaute `geometric`). Wer die Teilung von 0.3.1 braucht: `--backend kmeans` (Etiketten bitgleich zu 0.3.1, per Test festgehalten). Die Ausgabe nennt das gewählte Verfahren.
+
 ## Erledigt (Harness wie pixelcut)
 - `regions` (Bild + JSON, Nummern), `tools` (Schema aus dem Parser), Prüfzeile nach `remove`/`swap`, Urteil `ok/unsicher/nicht ok` mit vorab eingefrorenen Schwellen (`bench/OK_SCHWELLEN.md`), Ein-Satz-Befehl `edit`. Der Punkt „meshcut zieht pixelcut-Harness nach“ ist damit erledigt.
 

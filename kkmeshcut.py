@@ -2512,7 +2512,11 @@ def cmd_segment(a):
     import kkmeshcut_ai as ai
     names = [x for x in a.names.split(",")] if a.names else None
     side = ai.segment_file(a.input, a.outdir, backend=a.backend, parts=a.parts, names=names, prompt=a.prompt, fmt=a.format)
-    say("%d Teile + %s in %s geschrieben (%s, Verfahren %s)." % (len(side["parts"]), SIDECAR, a.outdir, a.format, a.backend))
+    used = side.get("verfahren", a.backend)
+    say("%d Teile + %s in %s geschrieben (%s, Verfahren %s%s)." % (len(side["parts"]), SIDECAR, a.outdir, a.format, used,
+                                                                   "" if used == a.backend else ", gewaehlt von " + a.backend))
+    if side.get("trefferquote") is not None:
+        say("Hinweis: das Modell hat ein eigenes Netz geliefert; die Karte wurde uebertragen und passt auf %.1f %% der Flaeche." % (100 * side["trefferquote"]))
     if side.get("names"):
         say("Namen: " + ", ".join("%s=%s" % kv for kv in side["names"].items()))
     r = verify_folder(a.outdir, source=a.input)
@@ -2586,7 +2590,7 @@ def build_parser(parser_class=argparse.ArgumentParser):
 
     s = sub.add_parser("segment", help="Teile automatisch finden (und benennen), als Zuordnungskarte schreiben")
     s.add_argument("input"); s.add_argument("outdir")
-    s.add_argument("--backend", default="kmeans", help="kmeans (Vorgabe) | components | command | http (siehe README, Abschnitt KI)")
+    s.add_argument("--backend", default="auto", help="auto (Vorgabe: getrennte Huellen -> components, sonst MESHCUT_SEGMENTER_CMD wenn gesetzt, sonst geometric) | geometric (eingebaut, Innenknicke) | kmeans (Vorgabe bis 0.3.1) | components | command | http (siehe README, Abschnitt KI)")
     s.add_argument("--parts", type=int, help="Anzahl der Teile")
     s.add_argument("--names", help="Teilnamen, mit Komma getrennt (legt auch die Anzahl fest)")
     s.add_argument("--prompt", help="Auftrag in Worten, z. B. 'trenne Kopf, Arme, Beine' (braucht ein Sprachmodell, Schluessel aus der Umgebung)")
