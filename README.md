@@ -133,7 +133,7 @@ The result is **always a label map** (one value per triangle). Part 0 is the top
 
 | Method (`--backend`) | Source | Setup |
 |---|---|---|
-| `auto` (default) | separate shells → `components`; otherwise `command` if `MESHCUT_SEGMENTER_CMD` is set; otherwise `geometric`. If `geometric` finds no (or not the requested number of) part boundaries, `auto` falls back to `kmeans` and says so in a notice. The output names the method that ran. | none |
+| `auto` (default) | separate shells → `components`; otherwise `command` if `MESHCUT_SEGMENTER_CMD` is set; otherwise `geometric`. If `geometric` finds no (or not the requested number of) part boundaries, `auto` falls back to `kmeans` and says so in a notice. The output names the method that ran. Known gap: on meshes with non-manifold edges `geometric` can return more than 1024 parts, which is refused; use `--backend kmeans` there. | none |
 | `geometric`, `kmeans`, `components` | built in, deterministic, numpy only. `geometric` splits at inner creases above 25° (parts fused into one body); `kmeans` groups by position only (same labels as 0.3.1) | none |
 | `command` | local model as a command (PartField, SAMesh, your own script) | `MESHCUT_SEGMENTER_CMD='python my_model.py {input} {output} {parts}'` |
 | `http` | hosted service that accepts a GLB and returns `{"labels": [...]}` | `MESHCUT_SEGMENT_URL`, `MESHCUT_SEGMENT_KEY` |

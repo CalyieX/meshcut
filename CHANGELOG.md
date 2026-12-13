@@ -5,9 +5,10 @@
 ### Changed default
 - **`segment` now defaults to `--backend auto` instead of `kmeans`.** `auto` picks `components` for separate shells, a model command if
   `MESHCUT_SEGMENTER_CMD` is set, otherwise the new built-in `geometric` method. If `geometric` finds no part boundary (or not the requested
-  number), `auto` falls back to `kmeans` and prints a notice, so `segment` never returns nothing where 0.3.1 returned parts. The output names the
-  method that ran. To get exactly the 0.3.1 result, use `--backend kmeans` (labels and files bit-identical to 0.3.1, checked by
-  `bench/ki/bestand.py`). Library calls `segment_file`/`segment_mesh` without `backend` follow the same default.
+  number), `auto` falls back to `kmeans` and prints a notice. The output names the method that ran.
+  **Known gap:** on meshes with non-manifold edges `geometric` can return more than 1024 parts, which `split` refuses, so `segment` returns
+  nothing where 0.3.1 returned two parts (2 of 100 merged meshes in the second blind run). Not fixed yet; use `--backend kmeans` there.
+  To get exactly the 0.3.1 result, use `--backend kmeans` (labels and files bit-identical to 0.3.1, checked by `bench/ki/bestand.py`). Library calls `segment_file`/`segment_mesh` without `backend` follow the same default.
 
 ### Added
 - Verdict of `remove`/`swap` detects detail under the hole and folded fills (`unsicher`); 21 of 103 reference outputs get a stricter verdict

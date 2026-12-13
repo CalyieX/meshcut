@@ -114,7 +114,7 @@ Das Ergebnis ist **immer eine Zuordnungskarte** (ein Wert pro Dreieck). Teil 0 i
 
 | Verfahren (`--backend`) | Quelle | Einrichtung |
 |---|---|---|
-| `auto` (Vorgabe) | getrennte Hüllen → `components`; sonst `command`, wenn `MESHCUT_SEGMENTER_CMD` gesetzt ist; sonst `geometric`. Findet `geometric` keine (oder nicht die gewünschte Zahl) Teilgrenzen, fällt `auto` auf `kmeans` zurück und sagt das als Hinweis. Die Ausgabe nennt das Verfahren, das lief. | keine |
+| `auto` (Vorgabe) | getrennte Hüllen → `components`; sonst `command`, wenn `MESHCUT_SEGMENTER_CMD` gesetzt ist; sonst `geometric`. Findet `geometric` keine (oder nicht die gewünschte Zahl) Teilgrenzen, fällt `auto` auf `kmeans` zurück und sagt das als Hinweis. Die Ausgabe nennt das Verfahren, das lief. Bekannte Lücke: auf Netzen mit nicht-mannigfaltigen Kanten kann `geometric` über 1024 Teile liefern, das wird abgelehnt; dort `--backend kmeans` nehmen. | keine |
 | `geometric`, `kmeans`, `components` | eingebaut, deterministisch, nur numpy. `geometric` trennt an Innenknicken über 25° (zu einem Körper verschmolzene Teile); `kmeans` gruppiert nur nach Lage (Etiketten wie 0.3.1) | keine |
 | `command` | lokales Modell als Befehl (PartField, SAMesh, eigenes Skript) | `MESHCUT_SEGMENTER_CMD='python mein_modell.py {input} {output} {parts}'` |
 | `http` | gehosteter Dienst, der ein GLB annimmt und `{"labels": [...]}` zurückgibt | `MESHCUT_SEGMENT_URL`, `MESHCUT_SEGMENT_KEY` |
