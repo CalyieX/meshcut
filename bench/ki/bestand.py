@@ -16,12 +16,19 @@ from pathlib import Path
 import common
 import numpy as np
 
+if "--code" in sys.argv:                                          # Bezug mit einem anderen Stand rechnen (z. B. Arbeitsbaum von 0.3.1)
+    sys.path.insert(0, sys.argv[sys.argv.index("--code") + 1])
+import kkmeshcut as mc  # noqa: E402,I100  (zuerst: die Pruefstaende unten fuegen den Arbeitsbaum vorn in sys.path ein)
+import kkmeshcut_edit  # noqa: E402,F401
+
 import edit_bench as eb  # noqa: E402
-import kkmeshcut as mc  # noqa: E402
 import real_bench as rb  # noqa: E402
 
 sys.path.insert(0, str(common.ROOT / "tests"))
 import shapes  # noqa: E402
+
+if "--code" in sys.argv and Path(mc.__file__).resolve().parent != Path(sys.argv[sys.argv.index("--code") + 1]).resolve():
+    sys.exit("kkmeshcut kommt aus %s, nicht aus --code" % mc.__file__)
 
 REC = {}
 
@@ -31,7 +38,7 @@ def _wrap(fn, kind):
         r = fn(input, **opts)
         out = Path(opts["out"])
         key = "%s:%s" % (kind, Path(input).name)
-        REC[key] = {"sha": common.sha256_file(out), "verdict": r.get("verdict"), "grund": r.get("reason")}
+        REC[key] = {"sha": common.sha256_payload(out), "verdict": r.get("verdict"), "grund": r.get("reason")}
         return r
     return inner
 
@@ -88,16 +95,17 @@ def run_split(td):
             REC["split:" + nm] = {"fehler": str(e)[:120]}
             continue
         files = sorted(p for p in parts.iterdir() if p.is_file())
-        REC["split:" + nm] = {"sha": {p.name: common.sha256_file(p) for p in files}}
+        REC["split:" + nm] = {"sha": {p.name: common.sha256_payload(p) for p in files}}
         joined = d / "joined.stl"
         mc.join([parts], joined)
-        REC["join:" + nm] = {"sha": common.sha256_file(joined), "gleich_quelle": joined.read_bytes() == src.read_bytes()}
+        REC["join:" + nm] = {"sha": common.sha256_payload(joined), "gleich_quelle": joined.read_bytes() == src.read_bytes()}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write")
     ap.add_argument("--check")
+    ap.add_argument("--code", help="Ordner mit kkmeshcut*.py, gegen den gerechnet wird (Vorgabe: dieser Arbeitsbaum)")
     ap.add_argument("--cache", default=str(common.DEFAULT_CACHE / "c3d"))
     ap.add_argument("--skip-real", action="store_true", help="ohne die 33 Fremdmodell-Faelle (brauchen Download)")
     a = ap.parse_args()
@@ -109,7 +117,7 @@ def main():
         if not a.skip_real:
             run_real_bench(td, a.cache)
         run_split(td)
-    print("%d Ausgaben erfasst" % len(REC))
+    print("%d Ausgaben erfasst mit %s" % (len(REC), mc.__file__))
     if a.write:
         common.write_json(a.write, REC)
     if a.check:

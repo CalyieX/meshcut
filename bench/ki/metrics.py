@@ -118,6 +118,64 @@ def self_intersections(V, T, focus, budget_s=120.0, complete=None):
     return hits
 
 
+def _tri_tri_batch(P, Q):
+    """Dieselbe Rechnung wie _tri_tri, fuer viele Paare (P[i], Q[i]) auf einmal (nur schneller, gleiches Ergebnis)."""
+    ep = [P[:, 1] - P[:, 0], P[:, 2] - P[:, 1], P[:, 0] - P[:, 2]]
+    eq = [Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 1], Q[:, 0] - Q[:, 2]]
+    axes = [np.cross(ep[0], ep[1]), np.cross(eq[0], eq[1])] + [np.cross(a, b) for a in ep for b in eq]
+    scale = np.maximum(np.maximum(np.abs(P).max(axis=(1, 2)), np.abs(Q).max(axis=(1, 2))), 1e-300)
+    hit = np.ones(len(P), bool)
+    for ax in axes:
+        n = np.linalg.norm(ax, axis=1)
+        use = n > 1e-12 * scale * scale
+        u = ax / np.where(use, n, 1.0)[:, None]
+        a = np.einsum("kij,kj->ki", P, u)
+        b = np.einsum("kij,kj->ki", Q, u)
+        sep = (a.max(axis=1) < b.min(axis=1) - 1e-12 * scale) | (b.max(axis=1) < a.min(axis=1) - 1e-12 * scale)
+        hit &= ~(use & sep)
+    return hit
+
+
+def self_intersections_fast(V, T, focus):
+    """Wie self_intersections (gleiche Paare, gleicher Test), vektorisiert und ohne Zeitbudget."""
+    V, T = np.asarray(V, float), np.asarray(T, np.int64)
+    _, pid = np.unique(V, axis=0, return_inverse=True)
+    pid = pid.reshape(-1)
+    PT = pid[T]
+    P = V[T]
+    lo, hi = P.min(axis=1), P.max(axis=1)
+    focus = np.asarray(list(focus), np.int64)
+    isf = np.zeros(len(T), bool)
+    isf[focus] = True
+    hits = 0
+    for i in focus.tolist():
+        cand = np.nonzero((lo <= hi[i]).all(axis=1) & (hi >= lo[i]).all(axis=1))[0]
+        cand = cand[(cand != i) & ~(isf[cand] & (cand < i))]
+        if not len(cand):
+            continue
+        share = (PT[cand][:, :, None] == PT[i][None, None, :]).any(axis=(1, 2))
+        cand = cand[~share]
+        if len(cand):
+            hits += int(_tri_tri_batch(np.repeat(P[i][None], len(cand), axis=0), P[cand]).sum())
+    return hits
+
+
+def dist_to_mesh_near(points, V, F):
+    """Wie kkmeshcut.dist_to_mesh, aber nur gegen Dreiecke im Huellquader der Punkte, erweitert um den groessten Abstand zum naechsten
+    Eckpunkt (eine obere Schranke des wahren Abstands): dasselbe Ergebnis, weniger Rechnung."""
+    import kkmeshcut as mc
+    from scipy.spatial import cKDTree
+    pts = np.asarray(points, float).reshape(-1, 3)
+    V, F = np.asarray(V, float), np.asarray(F, np.int64)
+    used = np.unique(F)
+    ub, _ = cKDTree(V[used]).query(pts)
+    r = float(ub.max()) * (1 + 1e-9) + 1e-300
+    lo, hi = pts.min(axis=0) - r, pts.max(axis=0) + r
+    PT = V[F]
+    sel = (PT.max(axis=1) >= lo).all(axis=1) & (PT.min(axis=1) <= hi).all(axis=1)
+    return mc.dist_to_mesh(pts, V, F[sel])
+
+
 DETAIL_GRENZE = 10.0    # Grad; eingefroren 13.12.2026 vor dem ersten Fuell-Lauf (BLIND_FUELLER.md): Band-Restwinkel darueber = Umgebung "Detail"
 
 

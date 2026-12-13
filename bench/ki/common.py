@@ -38,6 +38,19 @@ def sha256_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def sha256_payload(p):
+    """Pruefsumme des Inhalts: bei 3MF (ZIP) ueber Namen und Inhalt der Eintraege, denn zipfile schreibt die Uhrzeit in jeden Eintrag;
+    sonst die Dateibytes."""
+    if str(p).lower().endswith(".3mf"):
+        import zipfile
+        h = hashlib.sha256()
+        with zipfile.ZipFile(p) as z:
+            for n in sorted(z.namelist()):
+                h.update(n.encode("utf-8") + b"\0" + z.read(n) + b"\0")
+        return "zip:" + h.hexdigest()
+    return sha256_file(p)
+
+
 def sha256_file(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:

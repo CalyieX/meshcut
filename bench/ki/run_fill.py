@@ -63,7 +63,8 @@ def _read_off(p):
 
 def punched_obj(V, T, patch):
     """Wie real_bench.punched_obj, aber mit voller Genauigkeit (%.17g): sonst waere schon die Eingabe gegen die Wahrheit gerundet."""
-    rest = [i for i in range(len(T)) if i not in patch]
+    ps = set(patch)
+    rest = [i for i in range(len(T)) if i not in ps]
     lines = ["v %.17g %.17g %.17g" % tuple(p) for p in V]
     lines.append("o rest")
     lines += ["f %d %d %d" % tuple(int(x) + 1 for x in T[i]) for i in rest]
@@ -74,7 +75,8 @@ def punched_obj(V, T, patch):
 
 def measure(V0, T0, patch, V1, T1, diag):
     from scipy.spatial import cKDTree
-    rest = [i for i in range(len(T0)) if i not in patch]
+    ps = set(patch)
+    rest = [i for i in range(len(T0)) if i not in ps]
     frac_same, miss = metrics.outside_unchanged(V0, T0, rest, V1, T1)
     kept_keys = metrics.tri_keys(V0, T0[rest])
     fill = np.array([i for i, k in enumerate(metrics.tri_key_list(V1, T1)) if k not in kept_keys], np.int64)
@@ -92,7 +94,7 @@ def measure(V0, T0, patch, V1, T1, diag):
     if len(fill):
         F1 = T1[fill]
         samp = np.vstack([V1[F1].reshape(-1, 3), V1[F1].mean(axis=1)])
-        dev = float(mc.dist_to_mesh(samp, V0, T0).max()) / diag
+        dev = float(metrics.dist_to_mesh_near(samp, V0, T0).max()) / diag            # gleiches Ergebnis wie mc.dist_to_mesh, nur schneller
         tree = cKDTree(V0[T0].mean(axis=1))
         _, near = tree.query(V1[F1].mean(axis=1))
         cosang = np.einsum("ij,ij->i", metrics.tri_normals(V1, F1), metrics.tri_normals(V0, T0)[near])
@@ -103,9 +105,8 @@ def measure(V0, T0, patch, V1, T1, diag):
         near_t = np.nonzero((P.min(axis=1) <= hi).all(axis=1) & (P.max(axis=1) >= lo).all(axis=1))[0]
         sub = T1[near_t]
         loc = {int(g): k for k, g in enumerate(near_t)}
-        compl = [True]
-        selfint = metrics.self_intersections(V1, sub, [loc[int(i)] for i in fill], budget_s=120.0, complete=compl)
-        r["selbstschnitt_vollstaendig"] = compl[0]
+        selfint = metrics.self_intersections_fast(V1, sub, [loc[int(i)] for i in fill])   # gleiche Paare und Rechnung wie self_intersections, ohne Zeitbudget
+        r["selbstschnitt_vollstaendig"] = True
     else:
         dev, ang, flipped, selfint = (0.0, 0.0, 0, 0) if open1 == 0 else (float("nan"), float("nan"), 0, 0)
     r.update({"abweichung": dev, "normale_grad": ang, "umgeklappt": flipped, "selbstschnitt": selfint})

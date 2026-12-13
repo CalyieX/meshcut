@@ -335,7 +335,7 @@
  "split:cube_3mf": {
   "sha": {
    "meshcut.json": "499b8fbfb11d510738367af7de1df70fc7878e9a0f587edb3dd52dd71dcbc1ae",
-   "parts.3mf": "8e481740bf34d2d387393c8292b3809ec445049159b2dd0f200ee58ae969f0da"
+   "parts.3mf": "zip:0ce0db237ab8dd11705cbd7f161ed53e603e092225c7bc6b07bd0f67b8cc3a3c"
   }
  },
  "split:cube_grid": {
@@ -376,7 +376,7 @@
  "split:sphere_3mf": {
   "sha": {
    "meshcut.json": "10116b6849184e0c774c3b00a0980f2168b20919dd55586f6c3cdddf2722845d",
-   "parts.3mf": "8bfe2d23f1abff24c8e661c1a0d52b1d40862832ee2ed095f65450664ea06eba"
+   "parts.3mf": "zip:82e03508d195a0307d825ca4fbb3b2ca0e664b9af6cc888d1872d73dcca2e4ea"
   }
  },
  "split:sphere_grid": {
@@ -421,7 +421,7 @@
  "split:torus_3mf": {
   "sha": {
    "meshcut.json": "3128b932479ba26a9a8c80bcfc5dcf443cd83185037ade615c67c31394af1a16",
-   "parts.3mf": "43504859e232e99c92e106c85f350d094c5dff44672f0df4799b6d6d0817716a"
+   "parts.3mf": "zip:da05bd2e8755ddd4ac73838140efd2f0ab7b767dfee493df630411b463f3710c"
   }
  },
  "split:torus_grid": {
