@@ -32,14 +32,16 @@ python tests/mutate.py ki1 ki2 ki3 ki4 ki5 "ki3 Falte" "serve: Body" "verify vol
 
 | Stand | pytest | Bestand: Dateien abweichend | Urteile geändert (Geometrie gleich) | Mutanten |
 |---|---|---|---|---|
-| 0.3.1 (Ausgangslage) | `baseline_pytest.txt` | – | – | – |
-| Schritt 1 | 782 passed | 0 | 12 (nur Grund ergänzt) | ki1 3/3 |
-| Schritt 2 | 793 passed | 0 | wie 1 | ki2 4/4 |
+| 0.3.1 (Ausgangslage) | 765 passed | – | – | – |
+| Schritt 1 | 782 passed | 0 | 12 (nur Grund ergänzt) | ki1 7/7 |
+| Schritt 2 | 793 passed | 0 | wie 1 | ki2 9/9 (`mutate_ki2.log`; `ki2b` war der Zwischenstand davor) |
 | Schritt 3a | 807 passed | 0 | 20 strenger | ki3 5/5 (`mutate_ki3b.log`; `mutate_ki3.log` ungültig, siehe unten) |
 | Schritt 3b | 835 passed | 0 | dieselben 20 | ki3 9/9 (`mutate_ki3c.log` + Nachlauf Umklapp-Schutz) |
 | Schritt 4 | 861 passed (`pytest_s4b.txt`) | 0 | wie 3b (segment ist nicht im Bestand; kmeans-Hashes per Test) | ki4 6/6 (`mutate_ki4b/c.log`) |
 | Schritt 3c | 864 passed | 0 | 21 (+ teapot 6 % ok → unsicher, Fehlalarm) | Falte 4/4 |
 | Schritt 5 | 879 passed | 0 | wie 3c | ki5 5/5 + verify-Volumen |
+
+**Endstand aller Mutanten des Zweigs** (ki1–ki5, Falte, serve, verify-Volumen) auf b2c8054 = Code 45388a9: **33 von 33 getötet**, keiner über den HTTP-Test (`rohdaten/pruefungen/mutate_final.log`). Die Einzel-Logs je Schritt sind Zwischenstände, Überlebende darin bekamen danach Tests.
 
 Rohdaten: `rohdaten/pruefungen/`. Hinweise zum Lesen:
 - `mutate_ki3.log`: alle fünf „überlebt“, weil `mutate.py` für `kkmeshcut_edit.py` nur eine feste Testliste ohne `test_filler.py` lief. Behoben in 7838b9b, danach gültig getötet.
