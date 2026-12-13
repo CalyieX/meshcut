@@ -32,7 +32,7 @@ MUTANTS = [
     ("join ohne Vollstaendigkeitspruefung", "if len(S) != nfaces or not (S == np.arange(nfaces)).all():", "if False:"),
     ("join Deckel behalten", "tri_list.append(V[F[:nonc]])", "tri_list.append(V[F]); src = np.concatenate([src, -np.ones(ncap, np.int64)])"),
     ("join Dateiveraenderung nicht erkannt", "if len(F) != meta[\"faces\"]:", "if False:"),
-    ("verify volumen ohne Pruefung", "add(\"volumen\", abs(vol_sum - sv) <= rel_v * max(abs(sv), diag * sa * 1e-6, 1e-300),", "add(\"volumen\", True,"),
+    ("verify volumen ohne Pruefung", "add(\"volumen\", abs(vol_sum + removed_vol - sv) <= rel_v * max(abs(sv), diag * sa * 1e-6, 1e-300),", "add(\"volumen\", True,"),
     ("verify hash ohne Pruefung", "add(\"hash\", jh == side[\"source\"][\"hash\"],", "add(\"hash\", True,"),
     ("wasserdicht nicht geprueft", "add(\"wasserdicht\", all_tight or not has_cap,", "add(\"wasserdicht\", True,"),
     ("offene Kanten nicht gezaehlt", "open_ = int((~has_rev).sum())", "open_ = 0"),
@@ -413,6 +413,11 @@ MUTANTS = [
     ('ki4 Vorgabe wieder kmeans', 'def segment_file(src, outdir, backend="auto"', 'def segment_file(src, outdir, backend="kmeans"', 'kkmeshcut_ai.py'),
     ('ki4 geometric: Knickgrenze 60', 'GEO_CONCAVE = 25.0 ', 'GEO_CONCAVE = 60.0 ', 'kkmeshcut_ai.py'),
     ('serve: Body vor Ablehnung nicht lesen', '                self._drain()\n', '', 'kkmeshcut_serve.py'),
+    ('ki5 Duebel: Tiefe ohne Spiel', '    h_hole = depth + depth_clearance', '    h_hole = depth'),
+    ('ki5 Duebel: Spiel radial fehlt', '    r_hole = d / 2 + clearance', '    r_hole = d / 2'),
+    ('ki5 Duebel: Wand nie geprueft', '            if wall_ok(c3):', '            if True:'),
+    ('ki5 Duebel: Abstand zu gesetzten Loechern egal', '                rr += [circle(c, r_hole) for c in placed + blocked]', '                pass'),
+    ('ki5 Duebel: Volumen ohne Loecher', '    vol_removed = 2 * len(keep) * poly_area * h_hole', '    vol_removed = 0.0'),
 ]
 
 

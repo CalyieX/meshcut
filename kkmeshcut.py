@@ -638,7 +638,7 @@ def ear_clip(P, poly):
     return tris, emergencies
 
 
-def cap_triangles(edges, P3, normal, flip):
+def cap_triangles(edges, P3, normal, flip, extra_holes=()):
     """Deckel fuer die Randkanten eines offenen Teils. `edges`: gerichtete Randkanten (a,b) des Teils; der Deckel braucht die
     Gegenrichtung. P3: Koordinaten der Eckpunkte, normal: Ebenennormale. flip=True: Deckel schaut gegen `normal`.
     Rueckgabe: Liste von Dreiecken (Eckpunktnummern), Anzahl Notfaelle."""
@@ -649,13 +649,16 @@ def cap_triangles(edges, P3, normal, flip):
     u = np.cross(n, ref)
     u /= np.linalg.norm(u)
     v = np.cross(n, u)
-    verts = sorted({x for e in edges for x in e})
+    verts = sorted({x for e in edges for x in e} | {x for h in extra_holes for x in h})       # extra_holes: Duebelloecher (Innenringe), sonst leer
     X = P3[verts]
     X = X - X.mean(axis=0)                  # um den Schwerpunkt rechnen: weit vom Ursprung loescht sich sonst die Flaeche aus
     sx = -1.0 if flip else 1.0
     P = {vid: (float(sx * (X[k] @ u)), float(X[k] @ v)) for k, vid in enumerate(verts)}
     rev = [(b, a) for a, b in edges]
     loops = trace_loops(rev, P)
+    for h in extra_holes:                                       # als Loch: im Uhrzeigersinn in der Deckelebene
+        h = list(h)
+        loops.append(h if _signed_area(P, h) < 0 else h[::-1])
     outers, holes = [], []
     for lp in loops:
         if len(lp) < 3:
@@ -682,6 +685,338 @@ def cap_triangles(edges, P3, normal, flip):
         tris.extend(t)
         emerg += e
     return tris, emerg
+
+
+# ============================================================================= Duebel (Schritt 5 KI-Niveau-Plan)
+# Lage der Loecher: "pole of inaccessibility" nach mapbox/polylabel (ISC, Original unveraendert in third_party/polylabel, Commit c42103e):
+# Zellen ueber dem Umriss, Warteschlange nach moeglichem Abstand, Unterteilung bis zur Genauigkeit. Portiert ohne die Block-Beschleunigung.
+# polylabel: ISC License, Copyright (c) 2026 Mapbox. Permission to use, copy, modify, and/or distribute this software for any purpose with or
+# without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS
+# PROVIDED "AS IS" AND ISC DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE (vollstaendiger Text: third_party/polylabel/LICENSE).
+DOWEL_D = 4.0                     # mm, Durchmesser des Stifts
+DOWEL_DEPTH = 6.0                 # mm, Stifttiefe je Teil (der Stift ist doppelt so lang)
+DOWEL_CLEARANCE = 0.15            # mm Spiel je Seite radial (Loch-Durchmesser = Stift + 2 x Spiel)
+DOWEL_DEPTH_CLEARANCE = 0.2       # mm Spiel in der Tiefe je Loch (Loch tiefer als die halbe Stiftlaenge)
+DOWEL_WALL = 1.2                  # mm Mindestwand zwischen Lochwand und Aussenhaut
+DOWEL_PIN_FILE = "dowel_pin.stl"  # Stift (einer; die Zahl steht in meshcut.json und in der Ausgabe)
+DOWEL_TRIES = 6                   # so viele Stellen je Loch, bevor es weggelassen wird
+DOWEL_SEGMENTS = 32               # Ecken des Lochs und des Stifts (gleiche Ecken: das Spiel ist ueberall gleich)
+
+
+def _seg_dist_sq(px, py, ax, ay, bx, by):
+    """Quadrat des Abstands von (px, py) zu den Strecken (ax, ay)-(bx, by) (Felder), wie getSegDistSq in polylabel.js."""
+    dx, dy = bx - ax, by - ay
+    ll = dx * dx + dy * dy
+    t = np.where(ll > 0, ((px - ax) * dx + (py - ay) * dy) / np.where(ll > 0, ll, 1.0), 0.0)
+    t = np.clip(t, 0.0, 1.0)
+    qx, qy = ax + dx * t - px, ay + dy * t - py
+    return qx * qx + qy * qy
+
+
+def _poly_dist(x, y, rings):
+    """Vorzeichenbehafteter Abstand zum Umriss (innen positiv), wie pointToPolygonDist in polylabel.js (Strahl nach rechts fuer innen/aussen)."""
+    inside = False
+    best = np.inf
+    for R in rings:
+        ax, ay = R[:, 0], R[:, 1]
+        bx, by = np.roll(ax, 1), np.roll(ay, 1)
+        cross = ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / np.where(by != ay, by - ay, 1.0) + ax)
+        inside ^= bool(cross.sum() % 2)
+        best = min(best, float(_seg_dist_sq(x, y, ax, ay, bx, by).min()))
+    return 0.0 if best == 0 else (1.0 if inside else -1.0) * math.sqrt(best)
+
+
+def polylabel(rings, precision=1.0):
+    """Punkt im Umriss (rings[0] aussen, weitere Ringe Loecher) mit dem groessten Abstand zum Rand. Rueckgabe: (x, y, Abstand)."""
+    import heapq
+    outer = np.asarray(rings[0], dtype=np.float64)
+    rings = [np.asarray(r, dtype=np.float64) for r in rings]
+    minx, miny = outer.min(axis=0)
+    maxx, maxy = outer.max(axis=0)
+    w, h_ = maxx - minx, maxy - miny
+    cell = max(precision, min(w, h_))
+    if cell == precision:
+        i = int(np.lexsort((outer[:, 1], outer[:, 0]))[0])
+        return float(outer[i, 0]), float(outer[i, 1]), 0.0
+
+    def make(x, y, h):
+        d = _poly_dist(x, y, rings)
+        return (d, d + h * math.sqrt(2), x, y, h)
+    # erste Schaetzung: Flaechenschwerpunkt des Aussenrings, dann Mitte des Kastens
+    ax, ay = outer[:, 0], outer[:, 1]
+    bx, by = np.roll(ax, 1), np.roll(ay, 1)
+    f = ax * by - bx * ay
+    area = float(f.sum()) * 3
+    best = make(float(((ax + bx) * f).sum()) / area, float(((ay + by) * f).sum()) / area, 0.0) if area != 0 else None
+    if best is None or best[0] < 0:
+        best = make(float(outer[0, 0]), float(outer[0, 1]), 0.0)
+    bb = make(minx + w / 2, miny + h_ / 2, 0.0)
+    if bb[0] > best[0]:
+        best = bb
+    queue, k = [], 0
+    h = cell / 2
+    x = minx
+    while x < maxx:
+        y = miny
+        while y < maxy:
+            c = make(x + h, y + h, h)
+            heapq.heappush(queue, (-c[1], k, c))
+            k += 1
+            if c[0] > best[0]:
+                best = c
+            y += cell
+        x += cell
+    while queue:
+        _, _, c = heapq.heappop(queue)
+        if c[1] - best[0] <= precision:
+            break
+        h = c[4] / 2
+        for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+            n = make(c[2] + sx * h, c[3] + sy * h, h)
+            if n[0] > best[0]:
+                best = n
+            if n[1] > best[0] + precision:
+                heapq.heappush(queue, (-n[1], k, n))
+                k += 1
+    return best[2], best[3], best[0]
+
+
+def _plane_frame(normal):
+    """Zwei Einheitsvektoren u, v quer zur Normalen (wie in cap_triangles)."""
+    n = np.asarray(normal, dtype=np.float64)
+    ref = np.zeros(3)
+    ref[int(np.argmin(np.abs(n)))] = 1.0
+    u = np.cross(n, ref)
+    u /= np.linalg.norm(u)
+    return u, np.cross(n, u)
+
+
+def _cap_loops(part):
+    """Randschleifen des Deckels eines Teils (gerichtete Kanten der Deckeldreiecke, die nur einmal vorkommen), als Listen von Eckpunkten."""
+    C = part.F[len(part.F) - part.n_cap:]
+    und = {}
+    for a, b, c in C.tolist():
+        for u, v in ((a, b), (b, c), (c, a)):
+            und[(min(u, v), max(u, v))] = und.get((min(u, v), max(u, v)), 0) + 1
+    nxt = {}
+    for a, b, c in C.tolist():
+        for u, v in ((a, b), (b, c), (c, a)):
+            if und[(min(u, v), max(u, v))] == 1:
+                nxt[u] = v
+    loops, seen = [], set()
+    for s in list(nxt):
+        if s in seen:
+            continue
+        lp, x = [], s
+        while x not in seen and x in nxt:
+            seen.add(x)
+            lp.append(x)
+            x = nxt[x]
+        loops.append(lp)
+    return loops
+
+
+def _winding(P, V, F):
+    """Verallgemeinerte Windungszahl der Punkte P bezueglich des geschlossenen Netzes (V, F) (van Oosterom-Strackee); ~1 innen, ~0 aussen."""
+    T = V[F]
+    out = np.zeros(len(P))
+    for s in range(0, len(P), 4):                                 # 4 Punkte je Block: Speicher bleibt bei grossen Netzen klein
+        q = P[s:s + 4]
+        a = T[None, :, 0, :] - q[:, None, :]
+        b = T[None, :, 1, :] - q[:, None, :]
+        c = T[None, :, 2, :] - q[:, None, :]
+        la, lb, lc = (np.linalg.norm(x, axis=2) for x in (a, b, c))
+        det = np.einsum("ijk,ijk->ij", a, np.cross(b, c))
+        den = la * lb * lc + np.einsum("ijk,ijk->ij", a, b) * lc + np.einsum("ijk,ijk->ij", b, c) * la + np.einsum("ijk,ijk->ij", c, a) * lb
+        out[s:s + 4] = np.arctan2(det, den).sum(axis=1) / (2 * math.pi)
+    return out
+
+
+def _ring(center, u, v, r, k=DOWEL_SEGMENTS):
+    ang = 2 * math.pi * np.arange(k) / k
+    return center[None, :] + r * (np.cos(ang)[:, None] * u[None, :] + np.sin(ang)[:, None] * v[None, :])
+
+
+def place_dowels(res, count, d=DOWEL_D, depth=DOWEL_DEPTH, clearance=DOWEL_CLEARANCE, depth_clearance=DOWEL_DEPTH_CLEARANCE, wall=DOWEL_WALL):
+    """Loecher fuer `count` Stifte in beide Deckel eines Schnitts mit genau einer Ebene. Die Lage kommt aus EINER 2D-Liste (polylabel ueber den Deckel,
+    bereits gesetzte Loecher zaehlen als Loecher im Umriss); ein Loch, dessen Wand der Aussenhaut naeher als `wall` kaeme, wird weggelassen und gemeldet.
+    Die Loecher werden Innenringe der Deckel-Triangulierung, mit Rohrwand und Boden; diese Dreiecke zaehlen zum Deckel (join verwirft sie, der Rundlauf
+    bleibt bitgleich). Aendert res.parts; Rueckgabe: Beschreibung fuer meshcut.json."""
+    if res.mode != "plane" or len(res.planes) != 1 or len(res.parts) != 2 or not all(p.n_cap for p in res.parts):
+        fail("--dowels braucht genau eine Schnittebene, die das Netz in zwei gedeckelte Teile trennt.")
+    if not (d > 0 and depth > 0 and clearance >= 0 and depth_clearance >= 0 and wall >= 0) or not all(map(math.isfinite, (d, depth, clearance, depth_clearance, wall))):
+        fail("--dowel-d, --dowel-depth, --clearance: endliche Werte, Durchmesser und Tiefe groesser als null, Spiel nicht negativ.")
+    pl = res.planes[0]
+    n = np.asarray(pl.n, dtype=np.float64)
+    n = n / np.linalg.norm(n)
+    u, v = _plane_frame(n)
+    r_hole = d / 2 + clearance
+    h_hole = depth + depth_clearance
+    A = res.parts[0]
+    origin = n * float(pl.d) / float(np.linalg.norm(pl.n)) if hasattr(pl, "d") else np.zeros(3)
+    loops = _cap_loops(A)
+    rings2 = []
+    for lp in loops:
+        X = A.V[lp] - origin
+        rings2.append(np.stack([X @ u, X @ v], axis=1))
+    # Umrisse (positive Flaeche) mit ihren Loechern gruppieren
+    def sarea(R):
+        x, y = R[:, 0], R[:, 1]
+        return 0.5 * float((x * np.roll(y, -1) - np.roll(x, -1) * y).sum())
+    if float(_cap_outward(A, n) @ n) < 0:                          # von aussen gesehen gegen den Uhrzeigersinn; der Rahmen (u, v) schaut entlang n
+        rings2 = [R[::-1] for R in rings2]
+    outers = [R for R in rings2 if sarea(R) > 0]
+    holes = [R for R in rings2 if sarea(R) < 0]
+    extent = float(np.linalg.norm(A.V.max(axis=0) - A.V.min(axis=0)))
+
+    def wall_ok(c3):
+        """Alle Punkte im Abstand `wall` um das Loch (Mantel, Boden, Kante dazwischen) liegen in beiden Teilen innen (Windungszahl der Stichproben)."""
+        for P in res.parts:
+            into = -_cap_outward(P, n)
+            S = _wall_samples(c3, into, u, v, r_hole, h_hole, wall)
+            if (_winding(S, P.V, P.F) < 0.5).any():
+                return False
+        return True
+
+    def circle(c, r):
+        return np.array([[c[0] + r * math.cos(t), c[1] + r * math.sin(t)] for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)])[::-1]
+
+    placed, blocked, skipped, keep = [], [], [], []
+    for _ in range(count):
+        found = False
+        for _try in range(DOWEL_TRIES):
+            cand = None
+            for O in outers:
+                rr = [O] + [H for H in holes if _poly_dist(float(H[0, 0]), float(H[0, 1]), [O]) > 0]
+                rr += [circle(c, r_hole) for c in placed + blocked]          # gesetzte Loecher als Loecher im Umriss: Abstand >= Radius + Wand, das naechste Loch rueckt weg
+                x, y, dist = polylabel(rr, precision=max(1e-6 * extent, 1e-3 * r_hole))
+                if cand is None or dist > cand[2]:
+                    cand = (x, y, dist)
+            if cand is None or cand[2] < r_hole + wall:
+                break
+            c3 = origin + cand[0] * u + cand[1] * v
+            c3 = c3 - n * float((c3 - origin) @ n)                    # genau auf der Ebene
+            if wall_ok(c3):
+                placed.append((cand[0], cand[1]))
+                keep.append(c3)
+                found = True
+                break
+            blocked.append((cand[0], cand[1]))                       # dort ist das Teil unter dem Deckel zu duenn: Stelle sperren, naechste suchen
+        if not found:
+            skipped.append("Loch %d weggelassen: kein Platz, an dem Loch und Wand (%.3g mm je Seite) bis in eine Tiefe von %.3g mm je Seite in beiden Teilen innen liegen (%d Stellen geprueft)"
+                           % (len(placed) + 1, wall, h_hole + wall, len(blocked)))
+            break
+    for P in res.parts:
+        _drill(P, [(c, r_hole) for c in keep], _cap_outward(P, n), u, v, h_hole)
+    k = DOWEL_SEGMENTS
+    poly_area = 0.5 * k * r_hole * r_hole * math.sin(2 * math.pi / k)
+    vol_removed = 2 * len(keep) * poly_area * h_hole
+    holes_out = [{"center": [float(x) for x in c], "axis": [float(x) for x in n], "radius": r_hole, "depth": h_hole, "segments": k} for c in keep]
+    return {"holes": holes_out, "skipped": skipped, "pin_d": d, "pin_length": 2 * depth, "clearance_radial": clearance,
+            "clearance_depth": depth_clearance, "wall": wall, "volume_removed": vol_removed}
+
+
+def _wall_samples(c, into, u, v, r, h, w, k=DOWEL_SEGMENTS):
+    """Stichproben auf der Huelle im Abstand w um ein Loch (Radius r, Tiefe h, Mitte c auf dem Deckel, `into` zeigt ins Teil): Mantel bis zur
+    Tiefe h (Schritt hoechstens w/2), Kante (Viertelkreis) und Boden in der Tiefe h + w."""
+    t0 = 1e-3 * max(w, 1e-9)
+    out = [_ring(c + into * t, u, v, r + w, k) for t in np.linspace(t0, h, max(2, int(math.ceil(h / max(w / 2, 1e-9))) + 1))]
+    for phi in np.linspace(0, math.pi / 2, 4)[1:]:
+        out.append(_ring(c + into * (h + w * math.sin(phi)), u, v, r + w * math.cos(phi), k))
+    for rr in (0.5 * r, r):
+        out.append(_ring(c + into * (h + w), u, v, rr, k))
+    out.append((c + into * (h + w))[None, :])
+    return np.vstack(out)
+
+
+def _prism(r, z0, z1, k=DOWEL_SEGMENTS):
+    """Geschlossenes k-Eck-Prisma um die z-Achse (Umkreisradius r, von z0 bis z1), nach aussen orientiert."""
+    ang = 2 * math.pi * np.arange(k) / k
+    ring = np.stack([r * np.cos(ang), r * np.sin(ang)], axis=1)
+    V = np.vstack([np.c_[ring, np.full(k, z0)], np.c_[ring, np.full(k, z1)], [[0.0, 0.0, z0], [0.0, 0.0, z1]]])
+    F = []
+    for i in range(k):
+        j = (i + 1) % k
+        F += [(i, j, k + j), (i, k + j, k + i), (2 * k, j, i), (2 * k + 1, k + i, k + j)]
+    return Mesh(V, np.array(F, dtype=np.int64))
+
+
+def dowel_pin(d, length):
+    """Stift: Prisma mit DOWEL_SEGMENTS Ecken, Umkreisdurchmesser d (gleiche Ecken wie die Loecher, das Spiel ist ueberall gleich)."""
+    return _prism(d / 2, 0.0, length)
+
+
+def _on_dowel(Pts, holes, tol):
+    """Wahr je Punkt, der auf der Wand oder dem Boden eines der Duebelloecher liegt (Ringe am Deckel liegen ohnehin auf der Ebene)."""
+    ok = np.zeros(len(Pts), bool)
+    for h in holes:
+        c, ax = np.array(h["center"], dtype=np.float64), np.array(h["axis"], dtype=np.float64)
+        rel = Pts - c
+        al = rel @ ax
+        rad = np.linalg.norm(rel - al[:, None] * ax, axis=1)
+        ok |= (rad <= h["radius"] + tol) & ((np.abs(al) <= tol) | (np.abs(np.abs(al) - h["depth"]) <= tol))
+    return ok
+
+
+def _cap_outward(P, n):
+    C = P.F[len(P.F) - P.n_cap:]
+    T = P.V[C]
+    s = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]).sum(axis=0)
+    return n if float(s @ n) > 0 else -n
+
+
+def _drill(P, holes, outward, u, v, h):
+    """Deckel des Teils P neu triangulieren mit Loechern (Mitte, Radius) und Rohrwand + Boden anhaengen (alles als Deckelflaechen)."""
+    if not holes:
+        return
+    nonc = len(P.F) - P.n_cap
+    loops = _cap_loops(P)
+    edges = []                                                   # Randkanten des Teils ohne Deckel (Gegenrichtung der Deckelkanten)
+    C = P.F[nonc:]
+    und = {}
+    for a, b, c in C.tolist():
+        for x, y in ((a, b), (b, c), (c, a)):
+            und[(min(x, y), max(x, y))] = und.get((min(x, y), max(x, y)), 0) + 1
+    for a, b, c in C.tolist():
+        for x, y in ((a, b), (b, c), (c, a)):
+            if und[(min(x, y), max(x, y))] == 1:
+                edges.append((y, x))
+    V = [P.V]
+    nv = len(P.V)
+    rings = []
+    into = -outward
+    for c, r in holes:
+        R = _ring(c, u, v, r)
+        ids = list(range(nv, nv + len(R)))
+        V.append(R)
+        nv += len(R)
+        rings.append(ids)
+    Vall = np.vstack(V)
+    tris, emerg = cap_triangles(edges, Vall, outward, flip=False, extra_holes=rings)
+    tube = []
+    for ids in rings:
+        bot = list(range(nv, nv + len(ids)))
+        Vall = np.vstack([Vall, Vall[ids] + into * h])
+        nv += len(ids)
+        cb = nv
+        Vall = np.vstack([Vall, Vall[bot].mean(axis=0)[None, :]])
+        nv += 1
+        # Richtung der Lochkanten im Deckel bestimmen; die Rohrwand braucht die Gegenrichtung
+        capdir = set()
+        for a, b, c in tris:
+            for x, y in ((a, b), (b, c), (c, a)):
+                capdir.add((x, y))
+        k = len(ids)
+        for i in range(k):
+            a_, b_ = ids[i], ids[(i + 1) % k]
+            ba_, bb_ = bot[i], bot[(i + 1) % k]
+            if (a_, b_) in capdir:                                # Deckel hat a->b: Wand braucht b->a
+                tube += [(b_, a_, ba_), (b_, ba_, bb_), (cb, bb_, ba_)]
+            else:                                                 # Deckel hat b->a
+                tube += [(a_, b_, bb_), (a_, bb_, ba_), (cb, ba_, bb_)]
+    newF = np.vstack([P.F[:nonc], np.array(tris, dtype=np.int64).reshape(-1, 3), np.array(tube, dtype=np.int64).reshape(-1, 3)])
+    P.V, P.F = Vall, newF
+    P.n_cap = len(newF) - nonc
 
 
 # ============================================================================= Schnitt
@@ -1894,6 +2229,8 @@ def make_sidecar(res, fmt, stats, files):
                        "hash": triangle_hash(p.V, p.F, precision), "src": enc_array(p.src.astype(np.int64))} for i, p in enumerate(res.parts)]}
     if res.names:
         side["names"] = {str(k): v for k, v in sorted(res.names.items())}
+    if getattr(res, "dowels", None):                                  # nur mit --dowels: Loecher, Stift (geschlossene Netze ohne Duebel behalten dieselbe Begleitdatei)
+        side["dowels"] = res.dowels
     if res.report.get("open_input"):                                  # nur bei Netzen mit Loechern: geschlossene Netze behalten dieselbe Begleitdatei wie 0.3.1
         side["source"]["open_edges"] = int(edge_report(src.F, len(src.V))["open"])
         side["source"]["open_cuts"] = int(res.report.get("open_cuts", 0))
@@ -2082,7 +2419,11 @@ def write_split(res, outdir, fmt, inputs=()):
     else:
         files = [("part_%d.%s" % (pid, fmt), None) for pid in ids]
         names = [f for f, _ in files]
-    owned = prepare_outdir(outdir, names + [SIDECAR], inputs)
+    pin = None
+    if getattr(res, "dowels", None) and res.dowels["holes"]:
+        pin = dowel_pin(res.dowels["pin_d"], res.dowels["pin_length"])
+        res.dowels["pin"] = {"file": DOWEL_PIN_FILE, "count": len(res.dowels["holes"]), "hash": triangle_hash(pin.V, pin.F, "float32")}
+    owned = prepare_outdir(outdir, names + [SIDECAR] + ([DOWEL_PIN_FILE] if pin else []), inputs)
     stats = mesh_stats(res.source.V, res.source.F)
     side = make_sidecar(res, fmt, stats, files)
     out = Path(outdir)
@@ -2096,6 +2437,9 @@ def write_split(res, outdir, fmt, inputs=()):
                 write_durable(staging / fn, mesh_bytes(fmt, p.V, p.F, "part_%d" % p.id))
         write_durable(staging / SIDECAR, json.dumps(side, indent=1).encode("utf-8"))
         allnames = names + [SIDECAR]
+        if pin is not None:
+            write_durable(staging / DOWEL_PIN_FILE, stl_bytes(pin.V, pin.F))
+            allnames.append(DOWEL_PIN_FILE)
         # was eine fruehere Ausgabe hinterlassen hat und jetzt nicht mehr dazugehoert, wird mit zur Seite gelegt
         stale = sorted(n for n in owned if n not in allnames and (out / n).is_file())
         publish_files(staging, allnames, out, drop=stale)
@@ -2195,6 +2539,10 @@ def _check_cap_planes(side, parts, prec):
             dist = np.abs(T @ n - d).max(axis=1)
             ok_any |= dist <= tol
             best = np.minimum(best, dist)
+        if side.get("dowels") and side["dowels"].get("holes"):                    # Wand und Boden der Duebelloecher gehoeren zum Deckel
+            ondw = _on_dowel(T.reshape(-1, 3), side["dowels"]["holes"], max(tol, 1e-6 * extent)).reshape(-1, 3).all(axis=1)
+            best = np.where(ondw & ~ok_any, 0.0, best)
+            ok_any |= ondw
         n_bad += int((~ok_any).sum())
         if len(best):
             worst = max(worst, float(best.max()))
@@ -2255,6 +2603,7 @@ def verify_folder(folder, source=None):
                 all_even = False
                 notes.append("Teil %d: Euler-Zahl %d ungerade" % (pid, st["euler"]))
     sv, sa, diag = side["source"]["volume"], side["source"]["area"], side["source"]["diag"]
+    removed_vol = float(side["dowels"]["volume_removed"]) if side.get("dowels") else 0.0     # Duebelloecher: so viel Volumen fehlt mit Absicht
     if side["mode"] == "labels":
         add("flaeche", abs(area_sum - sa) <= rel_a * max(sa, 1e-300), "Flaeche der Teile %.9g, Original %.9g" % (area_sum, sa))
     else:
@@ -2278,8 +2627,8 @@ def verify_folder(folder, source=None):
             add("volumen", abs(vo - so) <= rel_v * max(abs(so), mag * mag * mag * 1e-6, diag * sa * 1e-6, 1e-300),
                 "Summe der Teile %.12g, Original %.12g (bezogen auf den Ursprung, Netz mit Loechern)" % (vo, so))
         elif has_cap:
-            add("volumen", abs(vol_sum - sv) <= rel_v * max(abs(sv), diag * sa * 1e-6, 1e-300),
-                "Summe der Teile %.12g, Original %.12g" % (vol_sum, sv))
+            add("volumen", abs(vol_sum + removed_vol - sv) <= rel_v * max(abs(sv), diag * sa * 1e-6, 1e-300),
+                "Summe der Teile %.12g, Original %.12g%s" % (vol_sum, sv, (" (Duebelloecher %.6g abgezogen)" % removed_vol) if removed_vol else ""))
         add("flaeche", abs(area_sum - sa) <= rel_a * max(sa, 1e-300), "Flaeche ohne Deckel %.9g, Original %.9g" % (area_sum, sa))
     # 3. naeherungsweises Zusammensetzen ohne Begleitdatei + Hausdorff gegen die Quelle
     if source is not None:
@@ -2288,7 +2637,10 @@ def verify_folder(folder, source=None):
         add("quelle", sh == side["source"]["hash"], "Quelldatei %s... %s Hash in der Begleitdatei" % (sh[:12], "=" if sh == side["source"]["hash"] else "!="))
         add("quelle-reihenfolge", sequence_hash(src_mesh.V, src_mesh.F, prec) == side["source"]["order_hash"],
             "Dreiecksreihenfolge der Quelldatei stimmt mit der Begleitdatei ueberein")
-        naive = join_plain([Mesh(V, F) for _, V, F in parts]) if side["mode"] != "labels" else joined
+        if side.get("dowels") and side["dowels"].get("holes"):                    # Duebelwand liegt im Inneren: ohne Deckel vergleichen
+            naive = join_plain([Mesh(V, F[:len(F) - m["cap_faces"]]) for m, (_, V, F) in zip(side["parts"], parts)])
+        else:
+            naive = join_plain([Mesh(V, F) for _, V, F in parts]) if side["mode"] != "labels" else joined
         # Flaechenlose Dreiecke (auch die Stuecke, in die ein Schnitt sie zerlegt) tragen keine Flaeche bei: auf beiden Seiten weglassen,
         # sonst zaehlen ihre Eckpunkte allein ueber den Abstand
         sF = src_mesh.F[_face_areas(src_mesh.V, src_mesh.F) > 0]
@@ -2438,6 +2790,15 @@ def cmd_split(a):
                     say("Hinweis: Teil %d ist nicht wasserdicht (%d offene, %d falsch orientierte Kanten) - die Ebene beruehrt das Netz vermutlich an einer Kante oder Flaeche." % (p.id, er["open"], er["bad"]))
         if res.report["cap_emergencies"]:
             say("Hinweis: %d Deckel-Dreiecke mussten im Notverfahren gebildet werden - bitte mit `verify` pruefen." % res.report["cap_emergencies"])
+    if getattr(a, "dowels", None):
+        res.dowels = place_dowels(res, a.dowels, a.dowel_d, a.dowel_depth, a.clearance, a.depth_clearance, a.wall)
+        dw = res.dowels
+        for w in dw["skipped"]:
+            say("Hinweis: Duebel: " + w)
+        if dw["holes"]:
+            say("Duebel: Loecher je Teil %d, Loch-Durchmesser %.4g mm gesamt (Stift %.4g mm gesamt + Spiel %.4g mm je Seite), Lochtiefe %.4g mm je Seite (Spiel in der Tiefe %.4g mm je Seite), "
+                "Stiftlaenge %.4g mm gesamt, Stifte %d (Datei %s)." % (len(dw["holes"]), 2 * dw["holes"][0]["radius"], dw["pin_d"], dw["clearance_radial"], dw["holes"][0]["depth"],
+                                                                 dw["clearance_depth"], dw["pin_length"], len(dw["holes"]), DOWEL_PIN_FILE))
     side = write_split(res, a.outdir, a.format, inputs=[a.input])
     say("%d Teile + %s in %s geschrieben (%s)." % (len(res.parts), SIDECAR, a.outdir, a.format))
     if a.verify:
@@ -2445,6 +2806,42 @@ def cmd_split(a):
         report_verify(r)
         if not r["ok"]:
             fail("Pruefung fehlgeschlagen: %s." % ", ".join(c[0] for c in r["checks"] if not c[1]))
+
+
+def cmd_testpiece(a):
+    """Probestueck: ein Block mit einer Reihe Loecher, je eines je Spiel (links das kleinste), dazu ein Stift - zum Ausprobieren am eigenen Drucker."""
+    try:
+        cl = sorted(float(x) for x in a.clearances.split(","))
+    except ValueError:
+        cl = []
+    if not cl or any(not (math.isfinite(c) and 0 <= c < a.dowel_d) for c in cl) or not (a.dowel_d > 0 and a.dowel_depth > 0) or len(cl) > 12:
+        fail("--clearances: 1 bis 12 Zahlen ab 0, kleiner als der Durchmesser, z. B. 0.1,0.15,0.2; --dowel-d und --dowel-depth groesser als null.")
+    r_max = a.dowel_d / 2 + cl[-1]
+    pitch = 2 * (r_max + DOWEL_WALL) + 2.0
+    sx, sy = pitch * len(cl), pitch
+    h_hole = a.dowel_depth + a.depth_clearance
+    sz = h_hole + DOWEL_WALL + 2.0
+    V = np.array([[0, 0, 0], [sx, 0, 0], [sx, sy, 0], [0, sy, 0], [0, 0, sz], [sx, 0, sz], [sx, sy, sz], [0, sy, sz]], dtype=np.float64)
+    F = np.array([(0, 2, 1), (0, 3, 2), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7),
+                  (4, 5, 6), (4, 6, 7)], dtype=np.int64)                 # Deckel (oben) zuletzt
+    P = Part(0, V, F, np.arange(10), 2)
+    n = np.array([0.0, 0.0, 1.0])
+    u, v = _plane_frame(n)
+    holes = [(np.array([pitch * (i + 0.5), sy / 2, sz]), a.dowel_d / 2 + c) for i, c in enumerate(cl)]
+    _drill(P, holes, n, u, v, h_hole)
+    er = edge_report(P.F, len(P.V))
+    if not er["watertight"]:
+        fail("Interner Fehler: das Probestueck ist nicht wasserdicht.")
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    save_atomic(stl_bytes(P.V, P.F), out / "testpiece.stl")
+    pin = dowel_pin(a.dowel_d, 2 * a.dowel_depth)
+    save_atomic(stl_bytes(pin.V, pin.F), out / "pin.stl")
+    say("Probestueck %s: %d Loecher von links nach rechts, Stift-Durchmesser %.4g mm gesamt, Stiftlaenge %.4g mm gesamt (pin.stl); Lochtiefe %.4g mm je Seite (Spiel in der Tiefe %.4g mm je Seite)."
+        % (out / "testpiece.stl", len(cl), a.dowel_d, 2 * a.dowel_depth, h_hole, a.depth_clearance))
+    for i, c in enumerate(cl):
+        say("  Loch %d: Spiel %g mm je Seite (Loch-Durchmesser %.4g mm gesamt)" % (i + 1, c, a.dowel_d + 2 * c))
+    say("Das Loch, in dem der Stift ohne Kraft sitzt und nicht wackelt, gibt das Spiel fuer --clearance. Am Drucker ungeprueft, bis du es ausprobiert hast.")
 
 
 def report_verify(r):
@@ -2571,11 +2968,25 @@ def build_parser(parser_class=argparse.ArgumentParser):
     s.add_argument("--labels", help="Zuordnungskarte (.npy/.json/.csv): ein Teilnummer pro Dreieck, Geometrie bleibt unveraendert")
     s.add_argument("--format", choices=FORMATS, default="stl", help="Dateiformat der Teile (3mf und glb: alle Teile in einer Datei)")
     s.add_argument("--no-cap", action="store_true", help="ohne Deckel schneiden")
+    s.add_argument("--dowels", type=int, nargs="?", const=2, help="Duebel: so viele Loecher (Vorgabe 2) in beide Schnittflaechen, dazu ein Stift als %s (nur mit genau einer Ebene)" % DOWEL_PIN_FILE)
+    s.add_argument("--dowel-d", type=float, default=DOWEL_D, help="Stift-Durchmesser in mm (Vorgabe %(default)s)")
+    s.add_argument("--dowel-depth", type=float, default=DOWEL_DEPTH, help="Stifttiefe je Teil in mm, der Stift ist doppelt so lang (Vorgabe %(default)s)")
+    s.add_argument("--clearance", type=float, default=DOWEL_CLEARANCE, help="Spiel je Seite radial in mm (Vorgabe %(default)s)")
+    s.add_argument("--depth-clearance", type=float, default=DOWEL_DEPTH_CLEARANCE, help="Spiel in der Tiefe je Loch in mm (Vorgabe %(default)s)")
+    s.add_argument("--wall", type=float, default=DOWEL_WALL, help="Mindestwand zwischen Loch und Aussenhaut in mm; sonst wird das Loch weggelassen (Vorgabe %(default)s)")
     s.add_argument("--cap", choices=("on", "auto"), default="on", help="Netz mit Loechern: on = Schnitt, der ein Loch trifft, bricht ab; auto = dieses Teil bleibt ohne Deckel und wird gemeldet")
     s.add_argument("--snap", type=float, default=1e-12, help="Eckpunkte naeher als dieser Anteil der Koordinatengroesse an der Ebene gelten als auf der Ebene (Rundungsrauschen); 0 = exakter Vorzeichentest")
     s.add_argument("--flip", action="store_true", help="Umlaufsinn der Dreiecke umdrehen (Netz ist nach innen orientiert)")
     s.add_argument("--verify", action="store_true", help="danach die gespeicherten Dateien einlesen und den Rundlauf pruefen")
     s.set_defaults(fn=cmd_split)
+
+    s = sub.add_parser("testpiece", help="Probestueck fuer das Duebelspiel: Block mit Loechern fuer mehrere Spiele und ein Stift")
+    s.add_argument("--out", required=True, help="Ordner fuer testpiece.stl und pin.stl")
+    s.add_argument("--clearances", default="0.1,0.15,0.2,0.25", help="Spiele je Seite in mm, mit Komma (Vorgabe %(default)s)")
+    s.add_argument("--dowel-d", type=float, default=DOWEL_D, help="Stift-Durchmesser in mm (Vorgabe %(default)s)")
+    s.add_argument("--dowel-depth", type=float, default=DOWEL_DEPTH, help="Stifttiefe in mm (Vorgabe %(default)s)")
+    s.add_argument("--depth-clearance", type=float, default=DOWEL_DEPTH_CLEARANCE, help="Spiel in der Tiefe in mm (Vorgabe %(default)s)")
+    s.set_defaults(fn=cmd_testpiece)
 
     s = sub.add_parser("join", help="Teile zusammensetzen")
     s.add_argument("parts", nargs="+", help="Ordner mit meshcut.json (bitgenau) oder einzelne Dateien (Naeherung)")
