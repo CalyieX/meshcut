@@ -1920,6 +1920,41 @@ def _patch_findings(sc, Pr, X, tris, opp_tris):
     return flipped, hits
 
 
+FOLD_ANGLE = 90.0                                                # Grad: staerker gefaltete Fuellung (innen oder gegen den Rand) macht das Urteil "unsicher"
+
+
+def _fill_fold(sc, rloop, X, tris):
+    """Groesste Falte der Fuellung in Grad: Winkel zwischen den Normalen zweier Fuelldreiecke an einer gemeinsamen Kante oder zwischen einem
+    Fuelldreieck und der behaltenen Flaeche ueber seiner Randkante k -> k+1. Rueckgabe: (Winkel, "innen" oder "am Lochrand").
+    rloop ist die umgedrehte Randschleife: die behaltene Flaeche an der Kante k -> k+1 steht bei rloop[k + 1][4]."""
+    m = len(rloop)
+    X = np.asarray(X, dtype=np.float64)
+    T = np.asarray(tris, dtype=np.int64)
+    nrm = np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]])
+    nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1), 1e-300)[:, None]
+    owner = {}
+    for i, (a, b, c) in enumerate(T.tolist()):
+        for u, v in ((a, b), (b, c), (c, a)):
+            owner[(u, v)] = i
+    worst, where = 0.0, "innen"
+    for (u, v), i in owner.items():
+        j = owner.get((v, u))
+        if j is not None:
+            if i < j:
+                ang = math.degrees(math.acos(max(-1.0, min(1.0, float(nrm[i] @ nrm[j])))))
+                if ang > worst:
+                    worst, where = ang, "innen"
+        elif u < m and v == (u + 1) % m:
+            q = sc.V[[cc[0] for cc in sc.faces[rloop[v][4]].c]]
+            on = np.cross(q - q.mean(axis=0), np.roll(q, -1, axis=0) - q.mean(axis=0)).sum(axis=0)
+            ln = float(np.linalg.norm(on))
+            if ln > 0:
+                ang = math.degrees(math.acos(max(-1.0, min(1.0, float(on @ nrm[i]) / ln))))
+                if ang > worst:
+                    worst, where = ang, "am Lochrand"
+    return worst, where
+
+
 def _stitch(sc, rloop, Pr, X, tris, ref, has_n, filler_name):
     """Einzige Stelle, die eine Fuellung einnaeht: Vertrag pruefen, Befunde zaehlen, dann Eckpunkte, UV und Normalen anlegen."""
     m = len(rloop)
@@ -1930,6 +1965,10 @@ def _stitch(sc, rloop, Pr, X, tris, ref, has_n, filler_name):
     flipped, hits = _patch_findings(sc, Pr, X, tris, None)
     sc.fill_flipped += flipped
     sc.fill_selfx += hits
+    fold, where = _fill_fold(sc, rloop, X, tris)
+    if fold > FOLD_ANGLE:
+        sc.fill_unsure.append("die Fuellung faltet sich %s um %.0f Grad: dort liegt vermutlich eine Kante, die die Fuellung nicht kennt, sie ist "
+                              "an dieser Stelle geschaetzt" % (where, fold))
     # Eckpunkte, UV und Normalen
     arr = _rim_uv(sc, rloop)
     have_uv = arr is not None

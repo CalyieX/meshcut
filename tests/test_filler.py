@@ -59,6 +59,9 @@ if mode == "spike":                            # erstes Ohr mit einem Punkt weit
     s_ = (P[a] + P[b] + P[cc]) / 3 - n * offset * diam
     pts = [s_.tolist()]
     tris += [[a, b, m], [b, cc, m], [cc, a, m]]
+if mode == "cone":                             # Kegel nach innen: jedes Dreieck haengt am Rand und an einer Spitze OFFSET x Randdurchmesser unter der Mitte
+    pts = [(c - n * offset * diam).tolist()]
+    tris = [[k, (k + 1) % m, m] for k in range(m)]
 if mode == "fold":                             # Faecher um einen Punkt ausserhalb des Rands: die Dreiecke auf der Rueckseite liegen falsch herum
     pts = [(c + (P[0] - c) * 2.5).tolist()]
     tris = [[k, (k + 1) % m, m] for k in range(m)]
@@ -149,6 +152,35 @@ def test_filler_with_triangles_folded_back_is_not_ok(tmp_path, fan_cmd):
     assert "falsch herum" in r["reason"]
 
 
+def test_fill_that_folds_is_unsure_and_says_so(tmp_path, fan_cmd):
+    # F-dev thingi_387871 1 %: zwei Dreiecke am Rand standen ueber 90 Grad gegen die Flaeche daneben, ohne gegen ihre Fuellnachbarn umzuklappen.
+    fan_cmd("cone", offset=0.4)                                                            # Kegel nach innen: Randdreiecke und Spitze falten ueber 90 Grad
+    r = remove(tmp_path, filler="command")
+    assert r["verdict"] != "ok"
+    assert "die Fuellung faltet sich" in r["reason"]
+
+
+def test_fill_fold_measures_inner_edges_and_the_rim():
+    # F-dev thingi_395055 1 %: ein Fuelldreieck stand 109 Grad gegen einen Fuellnachbarn, die Summe der Nachbarn zeigte aber noch richtig.
+    sc = ed.Scene()
+    sc.V = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0.5, -1, 0]], float)
+    sc.faces = [ed.Face([(0, -1, -1), (1, -1, -1), (4, -1, -1)], "", "", "", "")]          # behaltene Flaeche an der Randkante 0 -> 1, falsch herum (Normale -z)
+    rloop = [(0, 0, -1, -1, 0), (1, 1, -1, -1, 0), (2, 2, -1, -1, 0), (3, 3, -1, -1, 0)]
+    X = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
+    flat = [(0, 1, 2), (0, 2, 3)]
+    ang, where = ed._fill_fold(sc, rloop, X, flat)
+    assert ang == pytest.approx(180.0) and where == "am Lochrand"                           # Fuellung zeigt nach +z, die Flaeche daneben nach -z
+    sc.faces[0] = ed.Face([(1, -1, -1), (0, -1, -1), (4, -1, -1)], "", "", "", "")          # richtig herum (Kante 1 -> 0): Normale +z wie die Fuellung
+    assert ed._fill_fold(sc, rloop, X, flat)[0] == pytest.approx(0.0)
+    bent = X.copy()
+    bent[3] = [0.0, 1.0, -0.2]                                                             # zweites Dreieck um die Diagonale nach unten geklappt ...
+    a, _ = ed._fill_fold(sc, rloop, bent, flat)
+    assert 0 < a < 90
+    bent[3] = [1.5, 0.2, 0.3]                                                              # ... und ueber die Diagonale zurueckgefaltet
+    a, where = ed._fill_fold(sc, rloop, bent, flat)
+    assert a > 90 and where == "innen"
+
+
 def test_command_filler_without_the_variable_fails_loudly(tmp_path, monkeypatch):
     monkeypatch.delenv("MESHCUT_FILLER_CMD", raising=False)
     with pytest.raises(mc.MeshcutError, match="MESHCUT_FILLER_CMD"):
@@ -172,3 +204,23 @@ def test_contract_unit():
     assert ed._patch_contract(Pr, X, good[1:]).startswith("Randkante 0 ")                  # der Grund nennt die Randkante, an der es fehlt
     assert ed._patch_contract(Pr, X, [(b, a, c) for a, b, c in good]).startswith("Randkante 0 ")
     assert "entartet" in ed._patch_contract(Pr, np.vstack([Pr, [[0.5, 0.0, 0.0]]]), good)
+
+
+def test_fill_fold_takes_the_kept_face_of_the_same_rim_edge():
+    # Die behaltene Flaeche an der Randkante k -> k+1 steht bei rloop[k + 1][4] (rloop ist die umgedrehte Schleife); die erste Fassung las
+    # rloop[k][4] und verglich so mit der Flaeche der Nachbarkante (an thingi_387871: 26 von 32 Kanten falsch).
+    # Faecher aus drei Dreiecken um Punkt 0, je um 50 Grad gegeneinander gekippt; jede behaltene Flaeche liegt in der Ebene ihres Fuelldreiecks.
+    a = np.radians(50)
+    c, s = np.cos(a), np.sin(a)
+    X = np.array([[0, 0, 0], [0.5, -c, s], [1, 0, 0], [0, 1, 0], [-c, 0.5, s]], float)
+    tris = [(0, 1, 2), (0, 2, 3), (0, 3, 4)]
+    owner = {(0, 1): 2, (1, 2): 0, (2, 3): 0, (3, 4): 0, (4, 0): 3}                         # Randkante -> gegenueberliegende Ecke im Fuelldreieck
+    sc = ed.Scene()
+    sc.V = np.vstack([X] + [X[u] + X[v] - X[o] for (u, v), o in owner.items()])           # gespiegelt: gleiche Ebene, andere Seite der Kante
+    sc.faces = [ed.Face([(v, -1, -1), (u, -1, -1), (5 + k, -1, -1)], "", "", "", "") for k, (u, v) in enumerate(owner)]
+    m = 5
+    rloop = [None] * m
+    for k, (u, v) in enumerate(owner):
+        rloop[v] = (v, v, -1, -1, k)                                                       # Flaeche der Kante u -> v steht bei rloop[v]
+    ang, where = ed._fill_fold(sc, rloop, X, tris)
+    assert ang == pytest.approx(50.0, abs=1e-6) and where == "innen"                        # nur die beiden inneren Kanten knicken; jede Randkante 0 Grad

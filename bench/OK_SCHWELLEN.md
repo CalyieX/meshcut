@@ -38,3 +38,16 @@ Korrektur vor dem Commit: ein erster Lauf hatte die Flecken mit falschen Startwe
 deshalb 20 Grad nahegelegt; aufgefallen, weil bench/ki/bestand.py fuer cheburashka/fandisk/spot 1 % andere Werte zeigte. Nur der korrigierte Lauf zaehlt.
 Ehrlich: die Grenze ist aus diesen Messwerten abgeleitet; die Pruefung gegen ungesehene Faelle ist die blinde Menge F-blind (bench/BLIND_FUELLER.md).
 Befund am Rand: eine einzelne offene ebene Platte mit Loch in der Mitte bricht schon in 0.3.1 laut mit 'Selbstpruefung fehlgeschlagen' ab (kein stiller Fehler, nicht Thema dieses Schritts).
+
+## Nachtrag 13.12.2026 (KI-Niveau-Plan Schritt 3): Falten der Fuellung (FOLD_ANGLE = 90 Grad)
+Anlass: auf F-dev (vor jedem blinden Lauf) blieben nach Schritt 3a zwei verschwiegene Fehler: thingi_395055 1 % mit dem eingebauten Fueller (ein Fuelldreieck
+111 Grad zur Wahrheit; gegen einen Fuellnachbarn 109 Grad, die Summe der drei Nachbarn zeigte aber noch richtig, darum zaehlte die Umklapp-Pruefung es nicht)
+und thingi_387871 1 % mit dem CGAL-Adapter (zwei Randdreiecke 96 und 92 Grad zur Wahrheit, gegen die behaltene Flaeche ueber ihrer Randkante 94 und 103 Grad).
+Neue Regel in `_stitch` (gilt fuer jeden Fueller): steht ein Fuelldreieck gegen einen Fuellnachbarn oder gegen die behaltene Flaeche ueber seiner Randkante
+um mehr als 90 Grad, ist das Urteil 'unsicher' mit Grund ("die Fuellung faltet sich ... um N Grad"). 90 Grad ist die Grenze, ab der zwei Flaechen gegeneinander
+statt nebeneinander liegen; sie wurde nicht an den Faellen eingestellt.
+Wirkung auf F-dev (45 Faelle je Fueller, Rohdaten meshcut-ki-niveau-runs/fill_dev_fa_fold.json, fill_dev_fb_fold.json): verschwiegen 1 -> 0 (eingebaut) und
+1 -> 0 (CGAL-Adapter); Fehlalarme (Falte gemeldet, Fall aber gut) 3 bzw. 4. Bestand: Geometrie unveraendert, ein Urteil mehr geaendert als nach Schritt 3a
+(teapot 6 % ok -> unsicher, Falte am Rand 95 Grad; der Fall ist gut, also ein Fehlalarm).
+Nebenbefund: die erste Fassung las die behaltene Flaeche an der Randkante k -> k+1 bei rloop[k][4]; richtig ist rloop[k + 1][4] (rloop ist die umgedrehte
+Schleife). Geprueft an thingi_387871: 26 von 32 Kanten falsch zugeordnet, danach 0. Der Einheitstest test_fill_fold_measures_inner_edges_and_the_rim haelt es fest.
