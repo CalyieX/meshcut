@@ -6,7 +6,7 @@ Aus 2-5 Einzelteilen der Menge P-dev bzw. P-blind (corpus.py) wird je Startwert 
        kommt aus manifold3d selbst (run_original_id): jedes Dreieck der Vereinigung stammt aus genau einem Teil. Das ist der Kernfall (3D-Druck).
 Teile, die nach der Vereinigung keine Flaeche mehr haben (ganz verschluckt), werden neu gelegt; das Netz muss genau eine Huelle haben.
 
-Aufruf: python bench/ki/compose.py [--set dev|blind]   -> Cache/composites/<name>_{sep,mrg}.stl + _labels.npy, Liste composites_<set>.json
+Aufruf: python bench/ki/compose.py [--set dev|blind|blind2]   -> Cache/composites/<name>_{sep,mrg}.stl + _labels.npy, Liste composites_<set>.json
 """
 import argparse
 import sys
@@ -20,8 +20,9 @@ import numpy as np
 import kkmeshcut as mc  # noqa: E402
 import kkmeshcut_ai as ai  # noqa: E402
 
-COUNTS = {"dev": 20, "blind": 100}
-SEED0 = {"dev": 70_000, "blind": 90_000}
+COUNTS = {"dev": 20, "blind": 100, "blind2": 100}
+SEED0 = {"dev": 70_000, "blind": 90_000, "blind2": 95_000}                # blind2: Ueberarbeitung S, neue Teile (P-blind2) und neue Startwerte
+PREFIX = {"dev": "sd", "blind": "sb", "blind2": "sn"}
 
 
 def _rot(rng):
@@ -108,7 +109,7 @@ def make_set(which, cache):
             print("Startwert %d: keine gueltige Anordnung, naechster" % (seed - 1))
             continue
         Vs, Fs, ls, Vm, Fm, lm = res
-        nm = "s%s_%03d" % (which[0], len(rows))
+        nm = "%s_%03d" % (PREFIX[which], len(rows))
         files = {}
         for tag, V, F, lab in (("sep", Vs, Fs, ls), ("mrg", Vm, Fm, lm)):
             p = out_dir / ("%s_%s.stl" % (nm, tag))
@@ -133,7 +134,7 @@ def load_case(row, tag, cache):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("dev", "blind"), default="dev")
+    ap.add_argument("--set", choices=("dev", "blind", "blind2"), default="dev")
     ap.add_argument("--cache", default=str(common.DEFAULT_CACHE))
     a = ap.parse_args()
     common.low_priority()

@@ -7,7 +7,7 @@ Verfahren (je genau EINE Einstellung, keine Orakel-Auswahl, Teilezahl wird NICHT
   Modelle:    GeoSAM2, Find3D, SAMPart3D, CGAL-SDF: nicht lauffaehig bzw. nicht gemessen (Gruende in VERSUCHE.md)
 Gueltigkeit: 'alles_ein_teil' und 'referenz' muessen klar verschiedene Werte liefern, 'boese_vertauscht' muss schlecht sein, sonst ungueltig.
 
-Aufruf: python bench/ki/run_seg.py --set dev|blind --out ERGEBNIS.json [--limit N]
+Aufruf: python bench/ki/run_seg.py --set dev|blind|blind2 --out ERGEBNIS.json [--limit N]
 """
 import argparse
 import sys
@@ -60,7 +60,7 @@ def roundtrip(mesh, td):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("dev", "blind"), required=True)
+    ap.add_argument("--set", choices=("dev", "blind", "blind2"), required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default=str(common.DEFAULT_CACHE))
     ap.add_argument("--limit", type=int)

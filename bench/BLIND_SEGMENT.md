@@ -30,3 +30,12 @@ Kein Ergebnis der blinden Menge liegt bei diesem Commit vor. Die blinde Menge wi
 
 ## Entwicklungsmessung vor dem Einfrieren (0.3.1, 20 Netze)
 Streuung der gepaarten Differenz je Netz 0,146 (Plan nahm 0,15 an) → 100 Netze bleiben.
+
+## Überarbeitung S (13.12.2026, vor dem Lauf auf S-blind2) – die eine Überarbeitung nach Plan 3.3
+**Anlass:** Spock hat den blinden Lauf auf 45388a9 nicht freigegeben. H1 dort: `mrg` 88/100 = **durchgefallen** (12 Netze ohne Ausgabe, weil `geometric` keinen Innenknick über 25° fand). Dieses Ergebnis bleibt so stehen; nichts wird herausgerechnet.
+**Änderung (angekündigt, vor jeder Messung auf der neuen Menge):** `segment --backend auto` fällt auf `kmeans` (Vorgabe 0.3.1) zurück, wenn `geometric` keine oder nicht die gewünschte Zahl Teilgrenzen findet, und meldet das als Hinweis. Ein gesetzter Modell-Befehl fällt nicht zurück. Keine Grenze, kein Schwellwert und keine Einstellung von `geometric` wurde geändert; die alte blinde Menge wurde für die Änderung nicht benutzt (nur die Fehlermeldung der 12 Fälle ist bekannt). Bestandscheck um `segment` erweitert (`bench/ki/bestand.py`). Code der Überarbeitung: Commit c9daef5.
+**Neue blinde Menge S-blind2:**
+- 100 zusammengesetzte Netze `sn_000…sn_099` (`bench/ki/composites_blind2.json`), Fassungen `sep`/`mrg` wie oben, Startwerte 95000–95099.
+- Teile aus der neuen Menge `P-blind2` (60 Modelle, `corpus.py blind2`): gleiche Bedingungen und Reihenfolge wie `P`, aber kein Teil aus `P-dev` oder `P-blind` (S hat keines davon je gesehen). Abweichung: neue Teile ganz ohne Vorgeschichte gibt es im Bereich nur 29, darum dürfen Netze aus `F-*`/`C-*` dabei sein (dort nur für Füllen/Schneiden benutzt). Prüfsumme `P-blind2`: `7c9839d3299d0dfef5ab18c45f366ff3252087f7ec005dc3268d33e0873a7016`.
+- Prüfsumme der Liste (Name + SHA-256 je Fassung, wie oben): `86b90a6d251b2cfaab017886670be727cdecd0f8a075a393a06e5058868d22dc`.
+- **Regeln, Gegner, Maße, Gültigkeit, H1 unverändert wie oben.** Lauf genau einmal: `python bench/ki/run_seg.py --set blind2 --out …`, Schnappschuss des Commits, der diesen Nachtrag enthält oder unmittelbar folgt und nur das Paket ändert. Danach keine weitere Überarbeitung von S in diesem Zweig.

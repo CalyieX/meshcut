@@ -15,6 +15,7 @@ Aufteilung Entwicklung/blind: je Thing (bzw. Keenan-Modell) per SHA-256 von SALT
 Aufruf:
   python bench/ki/corpus.py manifest      # Liste bauen (laedt Metadaten + Keenan-Zips, fragt Pruefsummen bei Hugging Face ab)
   python bench/ki/corpus.py fetch [--set F-dev ...]   # Netze laden und gegen die Pruefsumme pruefen
+  python bench/ki/corpus.py blind2        # Ueberarbeitung S: neue blinde Teile-Menge P-blind2 (einmal)
 """
 import argparse
 import csv
@@ -104,7 +105,8 @@ def _comp(F):
     return ai.shell_labels(mc.Mesh(np.zeros((int(F.max()) + 1, 3)), F))
 
 
-def build_manifest(cache):
+def _candidates(cache):
+    """Alle Netze, die Lizenz und Netzbedingungen erfuellen (Thingi10K + Keenan), mit dev-Kennzeichen und Reihenfolge. Rueckgabe: (Liste, meta_sha)."""
     meta = Path(cache) / "thingi_meta"
     meta.mkdir(parents=True, exist_ok=True)
     meta_sha = {}
@@ -148,6 +150,22 @@ def build_manifest(cache):
     for c in cands:
         c["dev"] = is_dev(c["key"])
         c["order"] = order_key(c["key"])
+    return cands, meta_sha
+
+
+def _finish(c, sha):
+    c.pop("order"); c.pop("rank")
+    if c["source"] == "thingi10k":
+        p = "raw_meshes/%s.stl" % c["file_id"]
+        if not sha.get(p):
+            raise SystemExit("keine Pruefsumme fuer " + p)
+        c["url"] = "%s/resolve/%s/%s" % (HF, REV, p)
+        c["sha256"] = sha[p]
+    return c
+
+
+def build_manifest(cache):
+    cands, meta_sha = _candidates(cache)
     sets = {}
     for s, (lo, hi, nd, nb) in SETS.items():
         el = sorted((c for c in cands if lo <= c["faces"] <= hi), key=lambda c: (c["rank"], c["order"]))
@@ -161,18 +179,38 @@ def build_manifest(cache):
     paths = ["raw_meshes/%s.stl" % c["file_id"] for c in by.values() if c["source"] == "thingi10k"]
     sha = _hf_sizes(paths)
     for c in by.values():
-        c.pop("order"); c.pop("rank")
-        if c["source"] == "thingi10k":
-            p = "raw_meshes/%s.stl" % c["file_id"]
-            if not sha.get(p):
-                raise SystemExit("keine Pruefsumme fuer " + p)
-            c["url"] = "%s/resolve/%s/%s" % (HF, REV, p)
-            c["sha256"] = sha[p]
+        _finish(c, sha)
     man = {"thingi10k_revision": REV, "metadata_sha256": meta_sha, "salt": SALT, "sets": sets, "models": dict(sorted(by.items())),
            "set_hash": {k: common.list_hash(v) for k, v in sets.items()}}
     common.write_json(MANIFEST, man)
     for k, v in sets.items():
         print("%-8s %3d  %s" % (k, len(v), man["set_hash"][k][:16]))
+
+
+def add_blind2(cache, n=60):
+    """Ueberarbeitung S (Plan 3.3): neue blinde Teile-Menge P-blind2 - dieselben Bedingungen wie P (1 000-40 000 Dreiecke, nicht dev, gleiche
+    Reihenfolge), aber kein Netz, das S je gesehen hat (P-dev, P-blind). Netze aus F/C duerfen dabei sein: neue Teile ohne jede Vorgeschichte
+    gibt es im Bereich nur 29 (Stand 13.12.2026), zu wenig fuer 60. Die bestehenden Mengen und Modelle bleiben unveraendert."""
+    man = manifest()
+    if "P-blind2" in man["sets"]:
+        raise SystemExit("P-blind2 gibt es schon - eine blinde Menge wird nicht neu gezogen")
+    cands, _ = _candidates(cache)
+    used = set(man["sets"]["P-dev"]) | set(man["sets"]["P-blind"])
+    lo, hi = SETS["P"][:2]
+    el = sorted((c for c in cands if lo <= c["faces"] <= hi and not c["dev"] and c["name"] not in used), key=lambda c: (c["rank"], c["order"]))[:n]
+    if len(el) < n:
+        raise SystemExit("nur %d neue Teile" % len(el))
+    sha = _hf_sizes(["raw_meshes/%s.stl" % c["file_id"] for c in el if c["source"] == "thingi10k"])
+    for c in el:
+        c = _finish(c, sha)
+        if c["name"] in man["models"] and man["models"][c["name"]] != c:
+            raise SystemExit("Eintrag weicht ab: " + c["name"])
+        man["models"][c["name"]] = c
+    man["models"] = dict(sorted(man["models"].items()))
+    man["sets"]["P-blind2"] = [c["name"] for c in el]
+    man["set_hash"]["P-blind2"] = common.list_hash(man["sets"]["P-blind2"])
+    common.write_json(MANIFEST, man)
+    print("P-blind2 %d  %s" % (n, man["set_hash"]["P-blind2"]))
 
 
 def model_path(entry, cache):
@@ -214,12 +252,15 @@ def manifest():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("manifest", "fetch"))
+    ap.add_argument("cmd", choices=("manifest", "fetch", "blind2"))
     ap.add_argument("--cache", default=str(common.DEFAULT_CACHE))
     ap.add_argument("--set", action="append")
     a = ap.parse_args()
     if a.cmd == "manifest":
         build_manifest(a.cache)
+        return 0
+    if a.cmd == "blind2":
+        add_blind2(a.cache)
         return 0
     man = manifest()
     names = sorted({n for s in (a.set or man["sets"]) for n in man["sets"][s]})
