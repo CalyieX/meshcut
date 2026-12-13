@@ -72,10 +72,13 @@ def outside_unchanged(V0, T0, kept_idx, V1, T1):
 
 
 def _tri_tri(p, q):
-    """Schnitt zweier Dreiecke (je 3x3), ohne gemeinsame Ecken. Separating-Axis-Test (13 Achsen) - exakt genug fuer die Pruefung."""
+    """Schnitt zweier Dreiecke (je 3x3), ohne gemeinsame Ecken. Separating-Axis-Test mit 19 Achsen: 2 Normalen, 9 Kantenkreuze und - fuer
+    Dreiecke in derselben Ebene - die 6 Kantennormalen in der Ebene (n x e). Nachtrag 13.12.2026: mit nur 13 Achsen galten nebeneinander liegende,
+    sich nicht beruehrende Dreiecke derselben Ebene als Schnitt (gefunden an thingi_101330, laut Thingi10K ohne Selbstschnitt)."""
     ep = [p[1] - p[0], p[2] - p[1], p[0] - p[2]]
     eq = [q[1] - q[0], q[2] - q[1], q[0] - q[2]]
-    axes = [np.cross(ep[0], ep[1]), np.cross(eq[0], eq[1])] + [np.cross(a, b) for a in ep for b in eq]
+    np_, nq = np.cross(ep[0], ep[1]), np.cross(eq[0], eq[1])
+    axes = [np_, nq] + [np.cross(a, b) for a in ep for b in eq] + [np.cross(np_, a) for a in ep] + [np.cross(nq, b) for b in eq]
     scale = max(float(np.abs(p).max()), float(np.abs(q).max()), 1e-300)
     for ax in axes:
         n = float(np.linalg.norm(ax))
@@ -122,7 +125,8 @@ def _tri_tri_batch(P, Q):
     """Dieselbe Rechnung wie _tri_tri, fuer viele Paare (P[i], Q[i]) auf einmal (nur schneller, gleiches Ergebnis)."""
     ep = [P[:, 1] - P[:, 0], P[:, 2] - P[:, 1], P[:, 0] - P[:, 2]]
     eq = [Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 1], Q[:, 0] - Q[:, 2]]
-    axes = [np.cross(ep[0], ep[1]), np.cross(eq[0], eq[1])] + [np.cross(a, b) for a in ep for b in eq]
+    np_, nq = np.cross(ep[0], ep[1]), np.cross(eq[0], eq[1])
+    axes = [np_, nq] + [np.cross(a, b) for a in ep for b in eq] + [np.cross(np_, a) for a in ep] + [np.cross(nq, b) for b in eq]
     scale = np.maximum(np.maximum(np.abs(P).max(axis=(1, 2)), np.abs(Q).max(axis=(1, 2))), 1e-300)
     hit = np.ones(len(P), bool)
     for ax in axes:
@@ -137,20 +141,35 @@ def _tri_tri_batch(P, Q):
 
 
 def self_intersections_fast(V, T, focus):
-    """Wie self_intersections (gleiche Paare, gleicher Test), vektorisiert und ohne Zeitbudget."""
+    """Wie self_intersections (gleicher Test je Paar), ohne Zeitbudget. Kandidaten: Dreiecke, deren Umkugeln (um den Schwerpunkt) sich beruehren -
+    zwei Dreiecke, die sich schneiden, tun das immer; dazu wie dort Huellquader und keine gemeinsame Ecke (nach Lage)."""
+    from scipy.spatial import cKDTree
     V, T = np.asarray(V, float), np.asarray(T, np.int64)
     _, pid = np.unique(V, axis=0, return_inverse=True)
     pid = pid.reshape(-1)
     PT = pid[T]
     P = V[T]
     lo, hi = P.min(axis=1), P.max(axis=1)
+    cen = P.mean(axis=1)
+    rad = np.linalg.norm(P - cen[:, None, :], axis=2).max(axis=1)
+    scale = float(np.abs(P).max()) if len(P) else 1.0
+    slack = 1e-9 * max(scale, 1e-300)
     focus = np.asarray(list(focus), np.int64)
     isf = np.zeros(len(T), bool)
     isf[focus] = True
+    # Baeume je Groessenklasse (Umkugelradius in Zweierpotenzen): ein langes Dreieck macht den Suchradius der kleinen nicht gross
+    cls = np.floor(np.log2(np.maximum(rad, 1e-300))).astype(np.int64)
+    groups = []
+    for c in np.unique(cls):
+        idx = np.nonzero(cls == c)[0]
+        groups.append((idx, cKDTree(cen[idx]), float(rad[idx].max())))
+    per = [g[1].query_ball_point(cen[focus], rad[focus] + g[2] + slack) for g in groups]
     hits = 0
-    for i in focus.tolist():
-        cand = np.nonzero((lo <= hi[i]).all(axis=1) & (hi >= lo[i]).all(axis=1))[0]
+    for k, i in enumerate(focus.tolist()):
+        cand = np.concatenate([g[0][np.asarray(lst[k], np.int64)] for g, lst in zip(groups, per)])
         cand = cand[(cand != i) & ~(isf[cand] & (cand < i))]
+        cand = cand[np.linalg.norm(cen[cand] - cen[i], axis=1) <= rad[cand] + rad[i] + slack]
+        cand = cand[(lo[cand] <= hi[i]).all(axis=1) & (hi[cand] >= lo[i]).all(axis=1)]
         if not len(cand):
             continue
         share = (PT[cand][:, :, None] == PT[i][None, None, :]).any(axis=(1, 2))
@@ -161,19 +180,37 @@ def self_intersections_fast(V, T, focus):
 
 
 def dist_to_mesh_near(points, V, F):
-    """Wie kkmeshcut.dist_to_mesh, aber nur gegen Dreiecke im Huellquader der Punkte, erweitert um den groessten Abstand zum naechsten
-    Eckpunkt (eine obere Schranke des wahren Abstands): dasselbe Ergebnis, weniger Rechnung."""
+    """Kleinster Abstand jedes Punkts zu den Dreiecken, exakt wie kkmeshcut.dist_to_mesh, aber nur gegen Kandidaten: der Abstand zum naechsten
+    Eckpunkt ist eine obere Schranke ub; ein Dreieck kann nur naeher sein, wenn sein Schwerpunkt naeher als ub + Umkreis (Schwerpunkt bis Ecke) liegt.
+    Die Dreiecke werden nach Umkugelradius in Klassen (Zweierpotenzen) gesucht."""
     import kkmeshcut as mc
     from scipy.spatial import cKDTree
     pts = np.asarray(points, float).reshape(-1, 3)
     V, F = np.asarray(V, float), np.asarray(F, np.int64)
+    if len(F) == 0 or len(pts) == 0:
+        return np.zeros(len(pts))
     used = np.unique(F)
     ub, _ = cKDTree(V[used]).query(pts)
-    r = float(ub.max()) * (1 + 1e-9) + 1e-300
-    lo, hi = pts.min(axis=0) - r, pts.max(axis=0) + r
-    PT = V[F]
-    sel = (PT.max(axis=1) >= lo).all(axis=1) & (PT.min(axis=1) <= hi).all(axis=1)
-    return mc.dist_to_mesh(pts, V, F[sel])
+    P = V[F]
+    cen = P.mean(axis=1)
+    rad = np.linalg.norm(P - cen[:, None, :], axis=2).max(axis=1)
+    out = np.full(len(pts), np.inf)
+    cls = np.floor(np.log2(np.maximum(rad, 1e-300))).astype(np.int64)     # Groessenklassen: lange Dreiecke vergroessern den Suchradius der kleinen nicht
+    for c in np.unique(cls):
+        grp = np.nonzero(cls == c)[0]
+        rmax = float(rad[grp].max())
+        lists = cKDTree(cen[grp]).query_ball_point(pts, ub * (1 + 1e-9) + rmax + 1e-300)
+        pi = np.repeat(np.arange(len(pts)), [len(x) for x in lists])
+        if not len(pi):
+            continue
+        ti = grp[np.fromiter((j for x in lists for j in x), np.int64, count=len(pi))]
+        keep = np.linalg.norm(cen[ti] - pts[pi], axis=1) <= ub[pi] * (1 + 1e-9) + rad[ti] + 1e-300
+        pi, ti = pi[keep], ti[keep]
+        for s0 in range(0, len(pi), 2_000_000):
+            a_, t_ = pi[s0:s0 + 2_000_000], ti[s0:s0 + 2_000_000]
+            cp = mc._closest_points_on_triangles(pts[a_], V[F[t_, 0]], V[F[t_, 1]], V[F[t_, 2]])
+            np.minimum.at(out, a_, np.linalg.norm(cp - pts[a_], axis=1))
+    return out
 
 
 DETAIL_GRENZE = 10.0    # Grad; eingefroren 13.12.2026 vor dem ersten Fuell-Lauf (BLIND_FUELLER.md): Band-Restwinkel darueber = Umgebung "Detail"

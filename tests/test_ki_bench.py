@@ -73,6 +73,32 @@ def test_self_intersection_and_no_false_alarm():
     assert metrics.self_intersections(V, F, [len(F) - 1]) > 0
 
 
+def test_coplanar_neighbours_that_do_not_touch_are_no_intersection():
+    """Regression (13.12.2026): zwei Streifen derselben Zylinderfacette von thingi_101330, 1 mm auseinander - mit 13 Achsen ein falscher Schnitt."""
+    p = np.array([[16.53396987915039, 8.362323760986328, 30.5], [16.021469116210938, 9.25, 24.375], [16.021469116210938, 9.25, 30.5]])
+    q = np.array([[16.53396987915039, 8.362323760986328, 24.375], [16.53396987915039, 8.362323760986328, 18.25], [16.021469116210938, 9.25, 18.25]])
+    assert not metrics._tri_tri(p, q)
+    assert not metrics._tri_tri_batch(p[None], q[None])[0]
+    q2 = p + np.array([0.0, 0.0, 1.0])                                                            # dasselbe Dreieck 1 mm verschoben: ueberlappt in der Ebene
+    assert metrics._tri_tri(p, q2) and metrics._tri_tri_batch(p[None], q2[None])[0]
+
+
+def test_fast_measures_equal_the_plain_ones():
+    rng = np.random.default_rng(5)
+    m = shapes.sphere(n=24, m=16)
+    V = m.V.copy()
+    V[m.F[:30].ravel()] += rng.normal(size=(90, 3)) * 0.3                                         # Beulen, die andere Dreiecke durchstossen
+    focus = list(range(40))
+    assert metrics.self_intersections_fast(V, m.F, focus) == metrics.self_intersections(V, m.F, focus, budget_s=1e9) > 0
+    import kkmeshcut as mc
+    pts = rng.normal(size=(200, 3))
+    assert np.array_equal(metrics.dist_to_mesh_near(pts, m.V, m.F), mc.dist_to_mesh(pts, m.V, m.F))
+    P = rng.normal(size=(500, 3, 3))
+    Q = rng.normal(size=(500, 3, 3)) * 0.7
+    Q[:50, :, 2] = P[:50, :, 2] = 0.0                                                             # auch Paare in derselben Ebene
+    assert np.array_equal(metrics._tri_tri_batch(P, Q), np.array([metrics._tri_tri(a, b) for a, b in zip(P, Q)]))
+
+
 def test_detail_angle_smooth_sphere_low_wavy_high():
     m = shapes.sphere(n=64, m=40)
     patch = set(range(500, 540))

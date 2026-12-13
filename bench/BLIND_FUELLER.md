@@ -25,3 +25,8 @@ Kein Ergebnis der blinden Menge liegt vor; sie wird genau einmal benutzt.
 - **H1:** in jedem meshcut-Ergebnis ist der Rest bitgleich (gut_streng = gut).
 - Auflösung: ±10 Punkte; feinere Unterschiede werden nicht behauptet.
 - Eine Überarbeitung je Disziplin, vorher angekündigt; danach neue blinde Menge.
+
+## Nachtrag 13.12.2026 (vor jedem Lauf auf F-blind): Messfehler im Selbstschnitt behoben, Messung beschleunigt
+- **Fehler:** `metrics._tri_tri` prüfte nur 13 Trennachsen. Zwei Dreiecke **derselben Ebene**, die sich nicht berühren, galten dann als Schnitt. Gefunden, weil die Wahrheit selbst (Original statt Füllung) auf thingi_101330 1 951 „Schnitte“ hatte, obwohl Thingi10K das Netz ohne Selbstschnitt führt. Behoben mit den 6 Kantennormalen in der Ebene (19 Achsen, wie `_tri_pairs_intersect` in meshcut). Regressionstest `tests/test_ki_bench.py::test_coplanar_neighbours_that_do_not_touch_are_no_intersection`.
+- **Regel unverändert:** „keine Selbstüberschneidung der Füllung“; nur die Messung war falsch. Das Zeitbudget von 120 s entfällt, weil die Messung jetzt vollständig in Sekunden läuft (Kandidaten über Umkugeln, gleiche Paare, gleicher Test; `self_intersections_fast`, `dist_to_mesh_near`, Gleichheit mit den einfachen Fassungen per Test).
+- Betroffen waren nur Entwicklungsläufe (F-dev, verbrauchte Fremdmenge); sie werden mit der behobenen Messung neu gerechnet.
