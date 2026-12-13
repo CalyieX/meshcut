@@ -393,6 +393,11 @@ MUTANTS = [
     ('ki1 detail: Grund nie gemeldet', 'if rep.get("detail_grad") is not None and rep["detail_grad"] > DETAIL_UNSURE:', 'if False:', 'kkmeshcut_edit.py'),
     ('ki1 detail: Grenze 0', 'DETAIL_UNSURE = 40.0 ', 'DETAIL_UNSURE = 0.0 ', 'kkmeshcut_edit.py'),
     ('ki1 detail: Grenze 80', 'DETAIL_UNSURE = 40.0 ', 'DETAIL_UNSURE = 80.0 ', 'kkmeshcut_edit.py'),
+    ('ki3 fueller: Vertrag aus', '    why = _patch_contract(Pr, X, tris, getattr(sc, "hole_bad", None))', '    why = None', 'kkmeshcut_edit.py'),
+    ('ki3 fueller: Schnitte nicht gezaehlt', '    sc.fill_selfx += hits', '    sc.fill_selfx += 0', 'kkmeshcut_edit.py'),
+    ('ki3 fueller: umgeklappt nicht gezaehlt', '    sc.fill_flipped += flipped', '    sc.fill_flipped += 0', 'kkmeshcut_edit.py'),
+    ('ki3 fueller: Randkante egal', '        if e.get((k, (k + 1) % m)) != 1 or (((k + 1) % m, k) in e):', '        if False:', 'kkmeshcut_edit.py'),
+    ('ki3 fueller: Befehl immer builtin', '    return FILLERS[name]()', '    return BuiltinFiller()', 'kkmeshcut_edit.py'),
 ]
 
 
@@ -414,7 +419,7 @@ def run(mutant):
         (work / target).write_text(mutated, encoding="utf-8")
         shutil.copy(work / "kkmeshcut.py", work / "docs" / "kkmeshcut.py")
         (work / "docs" / "index.html").write_text((REPO / "docs" / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
-        r = subprocess.run([PY, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "--tb=line", *(["tests/test_edit.py", "tests/test_bench.py", "tests/test_review.py", "tests/test_verdict.py"] if target == "kkmeshcut_edit.py" else ["tests"])], cwd=work, capture_output=True, text=True, timeout=1500, creationflags=NO_WINDOW, stdin=subprocess.DEVNULL)
+        r = subprocess.run([PY, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "--tb=line", *(["tests/test_edit.py", "tests/test_filler.py", "tests/test_bench.py", "tests/test_review.py", "tests/test_verdict.py"] if target == "kkmeshcut_edit.py" else ["tests"])], cwd=work, capture_output=True, text=True, timeout=1500, creationflags=NO_WINDOW, stdin=subprocess.DEVNULL)
         lines = r.stdout.splitlines()
         tail = [ln for ln in lines if ln.startswith("FAILED") or ln.startswith("ERROR")][:1]
         why = [ln for ln in lines if ln.startswith(("/", "E:", "C:", "D:")) and ": " in ln][:1]            # Zeile aus --tb=line

@@ -1178,9 +1178,20 @@ def _refine(Pr, tris, n, max_free):
 
 
 def _fair_fill(sc, rloop, Pr, n, ref, has_n):
-    """Fuellung fuer Loecher, die weder eben noch eine saubere Kappe sind: Dreiecke kleinster Flaeche im Raum, unterteilt auf die Kantenlaenge des Randes, dann
+    """Fuellung fuer Loecher, die weder eben noch eine saubere Kappe sind: der gewaehlte Fueller liefert Punkte und Dreiecke, _stitch prueft und naeht ein.
+    Rueckgabe: Liste neuer Flaechen oder None."""
+    filler = getattr(sc, "filler", None) or BuiltinFiller()
+    got = filler.patch(sc, rloop, Pr, n)
+    if got is None:
+        return None
+    X, tris = got
+    return _stitch(sc, rloop, Pr, np.asarray(X, dtype=np.float64), [tuple(int(v) for v in t) for t in tris], ref, has_n, filler.name)
+
+
+def _builtin_patch(sc, rloop, Pr, n):
+    """Eingebauter Fueller (seit 0.3.0): Dreiecke kleinster Flaeche im Raum, unterteilt auf die Kantenlaenge des Randes, dann
     so verschoben, dass die Flaeche glatt an Rand und ersten Nachbarring anschliesst (kleinste Kruemmungsaenderung; die Nachbarn bleiben unberuehrt).
-    Rueckgabe: Liste neuer Flaechen oder None, wenn das Loch zu gross, entartet oder die Rechnung nicht sauber aufgeht."""
+    Rueckgabe: (Punkte, Dreiecke) - die ersten m Punkte sind der Rand - oder None, wenn das Loch zu gross, entartet oder die Rechnung nicht sauber aufgeht."""
     m = len(rloop)
     if m < 3 or m > FAIR_MAX_RIM:
         return None
@@ -1253,6 +1264,238 @@ def _fair_fill(sc, rloop, Pr, n, ref, has_n):
     # Pruefung: kein Dreieck darf umklappen oder zusammenfallen (sonst bleibt es bei der ungeglaetteten Fuellung)
     if _flipped(tris, X0, X):
         X = X0
+    return X, tris
+
+
+# ============================================================================= Fueller-Baukasten (Schritt 3 KI-Niveau-Plan)
+# Ein Fueller liefert nur Geometrie: patch(sc, rloop, Pr, n) -> (Punkte, Dreiecke), die ersten m Punkte sind der Rand. Eingenaeht und geprueft wird an
+# genau einer Stelle (_stitch): Rand unveraendert, jede Randkante genau einmal in der richtigen Richtung, innen geschlossen und mannigfaltig, keine
+# doppelte Kante zum Rest, keine entarteten Dreiecke. Ein Ergebnis, das das bricht, wird verworfen (wie "kein Ergebnis"). Umgeklappte Dreiecke und
+# Selbstueberschneidungen werden gezaehlt und gehen ins Urteil ("nicht ok"), weil der heutige Fueller sie selten liefert und seine Ausgabe
+# bitgleich bleiben muss. Vorbild: der Segmenter-Baukasten in kkmeshcut_ai.py (Befehl per Umgebungsvariable, JSON-Vertrag).
+
+class Filler:
+    name = "?"
+
+    def patch(self, sc, rloop, Pr, n):
+        raise NotImplementedError
+
+
+class BuiltinFiller(Filler):
+    name = "builtin"
+
+    def patch(self, sc, rloop, Pr, n):
+        return _builtin_patch(sc, rloop, Pr, n)
+
+
+FILLER_TIMEOUT = 600
+
+
+class CommandFiller(Filler):
+    """Getrennt installiertes Programm (CGAL, PyMeshLab ...) als Befehl in MESHCUT_FILLER_CMD mit {input} und {output}; Vertrag in docs/filler_cgal.py.
+    meshcut schreibt Rand und behaltene Flaechen um das Loch als JSON und liest nur neue Punkte und Dreiecke zurueck."""
+    name = "command"
+
+    def patch(self, sc, rloop, Pr, n):
+        import json
+        import subprocess
+        import tempfile
+        import kkmeshcut_ai as ai
+        tpl = os.environ.get("MESHCUT_FILLER_CMD", "").strip()
+        if not tpl:
+            fail("Fueller 'command': die Umgebungsvariable MESHCUT_FILLER_CMD ist nicht gesetzt.")
+        m = len(rloop)
+        pts, tris = _ring_mesh(sc, rloop, Pr)
+        with tempfile.TemporaryDirectory(prefix="meshcut_fill_") as d:
+            inp, outp = Path(d) / "loch.json", Path(d) / "fuellung.json"
+            inp.write_text(json.dumps({"meshcut_filler": 1, "rim": Pr.tolist(), "ring": {"points": pts.tolist(), "triangles": tris}}), encoding="utf-8")
+            try:
+                argv = [x.format(input=str(inp), output=str(outp)) for x in ai.split_command(tpl)]
+            except (KeyError, IndexError, ValueError) as e:
+                fail("MESHCUT_FILLER_CMD ist unbrauchbar (%s). Erlaubt sind {input} und {output}." % e)
+            try:
+                r = ai._no_window_run(argv, FILLER_TIMEOUT)
+            except (OSError, subprocess.TimeoutExpired) as e:
+                sc.filler_notes.append("der Fuellbefehl liess sich nicht ausfuehren (%s)" % (str(e).splitlines() or ["?"])[0])
+                return None
+            if r.returncode != 0 or not outp.is_file():
+                sc.filler_notes.append("der Fuellbefehl endete mit Code %d ohne Ergebnis" % r.returncode)
+                return None
+            try:
+                got = json.loads(outp.read_text(encoding="utf-8"))
+                new = np.asarray(got["points"], dtype=np.float64).reshape(-1, 3)
+                T = [tuple(int(x) for x in t) for t in got["triangles"]]
+            except (ValueError, KeyError, TypeError, UnicodeDecodeError):
+                sc.filler_notes.append("der Fuellbefehl hat kein gueltiges {\"points\": [...], \"triangles\": [...]} geschrieben")
+                return None
+        if any(len(t) != 3 for t in T):
+            sc.filler_notes.append("der Fuellbefehl hat Flaechen geliefert, die keine Dreiecke sind")
+            return None
+        return np.vstack([Pr, new]), T
+
+
+FILLERS = {c.name: c for c in (BuiltinFiller, CommandFiller)}
+
+
+def get_filler(name):
+    if name not in FILLERS:
+        fail("Unbekannter Fueller %r (erlaubt: %s)." % (name, ", ".join(sorted(FILLERS))))
+    return FILLERS[name]()
+
+
+def _ring_mesh(sc, rloop, Pr, layers=DETAIL_LAYERS):
+    """Behaltene Flaechen um das Loch (Rand + zwei Ringe) als Dreiecksnetz; die ersten m Punkte sind die Randpunkte in Schleifenreihenfolge."""
+    pid, removed = sc.hole_ctx
+    rp = [int(pid[x[1]]) for x in rloop]
+    vf = getattr(sc, "hole_vf", None) or _vertex_faces(sc, pid)
+    near, band = set(rp), set()
+    for _ in range(layers):
+        add = {i for q in near for i in vf.get(q, ()) if i not in removed and i not in band}
+        if not add:
+            break
+        band.update(add)
+        near = {int(pid[c[0]]) for i in add for c in sc.faces[i].c}
+    local = {q: k for k, q in enumerate(rp)}
+    P = [p for p in Pr]
+    T, _ = sc.triangles(sorted(band))
+    out = []
+    for t in T.tolist():
+        ids = []
+        for v in t:
+            q = int(pid[v])
+            if q not in local:
+                local[q] = len(P)
+                P.append(sc.V[v])
+            ids.append(local[q])
+        out.append(ids)
+    return np.array(P, dtype=np.float64).reshape(-1, 3), out
+
+
+def _patch_contract(Pr, X, tris, bad=None):
+    """Vertrag jedes Fuellers. Rueckgabe: None oder der Grund, warum das Ergebnis verworfen wird."""
+    m = len(Pr)
+    X = np.asarray(X)
+    if X.ndim != 2 or X.shape[1] != 3 or len(X) < m or not np.isfinite(X).all():
+        return "Punkte fehlen oder sind keine endlichen Zahlen"
+    if not np.array_equal(X[:m], Pr):
+        return "Randpunkte wurden verschoben"
+    if not tris:
+        return "keine Dreiecke"
+    T = np.asarray(tris)
+    if T.ndim != 2 or T.shape[1] != 3 or T.min() < 0 or T.max() >= len(X):
+        return "Dreiecke verweisen auf Punkte, die es nicht gibt"
+    if (T[:, 0] == T[:, 1]).any() or (T[:, 1] == T[:, 2]).any() or (T[:, 0] == T[:, 2]).any():
+        return "Dreieck mit doppelter Ecke"
+    if len(np.unique(T, axis=0)) != len(T):
+        return "Dreieck doppelt"
+    e = {}
+    for a, b, c in T.tolist():
+        for u, v in ((a, b), (b, c), (c, a)):
+            e[(u, v)] = e.get((u, v), 0) + 1
+    if any(k > 1 for k in e.values()):
+        return "Kante zweimal in derselben Richtung (falsch orientiert oder nicht mannigfaltig)"
+    for k in range(m):
+        if e.get((k, (k + 1) % m)) != 1 or (((k + 1) % m, k) in e):
+            return "Randkante %d nicht genau einmal in Fuellrichtung belegt" % k
+    for (u, v) in e:
+        if (v, u) not in e and not (u < m and v < m and v == (u + 1) % m):
+            return "offene Kante in der Fuellung"
+        if u < m and v < m and (v - u) % m not in (1, m - 1) and bad is not None and bad[min(u, v), max(u, v)]:
+            return "Kante zwischen zwei Randpunkten, die es im Rest schon gibt"
+    used = np.unique(T)
+    if len(used) != len(X) or used[0] != 0 or used[-1] != len(X) - 1:
+        return "Punkte ohne Dreieck"
+    cr = np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]])
+    diam = float(np.linalg.norm(Pr.max(axis=0) - Pr.min(axis=0))) or 1.0
+    if (np.linalg.norm(cr, axis=1) <= 1e-12 * diam * diam).any():
+        return "entartetes Dreieck (Flaeche null)"
+    return None
+
+
+def _tri_pairs_intersect(A, B, tol):
+    """Separating-Axis-Test fuer Paare von Dreiecken A[i], B[i] (je (k, 3, 3)); Wahr, wo sie sich schneiden (Beruehrung innerhalb tol zaehlt nicht)."""
+    ea = np.stack([A[:, 1] - A[:, 0], A[:, 2] - A[:, 1], A[:, 0] - A[:, 2]], axis=1)
+    eb = np.stack([B[:, 1] - B[:, 0], B[:, 2] - B[:, 1], B[:, 0] - B[:, 2]], axis=1)
+    na, nb = np.cross(ea[:, 0], ea[:, 1]), np.cross(eb[:, 0], eb[:, 1])
+    axes = [na, nb] + [np.cross(ea[:, i], eb[:, j]) for i in range(3) for j in range(3)] + [np.cross(na, ea[:, i]) for i in range(3)] + [np.cross(nb, eb[:, i]) for i in range(3)]
+    hit = np.ones(len(A), bool)
+    for ax in axes:
+        ln = np.linalg.norm(ax, axis=1)
+        ok = ln > 1e-300
+        u = ax / np.where(ok, ln, 1.0)[:, None]
+        pa = np.einsum("kij,kj->ki", A, u)
+        pb = np.einsum("kij,kj->ki", B, u)
+        sep = (pa.max(axis=1) <= pb.min(axis=1) + tol) | (pb.max(axis=1) <= pa.min(axis=1) + tol)
+        hit &= ~(sep & ok)
+    return hit
+
+
+def _patch_findings(sc, Pr, X, tris, opp_tris):
+    """Umgeklappte Fuelldreiecke und Selbstueberschneidungen (Fuellung gegen Fuellung und gegen den Rest in ihrer Naehe). Rueckgabe: (umgeklappt, Schnitte)."""
+    X = np.asarray(X, dtype=np.float64)
+    T = np.asarray(tris, dtype=np.int64)
+    m = len(Pr)
+    P = X[T]
+    nrm = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    # umgeklappt: Normale zeigt weg vom flaechengewichteten Mittel der Nachbarn (Fuelldreiecke ueber eine Kante, aussen die Flaeche an der Randkante)
+    owner = {}
+    for i, (a, b, c) in enumerate(T.tolist()):
+        for u, v in ((a, b), (b, c), (c, a)):
+            owner[(u, v)] = i
+    flipped = 0
+    for i, (a, b, c) in enumerate(T.tolist()):
+        acc = np.zeros(3)
+        for u, v in ((a, b), (b, c), (c, a)):
+            j = owner.get((v, u))
+            if j is not None:
+                acc += nrm[j]
+            elif u < m and v == (u + 1) % m and opp_tris is not None:
+                acc += opp_tris[u]
+        if float(acc @ nrm[i]) < 0:
+            flipped += 1
+    # Selbstueberschneidung: Kandidaten ueber Huellquader, Paare mit gemeinsamer Ecke (nach Lage) zaehlen nicht
+    pid, removed = sc.hole_ctx
+    lo, hi = P.min(axis=1), P.max(axis=1)
+    blo, bhi = lo.min(axis=0), hi.max(axis=0)
+    diam = float(np.linalg.norm(bhi - blo)) or 1.0
+    tol = 1e-9 * diam
+    kept_ids = [i for i in range(len(sc.faces)) if i not in removed]
+    KT, _ = sc.triangles(kept_ids)
+    KP = sc.V[KT] if len(KT) else np.zeros((0, 3, 3))
+    inbox = (KP.min(axis=1) <= bhi + tol).all(axis=1) & (KP.max(axis=1) >= blo - tol).all(axis=1) if len(KP) else np.zeros(0, bool)
+    KP = KP[inbox]
+    kkey = [tuple(map(tuple, t)) for t in KP.tolist()]
+    pkey = [tuple(map(tuple, t)) for t in P.tolist()]
+    allP = np.concatenate([P, KP]) if len(KP) else P
+    allkey = pkey + kkey
+    alo, ahi = allP.min(axis=1), allP.max(axis=1)
+    ii, jj = [], []
+    for i in range(len(P)):
+        cand = np.nonzero((alo <= hi[i] + tol).all(axis=1) & (ahi >= lo[i] - tol).all(axis=1))[0]
+        si = set(pkey[i])
+        for j in cand.tolist():
+            if j < len(P) and j <= i:
+                continue
+            if si & set(allkey[j]):
+                continue
+            ii.append(i)
+            jj.append(j)
+    hits = 0
+    if ii:
+        hits = int(_tri_pairs_intersect(P[np.array(ii)], allP[np.array(jj)], tol).sum())
+    return flipped, hits
+
+
+def _stitch(sc, rloop, Pr, X, tris, ref, has_n, filler_name):
+    """Einzige Stelle, die eine Fuellung einnaeht: Vertrag pruefen, Befunde zaehlen, dann Eckpunkte, UV und Normalen anlegen."""
+    m = len(rloop)
+    why = _patch_contract(Pr, X, tris, getattr(sc, "hole_bad", None))
+    if why is not None:
+        sc.filler_notes.append("Fueller %s verworfen: %s" % (filler_name, why))
+        return None
+    flipped, hits = _patch_findings(sc, Pr, X, tris, None)
+    sc.fill_flipped += flipped
+    sc.fill_selfx += hits
     # Eckpunkte, UV und Normalen
     arr = _rim_uv(sc, rloop)
     have_uv = arr is not None
@@ -1278,9 +1521,13 @@ def _fair_fill(sc, rloop, Pr, n, ref, has_n):
     return out
 
 
-def close_holes(sc, pid, removed):
+def close_holes(sc, pid, removed, filler="builtin"):
     """Schliesst die Loecher, die das Entfernen hinterlaesst. Rueckgabe: (neue Flaechen, Anzahl geschlossener Loecher,
-    Anzahl der Loecher mit nicht ebenem Rand, die flach gefuellt wurden)."""
+    Anzahl der Loecher mit nicht ebenem Rand, die flach gefuellt wurden). `filler`: Name aus FILLERS fuer nicht ebene Loecher."""
+    sc.filler = get_filler(filler)
+    sc.filler_notes, sc.fill_unsure = [], []                      # Hinweise der Fueller (verworfen, zurueckgefallen) und Gruende fuer "unsicher"
+    sc.fill_flipped = sc.fill_selfx = 0                           # Befunde der zentralen Pruefung (_stitch): umgeklappte Fuelldreiecke, Selbstueberschneidungen
+    sc.hole_spread = 0.0                                          # groesster Abstand zweier Schaetzungen der Fuellmitte (nur Fueller, die es messen)
     loops = _hole_loops(sc, pid, removed)
     new, closed, uneven, bent = [], 0, 0, 0
     sc.hole_ctx = (pid, set(removed))
@@ -1288,6 +1535,7 @@ def close_holes(sc, pid, removed):
     sc.hole_detail = None                                         # staerkstes Oberflaechendetail im Band um die Loecher (Grad), siehe _band_detail
     rem_set = set(removed)
     vf = _vertex_faces(sc, pid) if loops else None
+    sc.hole_vf = vf
     for loop in loops:
         det = _band_detail(sc, pid, rem_set, {x[0] for x in loop}, vf=vf)
         if det is not None and (sc.hole_detail is None or det > sc.hole_detail):
@@ -1864,6 +2112,11 @@ def _verdict(sc, rep, fmt):
     bad, unsure = [], []
     if rep["offene_kanten_nachher"] > rep["offene_kanten_vorher"]:
         bad.append("das Loch ist nicht ganz zu: %d offene Kanten mehr als vorher" % (rep["offene_kanten_nachher"] - rep["offene_kanten_vorher"]))
+    if rep.get("fuell_schnitte"):
+        bad.append("die Fuellung schneidet sich selbst oder die Flaeche daneben (%d Dreieckspaare)" % rep["fuell_schnitte"])
+    if rep.get("fuell_umgeklappt"):
+        bad.append("%d Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn)" % rep["fuell_umgeklappt"])
+    unsure += list(rep.get("fuell_unsicher", []))
     kn = rep.get("knick")
     if kn is not None and kn[0] > JUMP_BAD:
         bad.append("die Oberflaeche knickt an der Fuellung stark ab (im Mittel %.0f Grad)" % kn[0])
@@ -1895,7 +2148,7 @@ def _verdict(sc, rep, fmt):
     return ("unsicher", unsure) if unsure else ("ok", [])
 
 
-def edit_scene(sc, region, mode, shape="auto", axis="auto", scale=1.0, material=None, close=True):
+def edit_scene(sc, region, mode, shape="auto", axis="auto", scale=1.0, material=None, close=True, filler="builtin"):
     """Gemeinsamer Kern von remove und swap. Rueckgabe: (neue Szene, behaltene Flaechennummern, Bericht)."""
     pid = position_ids(sc)
     removed = region["face_ids"]
@@ -1931,7 +2184,7 @@ def edit_scene(sc, region, mode, shape="auto", axis="auto", scale=1.0, material=
             uvbox = (0.0, 0.0, 1.0, 1.0)
         prim = (kind, ax, plo, phi_, mat, uvbox)
     if close:                                                    # auch beim Ersetzen: erst das Loch zu, dann sitzt der Ersatz darauf
-        extra, holes, uneven = close_holes(out, pid, removed)
+        extra, holes, uneven = close_holes(out, pid, removed, filler)
         new_faces += extra
         n_fill = len(extra)
     if prim is not None:
@@ -1968,7 +2221,10 @@ def edit_scene(sc, region, mode, shape="auto", axis="auto", scale=1.0, material=
               "neue_dreiecke": int(sum(len(f.c) - 2 for f in new_faces)), "loecher_geschlossen": holes,
               "ersatz": prim_note, "kandidaten": [(round(v, 4), k, a) for v, k, a in ranking], "offene_kanten_vorher": open_before, "offene_kanten_nachher": open_after, "hinweise": hints,
               "knick": jump, "volumen_aenderung": vol_change, "ruhiges_volumen": steady, "flaechenanteil": rem_area / tot_area if tot_area > 0 else 0.0,
-              "uneven": uneven, "bent": getattr(out, "bent_holes", 0), "woelbung": getattr(out, "hole_bend", 0.0), "detail_grad": getattr(out, "hole_detail", None), "keine_form": no_shape, "material_tippfehler": typo, "nicht_mannigfaltig": nonman}
+              "uneven": uneven, "bent": getattr(out, "bent_holes", 0), "woelbung": getattr(out, "hole_bend", 0.0), "detail_grad": getattr(out, "hole_detail", None), "spanne": getattr(out, "hole_spread", 0.0),
+              "fueller": getattr(getattr(out, "filler", None), "name", None), "fueller_hinweise": list(getattr(out, "filler_notes", [])),
+              "fuell_unsicher": list(getattr(out, "fill_unsure", [])), "fuell_umgeklappt": getattr(out, "fill_flipped", 0), "fuell_schnitte": getattr(out, "fill_selfx", 0),
+              "keine_form": no_shape, "material_tippfehler": typo, "nicht_mannigfaltig": nonman}
     return out, kept, report
 
 
@@ -2021,7 +2277,8 @@ def _run_edit(a, mode, announce=None):
     r = choose_region(sc, regions, a.region, a.at, a.name, getattr(a, "was", None))
     dst = _out_path(a.input, a.out)
     new, kept, rep = edit_scene(sc, r, mode, getattr(a, "shape", "auto"), getattr(a, "axis", "auto"), getattr(a, "scale", 1.0),
-                                getattr(a, "material", None))
+                                getattr(a, "material", None), filler=getattr(a, "filler", None) or "builtin")
+    rep["hinweise"] = list(rep.get("hinweise") or []) + list(rep.get("fueller_hinweise", []))
     same = _write_and_check(new, sc, kept, dst)
     mtl = _copy_mtl(sc, a.input, dst) if mc.detect_format(dst) == "obj" else []
     total = sc.n_triangles()
@@ -2130,6 +2387,8 @@ def register(sub):
         s.add_argument("--was", help="Beschreibung statt Nummer: Name (auch Teilwort), Material, 'Teil 7', 'das groesste', 'das kleinste'")
         s.add_argument("--out", help="Ausgabedatei (Vorgabe: <Eingabe>_edit.<Endung>; die Eingabe wird nie ueberschrieben)")
         s.add_argument("--json", action="store_true", help="Ergebnis als ein JSON-Objekt (verdict, grund, Zahlen) statt als Text")
+        s.add_argument("--filler", choices=sorted(FILLERS), default="builtin",
+                       help="Fueller fuer nicht ebene Loecher: builtin (Vorgabe), command (Programm aus MESHCUT_FILLER_CMD; meshcut prueft das Ergebnis)")
 
     s = sub.add_parser("edit", help="EIN SATZ genuegt: 'entferne den Hoecker', 'ersetze das groesste Teil durch eine Kugel' - meshcut waehlt alles Weitere selbst und urteilt am Ende")
     s.add_argument("input")

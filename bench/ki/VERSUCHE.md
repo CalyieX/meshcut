@@ -29,4 +29,26 @@ Streuung je Netz (Entwicklungsmenge, 20 Netze, `meshcut` 0.3.1 gegen bester Gegn
 
 ## 3. Füller-Versuch (15 Entwicklungsmodelle)
 
-Siehe Abschnitt unten (wird vor dem Einfrieren ergänzt).
+Nachtrag 13.12.2026: Der Lauf war beim Einfrieren (2368c98) noch nicht fertig; Regel und Messlatte standen vorher fest, hier nur Befund und Anwendung.
+
+Lauf: `python bench/ki/run_fill.py --set F-dev --methods meshcut_031,meshcut_pmp,trimesh,open3d,pymeshlab,pymeshfix,cgal`, dann `python bench/ki/report.py fill … --meshcut meshcut_pmp`. Rohdaten im Abnahmepaket (`fill_dev_versuch.json`, Bericht `fill_dev_versuch_report.txt`). 15 Modelle × 3 Fleckgrößen = 45 Fälle; `meshcut_pmp` ist der Zweig `fueller-pmp` (cf3eb4d) in eigenem Arbeitsbaum.
+
+| Verfahren | gut, alle 45 | gut, glatt (4) | gut, detail (41) |
+|---|---|---|---|
+| CGAL `triangulate_refine_and_fair_hole` | 16 (36 %) | 2 | 14 |
+| PyMeshLab | 11 (24 %) | 3 | 8 |
+| meshcut 0.3.1 | 8 (18 %) | 3 | 5 |
+| meshcut fueller-pmp | 8 (18 %) | 2 | 6 |
+| pymeshfix | 3 (7 %) | 0 | 3 |
+| Open3D, trimesh | 0 | 0 | 0 |
+
+`meshcut_pmp` gegen CGAL, gepaart: −0,178 [−0,289; −0,089], McNemar p = 0,008 (b = 0, c = 8). Auf „glatt“ gibt es nur 4 Fälle (bester Gegner PyMeshLab, −0,25 [−0,75; 0]); dort ist nichts auflösbar.
+
+**Regel angewandt: der beste Gegner ist klar (mehr als 10 Punkte, Untergrenze unter null) besser → der pmp-Weg allein reicht nicht; zuerst wird CGALs Verfahren als Technik gelesen (GPL: nur nachbauen, nie einbinden).**
+
+Woran es liegt [gemessen, 8 Fälle mit CGAL gut und pmp nicht gut]: In 7 von 8 Fällen hat die pmp-Füllung umgeklappte Dreiecke (2 bis 30 Stück, über 90° zur Wahrheit), Abweichung und Normalenwinkel liegen meist innerhalb der Grenzen. Der Rückstand ist also kein Formfehler der glatten Fläche, sondern lokale Falten in der Füllung.
+
+Folgen für Schritt 3:
+- **F-B** ist CGAL als getrenntes Programm über `MESHCUT_FILLER_CMD` (`docs/filler_cgal.py`, Lizenz bleibt beim Nutzer); meshcut liefert die Randschleife und prüft das Ergebnis (Vertrag, Falten, Selbstschnitte). So bleibt „ein Modell darf nur liefern, meshcut prüft“.
+- **F-A** (eingebaut) bleibt ohne GPL-Code. Die Faltenprüfung aus Schritt 3a meldet solche Füllungen als „nicht ok“ statt still (Abgleich mit der Wahrheit in `befunde_s3.json`: 15 echte Funde, 2 Fehlalarme (beetle 3 % und 6 %), 1 Fall mit Falten nur als „unsicher“ gemeldet, 15 richtig unauffällig).
+- Technik aus CGAL nachbauen (Liepa-Verfeinerung mit Dichtefaktor √2 statt Remeshing, Glättung mit festem Ring) ist der nächste Hebel für F-A; nicht in diesem Zweig umgesetzt.

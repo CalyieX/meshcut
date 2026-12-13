@@ -894,8 +894,8 @@ def test_self_check_catches_a_reversed_fill(tmp_path, monkeypatch):
     """Liegt die Fuellung falsch herum, ist das Ergebnis nicht gruen: die Prueflinie meldet es und die Ausgabe verschwindet."""
     real = ed.close_holes
 
-    def reversed_fill(sc, pid, removed):
-        faces, n, u = real(sc, pid, removed)
+    def reversed_fill(sc, pid, removed, *rest):                      # *rest: Fueller-Name (seit Schritt 3)
+        faces, n, u = real(sc, pid, removed, *rest)
         for f in faces:
             f.c = f.c[::-1]
         return faces, n, u
