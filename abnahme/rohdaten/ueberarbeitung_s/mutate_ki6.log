@@ -1,0 +1,6 @@
+ki6 auto: kein Rueckfall auf kmeans      GETOETET     FAILED tests/test_segment_auto.py::test_auto_falls_back_to_kmeans_where_geometric_finds_nothing_and_says_so[None] | C:\Users\borro\AppData\Local\Temp\mut_sdd9yhir\kkmeshcut.py:69: kkmeshcut.MeshcutError: geometric: keine Teilgrenze gefunden (kein Innenknick ueber 25 Grad).
+ki6 auto: Rueckfall ohne Hinweis         GETOETET     FAILED tests/test_segment_auto.py::test_auto_falls_back_to_kmeans_where_geometric_finds_nothing_and_says_so[None] | C:\Users\borro\AppData\Local\Temp\mut_8z7l8uui\tests\test_segment_auto.py:214: KeyError: 'hinweis'
+ki6 auto: Modell-Befehl faellt still zurueck GETOETET     FAILED tests/test_segment_auto.py::test_a_failing_model_command_is_reported_not_covered_by_the_fallback | C:\Users\borro\AppData\Local\Temp\mut_gga2qmxt\tests\test_segment_auto.py:236: Failed: DID NOT RAISE MeshcutError
+ki6 CLI: Rueckfall nicht gesagt          GETOETET     FAILED tests/test_segment_auto.py::test_cli_says_when_auto_fell_back - Assert... | o\\pytest-381\\test_cli_says_when_aut...gleitdatei ueberein\nOK     hausdorff   Hausdorff (Eckpunkte, ohne Begleitdatei zusammengesetzt) 0, erlaubt 2.45e-09\n')
+
+4 Mutanten, 4 getoetet, 0 ueberlebt/ungueltig

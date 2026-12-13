@@ -89,14 +89,15 @@ In English: every part unchanged (hash per part), all cap triangles lie on the c
 
 | Command | What it does |
 |---|---|
-| `meshcut split IN OUTDIR ...` | cuts a mesh, writes the parts and `meshcut.json` |
+| `meshcut split IN OUTDIR ...` | cuts a mesh, writes the parts and `meshcut.json`; `--cap auto` for meshes with holes, `--dowels [N]` adds pin holes with clearance (`--dowel-d`, `--dowel-depth`, `--clearance`, `--depth-clearance`, `--wall`) and a pin |
+| `meshcut testpiece --out DIR [--clearances 0.1,0.15,0.2]` | test block with holes for several clearances plus a pin, to find your printer's fit |
 | `meshcut join DIR OUT.stl` | reassembles the parts of a folder bit-exactly (with `meshcut.json`) |
 | `meshcut join part1.stl part2.stl OUT.stl` | without the sidecar: approximation (cap pairs removed, triangles stay fine) |
 | `meshcut verify DIR [--source ORIGINAL]` | checks the round trip of the saved files |
 | `meshcut segment IN OUTDIR [--parts N] [--names a,b,c] [--prompt "…"] [--backend …]` | finds parts automatically (and names them), writes them as a label map, checks the round trip |
 | `meshcut regions IN OUTDIR` | numbers the elements (parts, objects, groups, materials): `regions.png` with numbers, `regions.json` with point, bounding box, area, material |
 | `meshcut edit IN "remove the bump"` | **one sentence is enough**: meshcut understands remove/replace, picks the element, shape and everything else itself and ends with a verdict (see below) |
-| `meshcut remove IN --region N` | removes an element, closes the hole cleanly (material, UV, normals of the surroundings), writes `IN_edit.obj` |
+| `meshcut remove IN --region N [--filler builtin\|pmp\|command]` | removes an element, closes the hole cleanly (material, UV, normals of the surroundings), writes `IN_edit.obj`; `command` runs a separately installed filler (e.g. CGAL, `docs/filler_cgal.py`) whose result meshcut checks |
 | `meshcut swap IN --region N [--shape box\|sphere\|cylinder]` | replaces an element with a primitive of the same size, with the original's material |
 | `meshcut tools` | all commands as tool definitions (JSON Schema) for AI assistants, generated from the parser |
 | `meshcut serve --root DIR --mcp` or `--http PORT` | MCP server (stdio) or HTTP API for agents |
@@ -121,7 +122,8 @@ More options: `--format stl|obj|ply|3mf|glb` (3MF and GLB put all parts into **o
 ## AI: find and name parts (`segment`)
 
 ```bash
-meshcut segment figure.stl parts --parts 3                          # built in: spatial groups (k-means), no model, no network
+meshcut segment figure.stl parts                                   # default auto: separate shells -> components, one shell -> built-in geometric
+meshcut segment figure.stl parts --parts 3 --backend kmeans        # spatial groups (k-means, the default up to 0.3.1), no model, no network
 meshcut segment figure.stl parts --names head,body,legs --format 3mf   # count and names; names become object names in 3MF/GLB
 meshcut segment scene.glb parts --backend components                # separate shells (housing, loose parts)
 meshcut segment figure.stl parts --prompt "separate head, arms, legs"  # a language model takes the names from the sentence
@@ -131,7 +133,8 @@ The result is **always a label map** (one value per triangle). Part 0 is the top
 
 | Method (`--backend`) | Source | Setup |
 |---|---|---|
-| `kmeans` (default), `components` | built in, deterministic | none |
+| `auto` (default) | separate shells → `components`; otherwise `command` if `MESHCUT_SEGMENTER_CMD` is set; otherwise `geometric`. If `geometric` finds no (or not the requested number of) part boundaries, `auto` falls back to `kmeans` and says so in a notice. The output names the method that ran. | none |
+| `geometric`, `kmeans`, `components` | built in, deterministic, numpy only. `geometric` splits at inner creases above 25° (parts fused into one body); `kmeans` groups by position only (same labels as 0.3.1) | none |
 | `command` | local model as a command (PartField, SAMesh, your own script) | `MESHCUT_SEGMENTER_CMD='python my_model.py {input} {output} {parts}'` |
 | `http` | hosted service that accepts a GLB and returns `{"labels": [...]}` | `MESHCUT_SEGMENT_URL`, `MESHCUT_SEGMENT_KEY` |
 
@@ -262,7 +265,7 @@ The API runs the same commands as the command line (same options with underscore
 - **`split`, `join`, `segment` handle geometry only.** UV coordinates, colours, normals and materials are not carried over there, so textures and vertex colours are not preserved. (`regions`, `remove` and `swap` carry them in OBJ, see below.) Vertices with identical coordinates are merged on read (GLB seams, STL triangle soup).
 - **Caps need a watertight, outward-oriented mesh.** Otherwise `split` aborts with a clear message (`--no-cap` cuts anyway, `--flip` flips the orientation).
 - **Wedges only in even numbers.** Odd wedge counts would need half-planes.
-- **Pins and fits** (dowels, tenon/hole with clearance) are not available in v0.1 yet, nor is editing several objects of one file at once (3MF/GLB with several objects are read as one mesh). manifold3d is only used in the tests as an independent cross-check (volume of the parts against `split_by_plane`), not at runtime.
+- **Pins and fits:** `split --dowels` makes round pin holes with clearance for one plane only (no tenons, no dovetails); a hole without room for the wall is left out and reported. Not checked on a real print yet. Editing several objects of one file at once is not available (3MF/GLB with several objects are read as one mesh). manifold3d is only used in the tests as an independent cross-check (volume of the parts against `split_by_plane`), not at runtime.
 - **Cap triangulation** is valid and congruent, but not "pretty": ear clipping tends to produce long thin triangles. Not a problem for printing, unsuitable for simulation. If ear clipping hits an emergency case (points exactly on top of each other), `split` reports it.
 - **Editing (`remove`/`swap`) – known gaps:** textures in subfolders are not copied along with `--out` into a different folder (only the `.mtl`); OBJ inputs in UTF-16 or with line continuation `\` are rejected; vertex colours (`v x y z r g b`) get no colour for new vertices; a fill that follows neither a sphere nor a flat paraboloid (e.g. a tall spike) stays flat and reduces the volume without its own notice; very large meshes (100,000+ triangles) take seconds because editing uses Python loops; `remove` aborts with a number-range message for coordinates beyond about 1e76.
 - **Holes with at least 12 boundary points and a non-planar boundary** (or in curved surroundings) have been filled smoothly by `remove`/`swap` since 0.3: minimum-area triangles in space, refined to the edge length of the boundary, then shifted so the surface joins the boundary and the first ring of neighbours without a jump in curvature. This is an estimate without knowledge of the original; it is often good on organic models (see third-party models above), not on edges and sharp shapes (CAD parts). Smaller holes stay with ear clipping or fan. The triangles of the smooth fill are not "pretty" (long thin ones possible).

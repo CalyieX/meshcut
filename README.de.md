@@ -70,14 +70,15 @@ OK     hausdorff   Hausdorff (Eckpunkte, ohne Begleitdatei zusammengesetzt) 0, e
 
 | Befehl | Was er tut |
 |---|---|
-| `meshcut split EIN AUSORDNER ...` | zerlegt ein Netz, schreibt die Teile und `meshcut.json` |
+| `meshcut split EIN AUSORDNER ...` | zerlegt ein Netz, schreibt die Teile und `meshcut.json`; `--cap auto` für Netze mit Löchern, `--dowels [N]` setzt Dübellöcher mit Spiel (`--dowel-d`, `--dowel-depth`, `--clearance`, `--depth-clearance`, `--wall`) und einen Stift |
+| `meshcut testpiece --out ORDNER [--clearances 0.1,0.15,0.2]` | Probeblock mit Löchern für mehrere Spiele und ein Stift, um die Passung des eigenen Druckers zu finden |
 | `meshcut join ORDNER AUS.stl` | setzt die Teile eines Ordners bitgenau wieder zusammen (mit `meshcut.json`) |
 | `meshcut join teil1.stl teil2.stl AUS.stl` | ohne Begleitdatei: Näherung (Deckelpaare weg, Dreiecke bleiben fein) |
 | `meshcut verify ORDNER [--source ORIGINAL]` | prüft den Rundlauf der gespeicherten Dateien |
 | `meshcut segment EIN AUSORDNER [--parts N] [--names a,b,c] [--prompt "…"] [--backend …]` | findet Teile automatisch (und benennt sie), schreibt sie als Zuordnungskarte, prüft den Rundlauf |
 | `meshcut regions EIN AUSORDNER` | nummeriert die Elemente (Teile, Objekte, Gruppen, Materialien): `regions.png` mit Nummern, `regions.json` mit Punkt, Rahmen, Fläche, Material |
 | `meshcut edit EIN "entferne den Höcker"` | **ein Satz genügt**: meshcut versteht entfernen/ersetzen, wählt Element, Form und alles Weitere selbst und endet mit einem Urteil (siehe unten) |
-| `meshcut remove EIN --region N` | entfernt ein Element, schließt das Loch sauber (Material, UV, Normalen der Umgebung), schreibt `EIN_edit.obj` |
+| `meshcut remove EIN --region N [--filler builtin\|pmp\|command]` | entfernt ein Element, schließt das Loch sauber (Material, UV, Normalen der Umgebung), schreibt `EIN_edit.obj`; `command` ruft einen getrennt installierten Füller auf (z. B. CGAL, `docs/filler_cgal.py`), dessen Ergebnis meshcut prüft |
 | `meshcut swap EIN --region N [--shape box\|sphere\|cylinder]` | ersetzt ein Element durch einen Grundkörper gleicher Größe, mit dem Material des Originals |
 | `meshcut tools` | alle Befehle als Tool-Definition (JSON-Schema) für KI-Assistenten, aus dem Parser erzeugt |
 | `meshcut serve --root ORDNER --mcp` oder `--http PORT` | MCP-Server (stdio) bzw. HTTP-API für Agenten |
@@ -102,7 +103,8 @@ Weitere Optionen: `--format stl|obj|ply|3mf|glb` (3MF und GLB legen alle Teile i
 ## KI: Teile finden und benennen (`segment`)
 
 ```bash
-meshcut segment figur.stl teile --parts 3                          # eingebaut: räumliche Gruppen (k-Means), ohne Modell und ohne Netz
+meshcut segment figur.stl teile                                    # Vorgabe auto: getrennte Hüllen -> components, eine Hülle -> eingebautes geometric
+meshcut segment figur.stl teile --parts 3 --backend kmeans         # räumliche Gruppen (k-Means, Vorgabe bis 0.3.1), ohne Modell und ohne Netz
 meshcut segment figur.stl teile --names Kopf,Rumpf,Beine --format 3mf   # Anzahl und Namen; Namen werden Objektnamen in 3MF/GLB
 meshcut segment szene.glb teile --backend components               # eigenständige Hüllen (Gehäuse, lose Teile)
 meshcut segment figur.stl teile --prompt "trenne Kopf, Arme, Beine" # Sprachmodell holt die Namen aus dem Satz
@@ -112,7 +114,8 @@ Das Ergebnis ist **immer eine Zuordnungskarte** (ein Wert pro Dreieck). Teil 0 i
 
 | Verfahren (`--backend`) | Quelle | Einrichtung |
 |---|---|---|
-| `kmeans` (Vorgabe), `components` | eingebaut, deterministisch | keine |
+| `auto` (Vorgabe) | getrennte Hüllen → `components`; sonst `command`, wenn `MESHCUT_SEGMENTER_CMD` gesetzt ist; sonst `geometric`. Findet `geometric` keine (oder nicht die gewünschte Zahl) Teilgrenzen, fällt `auto` auf `kmeans` zurück und sagt das als Hinweis. Die Ausgabe nennt das Verfahren, das lief. | keine |
+| `geometric`, `kmeans`, `components` | eingebaut, deterministisch, nur numpy. `geometric` trennt an Innenknicken über 25° (zu einem Körper verschmolzene Teile); `kmeans` gruppiert nur nach Lage (Etiketten wie 0.3.1) | keine |
 | `command` | lokales Modell als Befehl (PartField, SAMesh, eigenes Skript) | `MESHCUT_SEGMENTER_CMD='python mein_modell.py {input} {output} {parts}'` |
 | `http` | gehosteter Dienst, der ein GLB annimmt und `{"labels": [...]}` zurückgibt | `MESHCUT_SEGMENT_URL`, `MESHCUT_SEGMENT_KEY` |
 
@@ -241,7 +244,7 @@ Die Schnittstelle führt dieselben Befehle aus wie die Kommandozeile (gleiche Op
 - **`split`, `join`, `segment` behandeln nur Geometrie.** UV-Koordinaten, Farben, Normalen und Materialien werden dort nicht übernommen; Texturen und Vertexfarben bleiben also nicht erhalten. (`regions`, `remove` und `swap` führen sie in OBJ mit, siehe unten.) Eckpunkte mit gleichen Koordinaten werden beim Einlesen verschmolzen (GLB-Nähte, STL-Dreiecksuppe).
 - **Deckel brauchen ein wasserdichtes, nach außen orientiertes Netz.** Sonst bricht `split` mit einer klaren Meldung ab (`--no-cap` schneidet trotzdem, `--flip` dreht die Orientierung).
 - **Keile nur in gerader Zahl.** Ungerade Keilzahlen bräuchten Halbebenen.
-- **Stifte und Passungen** (Dübel, Zapfen/Loch mit Spiel) gibt es in v0.1 noch nicht, ebenso keine Bearbeitung mehrerer Objekte einer Datei auf einmal (3MF/GLB mit mehreren Objekten werden als ein Netz gelesen). manifold3d wird nur in den Tests als unabhängige Gegenprobe benutzt (Volumen der Teile gegen `split_by_plane`), nicht zur Laufzeit.
+- **Stifte und Passungen:** `split --dowels` setzt runde Dübellöcher mit Spiel, nur bei genau einer Ebene (keine Zapfen, keine Schwalbenschwänze); ein Loch ohne Platz für die Wand wird weggelassen und gemeldet. Am echten Druck noch ungeprüft. Keine Bearbeitung mehrerer Objekte einer Datei auf einmal (3MF/GLB mit mehreren Objekten werden als ein Netz gelesen). manifold3d wird nur in den Tests als unabhängige Gegenprobe benutzt (Volumen der Teile gegen `split_by_plane`), nicht zur Laufzeit.
 - **Triangulierung der Deckel** ist gültig und deckungsgleich, aber nicht „schön“: Ohrenschnitt erzeugt gern lange schmale Dreiecke. Für den Druck unkritisch, für Simulation ungeeignet. Läuft der Ohrenschnitt in einen Notfall (Punkte exakt aufeinander), meldet `split` das.
 - **Bearbeiten (`remove`/`swap`) – bekannte Lücken:** Texturen in Unterordnern werden bei `--out` in einen anderen Ordner nicht mitkopiert (nur die `.mtl`); OBJ-Eingaben in UTF-16 oder mit Zeilenfortsetzung `\` werden abgelehnt; Vertexfarben (`v x y z r g b`) bekommen für neue Eckpunkte keine Farbe; eine Füllung, die weder einer Kugel noch einem flachen Paraboloid folgt (z. B. eine hohe Spitze), bleibt flach und verkleinert das Volumen ohne eigenen Hinweis; sehr große Netze (100 000+ Dreiecke) brauchen Sekunden, weil die Bearbeitung Python-Schleifen nutzt; Koordinaten jenseits von etwa 1e76 bricht `remove` mit einer Meldung zum Zahlenbereich ab.
 - **Löcher mit mindestens 12 Randpunkten und nicht ebenem Rand** (oder in gewölbter Umgebung) füllt `remove`/`swap` seit 0.3 glatt: Dreiecke kleinster Fläche im Raum, verfeinert auf die Kantenlänge des Rands, dann so verschoben, dass die Fläche ohne Krümmungssprung an Rand und ersten Nachbarring anschließt. Das ist eine Schätzung ohne Wissen über das Original; sie ist auf organischen Modellen oft gut (siehe Fremdmodelle oben), bei Kanten und scharfen Formen (CAD-Teile) nicht. Kleinere Löcher bleiben bei Ohrenschnitt oder Fächer. Die Dreiecke der glatten Füllung sind nicht „schön“ (lange schmale möglich).

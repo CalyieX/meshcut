@@ -195,3 +195,55 @@ def test_library_defaults_are_auto(tmp_path, monkeypatch):
     info = {}
     ai.segment_mesh(tower(), info=info)
     assert info["verfahren"] == "geometric"
+
+
+# ----------------------------------------------------------------------------- Ueberarbeitung S (nach Spock): auto geht nie leer aus
+# Blinder Lauf 45388a9: 12 von 100 verschmolzenen Netzen bekamen von auto nichts (geometric fand keinen Innenknick), wo 0.3.1 mit kmeans
+# Teile lieferte. auto faellt jetzt auf kmeans zurueck und sagt das; Etiketten dann bitgleich zu --backend kmeans.
+def _box():
+    return voxel_mesh({(0, 0, 0), (1, 0, 0)})                                     # Quader: nur Aussenknicke, geometric findet nichts
+
+
+@pytest.mark.parametrize("parts", [None, 2, 3])
+def test_auto_falls_back_to_kmeans_where_geometric_finds_nothing_and_says_so(monkeypatch, parts):
+    monkeypatch.delenv("MESHCUT_SEGMENTER_CMD", raising=False)
+    m = _box()
+    info = {}
+    lab, _ = ai.segment_mesh(m, parts=parts, info=info)
+    ref, _ = ai.segment_mesh(m, backend="kmeans", parts=parts)
+    assert info["verfahren"] == "kmeans" and "Rueckfall auf kmeans" in info["hinweis"] and "keine Teilgrenze" in info["hinweis"]
+    assert np.array_equal(lab, ref)
+
+
+def test_auto_falls_back_when_geometric_finds_too_few_parts(monkeypatch):
+    monkeypatch.delenv("MESHCUT_SEGMENTER_CMD", raising=False)
+    info = {}
+    lab, _ = ai.segment_mesh(tower(), parts=4, info=info)
+    assert info["verfahren"] == "kmeans" and "nur 2 Teile gefunden" in info["hinweis"] and len(np.unique(lab)) == 4
+
+
+def test_auto_without_fallback_has_no_notice(monkeypatch):
+    monkeypatch.delenv("MESHCUT_SEGMENTER_CMD", raising=False)
+    info = {}
+    ai.segment_mesh(tower(), info=info)
+    assert info["verfahren"] == "geometric" and "hinweis" not in info
+
+
+def test_a_failing_model_command_is_reported_not_covered_by_the_fallback(tmp_path, monkeypatch):
+    script = tmp_path / "bad.py"
+    script.write_text("import sys\nsys.exit(3)\n")
+    monkeypatch.setenv("MESHCUT_SEGMENTER_CMD", '"%s" "%s" {input} {output}' % (sys.executable, script))
+    with pytest.raises(mc.MeshcutError):
+        ai.segment_mesh(_box())
+
+
+def test_cli_says_when_auto_fell_back(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("MESHCUT_SEGMENTER_CMD", raising=False)
+    src = write(tmp_path / "b.obj", _box())
+    mc.main(["segment", str(src), str(tmp_path / "o"), "--format", "obj"])
+    out = capsys.readouterr().out
+    assert "Verfahren kmeans, gewaehlt von auto" in out and "Hinweis: Rueckfall auf kmeans" in out
+    j = tmp_path / "j.obj"
+    mc.join([tmp_path / "o"], j)
+    a, b = mc.load_mesh(src), mc.load_mesh(j)
+    assert mc.sequence_hash(a.V, a.F) == mc.sequence_hash(b.V, b.F)

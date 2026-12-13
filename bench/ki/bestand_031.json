@@ -332,6 +332,456 @@
   "sha": "9dc487d9cb506c8a29cf02fcd9f578da3430b53a49d92ed952d928a5bdc6c004",
   "verdict": "ok"
  },
+ "segment:cube": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "06c1824c19ca1250278cacbab102e4269989324f96a69aefdf6d344b8d678e4e",
+   "part_0.obj": "0495d93ffda5ed0f95c61dd6082b89d07830a86d4f8c3acca2fe97d574d9b098",
+   "part_1.obj": "fd77321894c3547f23a1ba84a311deea582ded9ab304c32b5f027bbde8c27731"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:figure": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "cee747c7b30b9de3585b00e86525be43d6a1133941b5c0ae171860d4dbc8c0e3",
+   "part_0.obj": "17c2145989ff4ed9dcf10ef789667236440513ba763a49d4056c1ddcbc6124b4",
+   "part_1.obj": "d9215ad1619c29a8485cf6d6db6a006db4e3be2a9e4eaee7915033c181af64da"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_000_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "36c13ae8eb01d62d054163190999bf342d54a01a62ba9c3571abd8410bd514c6",
+   "part_0.obj": "0dfbb7896fb70d72bbba7705a7adc94775948338fe8ec2e41ee056c9ad362ebd",
+   "part_1.obj": "4a322522c0db6867dec108e60d9d08b89c0b2f4535b4908e05d3eafe8f731f3d"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_000_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "d68baa163126d49ba144616fae721adbda3575bb4882281bec5877865abc8a94",
+   "part_0.obj": "bc753f580fe8d9ef50b38b96c8f5782e6aab2afe306449d1e997a072c6684ed8",
+   "part_1.obj": "8ba2f58bcfe7d572816aea775a45c222041fe1d962847abf84f8e9bab45d7f63"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_001_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "0fa4a8e773d4002dd82d7e1e5a46fc7396d517e8f6b0c8980ed3702c31c96e51",
+   "part_0.obj": "2f9178b6462ea28657a08aa643b3563ac4a221eb296ecef2ab4cf4b56ce457ef",
+   "part_1.obj": "72d30928607a70925ad9989ca47cac3114ebf22e903003723870a6b116a03ba7"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_001_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "534901afac11f2469a5f13aa7492b9215a16587a26afe2ed9dac08805e4d1ee7",
+   "part_0.obj": "ae4fefe169a48e0bb9d63503d0401c9149f4424ae174da20d1e3eb79f637b1bc",
+   "part_1.obj": "a1684f7b0f7da1f4903bb80709bc54450e95ef296a466b1f17efe5eb8d89f232"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_002_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "3984adf1ffbf131138ff0a507a0acf143184c7d07ebb76c9f8c0aebb0156bae3",
+   "part_0.obj": "448e0c18b2f21ebeabf4c2107f86ef80774b8146195e83470c4ac20edf34d97d",
+   "part_1.obj": "541bb37cb4ff219f9927626c80ef23e1685a76c00dd81181efac399758717aa8"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_002_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "7db9d08f5df5feee58ba356685a52b36c8f8c558c7a4a3e347d6af0075aa8be5",
+   "part_0.obj": "1cc2fe3bf4572cfbe7eb5987f38c460768434a12edf868d6e94ff67899f5cc5a",
+   "part_1.obj": "414527e146d19dfd3ecdf9a66e8c75c76c5404f3185ff138ff08b4d0318234ea"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_003_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "7d90ff07828eec2532f46c99f08621432d0f885123cf35ef4f0924c84c5a428d",
+   "part_0.obj": "69bd323724403dab564eab8b663a70c1f94b31c709b7185416bd2a095dd9ceef",
+   "part_1.obj": "407c6fb5cb8b23b84f15ed3c474652e9cf970f4a50e1271ceb525c233cee5bd1"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_003_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "51ebb99a330f5a81ebc5227304990c35ac965a54a2c8ec7dff611e4d89004ebb",
+   "part_0.obj": "99f2d830d09a3b9b8c043d9224452de949ccfe2b25ae2ef74b7784e33296eade",
+   "part_1.obj": "110d779d18ae94e28b4497964e056f71b9b5f524f4e6b1799f35238bf7519fde"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_004_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "7a4429b5c507ada4545189db1565790673b73361de88764d6961189c2d4b3393",
+   "part_0.obj": "811e67a7a5722d75a8344f5dd03a9237d3930da65231772def65c88fdebecac8",
+   "part_1.obj": "a6fa48d51b306436040879b0efe765cb7407bc18a2331dcb76c4bac6782c406b"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_004_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "c5f7d9efc59c903a642613ab037edc92be83670831aee066dd7926625414a0ec",
+   "part_0.obj": "967a76dcffc6fe501370fe0bd6cd047b54cf57ecde35922b841b47811e3bd825",
+   "part_1.obj": "00693e407896148426437c18282f4f1e705d0d47600e1777b329fe8930c8fe32"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_005_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "3bb44253645035ad95c4f5e5bd7a49ae2339ea7ace233fbf238a36401023e95c",
+   "part_0.obj": "af5c2636aa1f55e403a53330512d1ca4c6adc42ee1522162450e62042c6c9b0c",
+   "part_1.obj": "38e3e7bb9437b8bd0d3ace070e6eb119f4f2cb0bdfc3b5b28dea8f72ad378127"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_005_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "9c3b035a22b703c9488d6ae502ec7294ffb80c6dd976e7c97d705982b12ac0f9",
+   "part_0.obj": "6a0ffad0cc392746670024ec8f3eac5f896271839a51f581c3c08c3a113d725c",
+   "part_1.obj": "dcd880c93d67e8698f50dd7af7e1c3dc77b52ba55599ea604d7e43f57a331839"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_006_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "d8c35aae4d7dafe3190474eb044d18a51ef02461d31c1952d86ed1b4f81fd12f",
+   "part_0.obj": "45ee74720b8574b8e40567152539cf358ff892796976a3f3db2b0dcb99da7f69",
+   "part_1.obj": "ce5c718edb5196df572b91a341e6e0741c4e4e3ab2ddb1d95c7574b08786cef1"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_006_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "5a412966cab979b9c19bd0e4dbedb236a1bab188af3d3a3120d731d9758fc362",
+   "part_0.obj": "19fb44068edd893056e5d1772b5948fbe5cf56c35a250ad0c37fb3bfe49f046b",
+   "part_1.obj": "d3bb3b190f8cfd3024f2952d780599c0d88e145477d498b531fc3429a6af8ce3"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_007_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "db29d5af9d0825c1b70925fd382ceac66be3dd5de8ad8854eaa7b398fb7ea01e",
+   "part_0.obj": "c4b19a43e30443ba9441de733c03d53292adff964efa8d57dd6a2281835b393d",
+   "part_1.obj": "258a19335c705802ae6eb37ad1962c19143b39b183bc50f1d4a1d437c50422f7"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_007_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "b2c4c5c594eedd3dd02755c57b3a338d08121c05914c46a4fd1b96bf28e6dac7",
+   "part_0.obj": "144ff225f842d8127bdc6c56a1785c150922a790266023335182a47ef5f502d7",
+   "part_1.obj": "1501b364587f40beba659e81d1c979a66e8f8fe4ce9e49777b517d9f2c7c73db"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_008_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "62545c29522910f452df3ed8f5fadb51a95d3994a667b8946999ee87fae3ad5f",
+   "part_0.obj": "6a341c2441593bd174793442c1234022dec91e8a41904a8428aaa884a5a999db",
+   "part_1.obj": "a059d7fce91ea45639a3b4a6ea78e27d629d6e74dab24ae5108d98eeab02c92f"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_008_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "d12139ab97b8a1cccb175568a729d4ff2af13e9845d186d895214d8df9c2a90c",
+   "part_0.obj": "61876793b788f89e9c395b609c8aa762339a2f3112acf3ad6f3c0a3c3d4e9281",
+   "part_1.obj": "b79fa51ad07b6d655693aadeee33e772a9c2a7616f49547b9c49921f65941e0c"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_009_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "8b73985aa756010c48e7a11b81095515179bdbe61369ea34901f32346572e65b",
+   "part_0.obj": "2bcf89e857e46a0aef4cbe45a55cea45c73b652dee3cee26db5e397af1a29326",
+   "part_1.obj": "ebf02e26c64c63c05add10f3a64f5817b2ec19df8eb2e25f3ae8e60ad2361c50"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_009_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "643b1a474ab13e6b92bce8f6d494aa04273875998195ba9d2d88ce16f4af408e",
+   "part_0.obj": "829d418885be4f85acb2febcd59aa9837b699cdf41e4f6ca608c9c1b75a15454",
+   "part_1.obj": "7ae618a7bdce67d2f5149f99437386c4cfb02eb43893c03db375c70379b99417"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_010_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "d8ed3b2025353ae730cd2424a8218455df146f983325de36f31a63cc02d8da37",
+   "part_0.obj": "de94a139591523448a4681ee5db1891ddf8e5868344a55eb93367b363ae036e2",
+   "part_1.obj": "a2aa1487f674ee7404dbfaf9215a19012b285c04ff7421316b9f7c432fa3d6ac"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_010_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "60d77f4d680827e4533c90a6a4811b3ca5faf50facabde7c54273a016e0c101a",
+   "part_0.obj": "f3bc591add7c9f35fe203ca74b67330dcc956548c0000663abb8a8458c1ae40f",
+   "part_1.obj": "ebda7c25bee81a41d6866e5c1a96a812f991272c226427416609793eb8917382"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_011_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "ff8cadadaf1a6384ffebabfc2235fc39416100a1cff06c04bb8a0f5aae862f5e",
+   "part_0.obj": "445213ddd4b8a68eec4ec9d8a4c6613ebd441db51ff50a363e8d235d894b80db",
+   "part_1.obj": "046e5558c50897cb0b9274818f0ce15690c7d0c368492e7405f32a7c3ff0583c"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_011_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "cb55b88825bc5c7094ccd464e075ae4d3fffb19ea96c7bf8ff6ac8ca432b4d14",
+   "part_0.obj": "6274e42a16954c88c64835a8680e23337a1ddbaea586c6d8f4166f66f02c3069",
+   "part_1.obj": "fedcf508c3fb8696da2427410189d69f85a108642ccd47b48e7632400b3da32f"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_012_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "f374c30bbe4d0a8938c23328096681616f8ac6e4d6f904345dfed0d86b69bfac",
+   "part_0.obj": "471e98ed20ffbd3b4ba095922f80af53fa9e0597f582aa625ab445ced0073859",
+   "part_1.obj": "afc296451c44ba663286bbc4c01fddc5766be7b4e06ca28cd9b69d67f5d52b24"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_012_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "ee5bcb19ba2f7281683d8ea1a8f8761c7708c3afbfa5122be0d8bb21f833cbc4",
+   "part_0.obj": "81957a0bb96c8e083245d3db6455b8ea4a84a8d6eb854c770f00b1e474808388",
+   "part_1.obj": "1e95acf2f007f2a337baa46e52ee9c0e9862234a4de5715b0e7f7dfbb1c164d0"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_013_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "076c9641b1bdd8fb6225cde5d249d8fd9cb5ac0998be4d50fe1a62648908f209",
+   "part_0.obj": "5a8810bdea41f2e513978bbe61bafd9a70c1c416d34e0abcf9a154a8cc58c47a",
+   "part_1.obj": "4e1dc622beac29dc3e430f063da956c417bb6b2521972b9b5d1af47af23e0089"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_013_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "f43092f55a26ca774b44a122c829e93e1469be9ba867c611a1da6d14cfe1adb0",
+   "part_0.obj": "aeaa610b96bf768413221675167334b1d4e5f47f74d28e2160175f31b81fdd58",
+   "part_1.obj": "656925a970b6facff5b550e87dfc65a09f65f64e4be1398891a3c2ec15ddd27c"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_014_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "1cb49c48964921ee02f7fee7a0fe6b56bc09b41f0daab764369c190214bf4ff4",
+   "part_0.obj": "4f25b9a1ecb12b7adc91c1f84027b8470699955c4ce1a94f0295ed4efea1ba88",
+   "part_1.obj": "00d688010a57187fe9ebccf881eaf6afe96d3fa68a8049b04cbbacfc01cdcc2f"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_014_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "902efbec8d0e70bb5d9460b22e866fb4b8a41f0e13e5392e7fe8213baaeebfea",
+   "part_0.obj": "162fbef465692d2c9614ef900482117dbae3a8f49f9236af481f7ca6396b450e",
+   "part_1.obj": "17c67509ab5236f5b9ee74b0b4443672a938ce6f4f2edf8e26d7fa7bb2c3e6f2"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_015_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "b7106450efc9a3957b5be294239bae29208eefbcc40008064362ab98495d1ed3",
+   "part_0.obj": "3f2ff00ad5e5de146faf23836358be84316f05d049455ef9bb70f627a4a92fab",
+   "part_1.obj": "1c3ee21e8b1cca75b1619502fa989383509de52e6c7ff98af246caf20cfd7be7"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_015_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "aa40fc8f29a7f15604392ea8f514b6d5a8c71008ed5636a441648dede5daafa7",
+   "part_0.obj": "9f4fe985f0cd3aa39717b610d3b3be0af911fa03452fff3a418ad6b8d67fff5c",
+   "part_1.obj": "eeb674d080db35774e7b6868ff7c395a8fe10fb2941acb4c7012e1b94fba8062"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_016_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "ce8b6e4f82144fa0a29cc6a34222482d7d249e688eeb0777c6a988a89b45e3bf",
+   "part_0.obj": "90cbbc987f411cd8a9c2a2f15f10090625fe268578ade06c4faf3f9f6d9a2d46",
+   "part_1.obj": "b5a177b4574d4b8d2dab525b24d4631445386d1030389ffd2e2b21c2474f35e7"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_016_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "b9a453a79ca1916f82238e8474abec90e60292af24e25318c54e271430d3e1ab",
+   "part_0.obj": "0b6992d246a3f4c229e4bfaed4761bdf98301708274d9a82932b78ae5ef88650",
+   "part_1.obj": "fc2453aff1ee69bc30782630389d964087faffcd47d1d15fbaf28eda9a29f322"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_017_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "f74be8cc22ea8aa7e4ab1024a4bbfd22f130fad11297f3ec87fa2b6619af221b",
+   "part_0.obj": "5d43403c68327ed206f25a2862989a275e22ac260824f2afa2ad7a4e4181d6cc",
+   "part_1.obj": "ae65d31c22ec562728dbc3fdbdab730780c14700d9bbe0409f19812ca622a8e1"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_017_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "77e3eb522abfe9ada605170aed32ce7ba957c9ff8a5f8981f853e1bbdb126bee",
+   "part_0.obj": "f0d05ebece8724285ab0c4e8ac04912fb9e752e65f04af01038519ad1d633bd6",
+   "part_1.obj": "8fb6a8af89e601fbbdbfb07ba77c5ec781c76372676c119754051fa6dbf70007"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_018_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "fe36bf6cd1c4e28e7eb885425c72b5c68d94b9ebdfc98f04d999b822339ad55b",
+   "part_0.obj": "b937cbbe038e8aeb2530a1a47910e04aa771049672b376cb35f2a28be4f116b2",
+   "part_1.obj": "aff6cd8bb85d1b5573a563b21462dcc2e00adfe6fb4f82ae69c7aacbdf7c3671"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_018_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "63344c658a6535034299ca5489ad52110978f0b4c16c56d0a6ff2c69b741e3cb",
+   "part_0.obj": "32714cb8a9f0749560182f4149bfcd229ff9e83a42f5ab5b90e0c3b7c13a6460",
+   "part_1.obj": "ae357ffb4940a422c7cbb30913acad75ec08c3b9eadd88961bf3daa3b26f4281"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_019_mrg": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "bd8bca25d7c3733385ca36d60935ad9895b58f3cbe3742a78cdfd4c649f4c1a7",
+   "part_0.obj": "1e9d3efa9575fe32a00176f3a3a7de2203bd599d475a6ae913d9fd3432b24144",
+   "part_1.obj": "fbe3c011a1dc22c141b3012b6bf5d8d605a16e1a6947b86f56ec10d9d0f6055c"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sd_019_sep": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "11086b21f4fa489cc2331eff2c4e5a5d41b4fab6f1a931ad42aab87e77b90ebe",
+   "part_0.obj": "5dbc375923303b3974a6843071f6260dac4f3fd6dc14222b4f9db0080b761856",
+   "part_1.obj": "fd35632c8134b2cb6f04094ecaaa3fe4c1d9bf757d71cb95a5d6e60406788ab5"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:sphere": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "fcb53cae543c7c8a29602e33f9d1a52ac5a6c212498028dc111eb4f5b4fe54cc",
+   "part_0.obj": "f31fd383a7dc46fc099b91853b14c93fc1867d91d7f0864a370ec227def8e4b9",
+   "part_1.obj": "464c259de3bddf92c303a305bc6884f0fc05f2614789b14c35edbefe08a818fa"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:torus": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "07842bd344ae32e859ab64825c4f2dd77c13f21b26220720d0f562074def1c3d",
+   "part_0.obj": "e8bb47d5316d3025766b22f12966c71d6e059bdadf715e3233edf95dd9208dc6",
+   "part_1.obj": "45d9e8a2e5da0e06cf7fe98b36db1e8face63c917b339cd194b20755a56929e5"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
+ "segment:two_cubes": {
+  "geliefert": true,
+  "sha": {
+   "meshcut.json": "61089963921f36c854e48157fc4e36c61428dae92b11c904e902459e2b16351f",
+   "part_0.obj": "df2ac794110dd62b54e0d73d2d90b00c775047978a9b79f00d977c9ee2dc7413",
+   "part_1.obj": "3f7848a34c29be76805ba8d52ceacfe5f596c8c0a834eb72226a5b2bf32b0aa1"
+  },
+  "teile_vorgabe": 2,
+  "verfahren_vorgabe": null
+ },
  "split:cube_3mf": {
   "sha": {
    "meshcut.json": "499b8fbfb11d510738367af7de1df70fc7878e9a0f587edb3dd52dd71dcbc1ae",

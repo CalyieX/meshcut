@@ -250,11 +250,14 @@ def _union_labels(nf, u, v):
 
 class AutoSegmenter(Segmenter):
     """Vorgabe-Kette: getrennte Huellen -> components; sonst ein Modell-Befehl, wenn MESHCUT_SEGMENTER_CMD gesetzt ist; sonst das eingebaute
-    geometrische Verfahren. `used` nennt, was lief."""
+    geometrische Verfahren. Findet geometric keine (oder nicht die gewuenschte Zahl) Teilgrenzen, faellt auto auf kmeans zurueck - die Vorgabe
+    von 0.3.1 - und sagt das in `note`: mit der neuen Vorgabe geht `segment` nie leer aus, wo 0.3.1 etwas lieferte. Ein gesetzter Modell-Befehl
+    faellt nicht zurueck: sein Fehler wird gemeldet, nicht verdeckt. `used` nennt, was lief."""
     name = "auto"
-    used = hit_rate = None
+    used = hit_rate = note = None
 
     def labels(self, mesh, parts=None):
+        self.note = None
         shells = int(shell_labels(mesh).max()) + 1 if len(mesh.F) else 0
         if shells > 1 and (parts is None or parts == shells):
             self.used = "components"
@@ -263,7 +266,16 @@ class AutoSegmenter(Segmenter):
         else:
             self.used = "geometric"
         inner = SEGMENTERS[self.used]()
-        lab = inner.labels(mesh, parts)
+        try:
+            lab = inner.labels(mesh, parts)
+        except mc.MeshcutError as e:
+            if self.used != "geometric":
+                raise
+            self.used = "kmeans"
+            self.note = ("Rueckfall auf kmeans (Vorgabe bis 0.3.1): %s Die Teile von kmeans folgen nur der Lage der Dreiecke, nicht den "
+                         "Formgrenzen - bitte ansehen." % str(e))
+            inner = SEGMENTERS["kmeans"]()
+            lab = inner.labels(mesh, parts)
         self.hit_rate = getattr(inner, "hit_rate", None)
         return lab
 
@@ -582,6 +594,8 @@ def segment_mesh(mesh, backend="auto", parts=None, names=None, prompt=None, llm=
         info["verfahren"] = getattr(seg, "used", None) or seg.name
         if getattr(seg, "hit_rate", None) is not None:
             info["trefferquote"] = seg.hit_rate
+        if getattr(seg, "note", None):
+            info["hinweis"] = seg.note
     found = len(np.unique(labels))
     if found < 2:
         fail("Das Verfahren '%s' hat nur ein Teil gefunden." % backend)
@@ -608,4 +622,6 @@ def segment_file(src, outdir, backend="auto", parts=None, names=None, prompt=Non
     side["verfahren"] = info.get("verfahren", backend)
     if info.get("trefferquote") is not None:
         side["trefferquote"] = info["trefferquote"]
+    if info.get("hinweis"):
+        side["hinweis"] = info["hinweis"]
     return side

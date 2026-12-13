@@ -2912,6 +2912,8 @@ def cmd_segment(a):
     used = side.get("verfahren", a.backend)
     say("%d Teile + %s in %s geschrieben (%s, Verfahren %s%s)." % (len(side["parts"]), SIDECAR, a.outdir, a.format, used,
                                                                    "" if used == a.backend else ", gewaehlt von " + a.backend))
+    if side.get("hinweis"):
+        say("Hinweis: " + side["hinweis"])
     if side.get("trefferquote") is not None:
         say("Hinweis: das Modell hat ein eigenes Netz geliefert; die Karte wurde uebertragen und passt auf %.1f %% der Flaeche." % (100 * side["trefferquote"]))
     if side.get("names"):
