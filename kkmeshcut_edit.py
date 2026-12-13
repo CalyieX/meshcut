@@ -55,6 +55,9 @@ BIG_HOLE = 0.30                                                  # entfernte Fla
 MANY_HOLES = 2                                                   # ab so vielen getrennten Loechern: "unsicher" (zusammenhaengende Loecher)
 CURVED_RINGS = (2 / 3, 1 / 3)                                    # Zwischenringe der gewölbten Füllung (Anteil des Abstands zur Mitte)
 HOLE_PLANAR = 0.02                                               # Loch gilt als eben, wenn kein Randpunkt weiter als dieser Anteil des Durchmessers von der Ebene liegt
+# --- Nachtrag 13.12.2026 (Schritt 1 KI-Niveau-Plan, bench/OK_SCHWELLEN.md): Detail unter dem Loch, Grenze an der Entwicklungsmenge festgelegt
+DETAIL_LAYERS = 3                                                # Band um das Loch: Rand + zwei Ringe behaltener Flaechen
+DETAIL_UNSURE = 40.0                                                  # Grad; Grenze an Entwicklungs- und verbrauchter Menge festgelegt (bench/OK_SCHWELLEN.md, Nachtrag 13.12.2026)
 
 
 # ============================================================================= Szene (Netz mit allen Attributen)
@@ -830,6 +833,69 @@ def _hole_loops(sc, pid, removed):
     return loops
 
 
+def _vertex_faces(sc, pid):
+    """Lage-Eckpunkt -> Flaechen, die ihn benutzen (einmal je Aufruf von close_holes)."""
+    vf = {}
+    for i, f in enumerate(sc.faces):
+        for c in f.c:
+            vf.setdefault(int(pid[c[0]]), []).append(i)
+    return vf
+
+
+def _band_detail(sc, pid, removed, rim, layers=DETAIL_LAYERS, vf=None):
+    """Oberflaechendetail um ein Loch (Schritt 1, specs/02-m1-diagnose.md): flaechengewichteter mittlerer Winkel (Grad) zwischen den Normalen der
+    behaltenen Flaechen im Band (Rand + zwei Ringe) und der Normale einer quadratischen Hoehenflaeche durch die Bandpunkte. Eine glatte, auch
+    gekruemmte Umgebung gibt wenige Grad; Falten und Relief geben viel - und dann kann keine glatte Fuellung wissen, was unter dem Loch war.
+    Rueckgabe: Grad oder None (zu wenig Band)."""
+    if vf is None:
+        vf = _vertex_faces(sc, pid)
+    near = set(rim)
+    band = set()
+    for _ in range(layers):
+        add = {i for q in near for i in vf.get(q, ()) if i not in removed and i not in band}
+        if not add:
+            break
+        band.update(add)
+        near = {int(pid[c[0]]) for i in add for c in sc.faces[i].c}
+    if len(band) < 6:
+        return None
+    ids = sorted(band)
+    nv = _fan_normals(sc, ids)
+    area = np.linalg.norm(nv, axis=1)
+    n = nv.sum(axis=0)
+    if not (np.isfinite(area).all() and np.isfinite(n).all()) or area.sum() <= 0 or float(np.linalg.norm(n)) <= 0:
+        return None
+    n = n / np.linalg.norm(n)
+    a = np.cross(n, [1.0, 0.0, 0.0] if abs(n[0]) < 0.9 else [0.0, 1.0, 0.0])
+    a /= np.linalg.norm(a)
+    b = np.cross(n, a)
+    first = {}
+    for i in ids:
+        for c in sc.faces[i].c:
+            first.setdefault(int(pid[c[0]]), c[0])
+    P = sc.V[list(first.values())]
+    cen = P.mean(axis=0)
+    s = float(np.linalg.norm(P.max(axis=0) - P.min(axis=0))) or 1.0
+    Q = (P - cen) / s
+    u, v, w = Q @ a, Q @ b, Q @ n
+    A = np.stack([u * u, u * v, v * v, u, v, np.ones_like(u)], axis=1)
+    if not (np.isfinite(A).all() and np.isfinite(w).all()):           # Zahlenbereich gesprengt (riesige Koordinaten): kein Mass, die Fuellung meldet das selbst
+        return None
+    try:
+        coef = np.linalg.lstsq(A, w, rcond=None)[0]
+    except (np.linalg.LinAlgError, ValueError):                    # SVD konvergiert nicht: kein Mass
+        return None
+    C = (np.array([sc.V[[c[0] for c in sc.faces[i].c]].mean(axis=0) for i in ids]) - cen) / s
+    cu, cv = C @ a, C @ b
+    du = 2 * coef[0] * cu + coef[1] * cv + coef[3]
+    dv = coef[1] * cu + 2 * coef[2] * cv + coef[4]
+    fn = -du[:, None] * a[None, :] - dv[:, None] * b[None, :] + n[None, :]
+    fn /= np.linalg.norm(fn, axis=1, keepdims=True)
+    tn = nv / np.maximum(area, 1e-300)[:, None]
+    ang = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", tn, fn), -1.0, 1.0)))
+    return float((ang * area).sum() / area.sum())
+
+
 def _second_ring(sc, rloop):
     """Eckpunkte der Restflaechen, die an den ersten Nachbarring grenzen (ohne die entfernten Flaechen)."""
     ctx = getattr(sc, "hole_ctx", None)
@@ -1219,7 +1285,13 @@ def close_holes(sc, pid, removed):
     new, closed, uneven, bent = [], 0, 0, 0
     sc.hole_ctx = (pid, set(removed))
     sc.hole_bend = 0.0                                            # staerkste Woelbung unter den Loechern: Abstand von Rand und erstem Ring zur Randebene, Anteil des Durchmessers
+    sc.hole_detail = None                                         # staerkstes Oberflaechendetail im Band um die Loecher (Grad), siehe _band_detail
+    rem_set = set(removed)
+    vf = _vertex_faces(sc, pid) if loops else None
     for loop in loops:
+        det = _band_detail(sc, pid, rem_set, {x[0] for x in loop}, vf=vf)
+        if det is not None and (sc.hole_detail is None or det > sc.hole_detail):
+            sc.hole_detail = det
         rloop = loop[::-1]                                        # Umlaufrichtung der neuen Flaechen ist die Gegenrichtung
         rloop = _unwrap_uv_seam(sc, rloop)
         Pr = sc.V[[x[1] for x in rloop]]
@@ -1806,6 +1878,8 @@ def _verdict(sc, rep, fmt):
         unsure.append("das Entfernen hinterlaesst %d getrennte Loecher, die einzeln gefuellt werden" % rep["loecher_geschlossen"])
     if rep.get("flaechenanteil", 0.0) >= LARGE_HOLE and rep.get("woelbung", 0.0) > BENT_NOTE:
         unsure.append("das Loch ist gross (%.0f %% der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt" % (100 * rep["flaechenanteil"]))
+    if rep.get("detail_grad") is not None and rep["detail_grad"] > DETAIL_UNSURE:
+        unsure.append("die Flaeche um das Loch ist stark gegliedert (im Mittel %.0f Grad gegen eine glatte Flaeche): Oberflaechendetail unter dem Loch kann nicht rekonstruiert werden, die Fuellung ist glatt" % rep["detail_grad"])
     if (rep.get("uneven", 0) or rep.get("bent", 0)) and not rep.get("ruhiges_volumen"):
         unsure.append("die Fuellung ist flach, die Flaeche drumherum ist gewoelbt")
     if rep.get("keine_form"):
@@ -1894,7 +1968,7 @@ def edit_scene(sc, region, mode, shape="auto", axis="auto", scale=1.0, material=
               "neue_dreiecke": int(sum(len(f.c) - 2 for f in new_faces)), "loecher_geschlossen": holes,
               "ersatz": prim_note, "kandidaten": [(round(v, 4), k, a) for v, k, a in ranking], "offene_kanten_vorher": open_before, "offene_kanten_nachher": open_after, "hinweise": hints,
               "knick": jump, "volumen_aenderung": vol_change, "ruhiges_volumen": steady, "flaechenanteil": rem_area / tot_area if tot_area > 0 else 0.0,
-              "uneven": uneven, "bent": getattr(out, "bent_holes", 0), "woelbung": getattr(out, "hole_bend", 0.0), "keine_form": no_shape, "material_tippfehler": typo, "nicht_mannigfaltig": nonman}
+              "uneven": uneven, "bent": getattr(out, "bent_holes", 0), "woelbung": getattr(out, "hole_bend", 0.0), "detail_grad": getattr(out, "hole_detail", None), "keine_form": no_shape, "material_tippfehler": typo, "nicht_mannigfaltig": nonman}
     return out, kept, report
 
 

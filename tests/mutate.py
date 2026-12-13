@@ -387,6 +387,9 @@ MUTANTS = [
     ('r31 glatt: Umklappen bleibt', 'if _flipped(tris, X0, X):\n        X = X0', 'if False:\n        X = X0', 'kkmeshcut_edit.py'),
     ('r31 glatt: kleine Loecher auch glatt', 'len(rloop) >= FAIR_MIN_RIM and', 'len(rloop) >= 0 and', 'kkmeshcut_edit.py'),
     ('r31 glatt: Nachbarring nicht fest', 'fixed = [i for i in range(N) if i < m or i >= len(X)]', 'fixed = [i for i in range(N) if i < m]', 'kkmeshcut_edit.py'),
+    ('ki1 detail: Grund nie gemeldet', 'if rep.get("detail_grad") is not None and rep["detail_grad"] > DETAIL_UNSURE:', 'if False:', 'kkmeshcut_edit.py'),
+    ('ki1 detail: Grenze 0', 'DETAIL_UNSURE = 40.0 ', 'DETAIL_UNSURE = 0.0 ', 'kkmeshcut_edit.py'),
+    ('ki1 detail: Grenze 80', 'DETAIL_UNSURE = 40.0 ', 'DETAIL_UNSURE = 80.0 ', 'kkmeshcut_edit.py'),
 ]
 
 

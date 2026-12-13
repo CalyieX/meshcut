@@ -24,3 +24,17 @@ liess aber 7 verschwiegene Fehler stehen (REAL_RESULTS_glaettung_v1.md). Deshalb
 (Rand + erster Ring) um mehr als 2 % des Durchmessers von der Randebene abweicht und das nicht mit einer belegten Kugel-/Paraboloidflaeche gefuellt wurde, ist 'unsicher'.
 Kalibriert an alligator, beetle, cheburashka, cow, fandisk, homer (Schwellen 0,02/0,02 liegen zwischen den guten und den verschwiegenen Faellen dort);
 geprueft an den uebrigen fuenf (rocker-arm, spot, suzanne, teapot, woody), die dabei nicht angepasst wurden. Ergebnis steht in REAL_RESULTS.md.
+
+## Nachtrag 13.12.2026 (KI-Niveau-Plan Schritt 1): Detail unter dem Loch (DETAIL_UNSURE = 40 Grad, DETAIL_LAYERS = 3)
+Anlass: specs/02-m1-diagnose.md - horse 1 % und ogre 1 % waren mit dem Fueller aus `fueller-pmp` verschwiegene Fehler ('ok', nicht gut), weil unter dem Loch
+Relief lag, das keine glatte Fuellung kennen kann. Neue Regel: 'unsicher', wenn im Band um das Loch (Rand + zwei Ringe behaltener Flaechen) der flaechengewichtete
+mittlere Winkel zwischen den Flaechennormalen und einer quadratischen Hoehenflaeche durch die Bandpunkte groesser als 40 Grad ist (`_band_detail`).
+Das Mass aendert keine Geometrie, nur das Urteil.
+Festgelegt mit bench/ki/kalibrier_detail.py an den 33 Entwicklungsfaellen (0.3.1) und der verbrauchten Fremdmenge (0.3.1 und pmp; Rohdaten
+meshcut-ki-niveau-runs/kalibrier_c3d.json): die beiden verschwiegenen Fehler liegen bei 72 Grad (horse 1 %) und 100 Grad (ogre 1 %); der hoechste Fall
+'ok und gut' bei 32,6 Grad (spot 1 %, dann fandisk 1 % mit 30,6). 40 Grad trennt beide Gruppen: kein verschwiegener Fehler bleibt, kein 'ok und gut' wird unsicher.
+Bei 25 Grad wuerden zwei gute Faelle unsicher, bei 20 Grad drei.
+Korrektur vor dem Commit: ein erster Lauf hatte die Flecken mit falschen Startwerten nachgebaut (ohne den Versatz 1000 aus real_bench.run_case) und
+deshalb 20 Grad nahegelegt; aufgefallen, weil bench/ki/bestand.py fuer cheburashka/fandisk/spot 1 % andere Werte zeigte. Nur der korrigierte Lauf zaehlt.
+Ehrlich: die Grenze ist aus diesen Messwerten abgeleitet; die Pruefung gegen ungesehene Faelle ist die blinde Menge F-blind (bench/BLIND_FUELLER.md).
+Befund am Rand: eine einzelne offene ebene Platte mit Loch in der Mitte bricht schon in 0.3.1 laut mit 'Selbstpruefung fehlgeschlagen' ab (kein stiller Fehler, nicht Thema dieses Schritts).

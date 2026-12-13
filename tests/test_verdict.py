@@ -445,3 +445,64 @@ def test_jump_thresholds_sit_exactly_at_25_and_60_degrees(jump, level):
 @pytest.mark.parametrize("vol,level", [(0.19, "ok"), (-0.19, "ok"), (0.21, "unsicher"), (-0.21, "unsicher")])
 def test_volume_threshold_sits_exactly_at_twenty_percent(vol, level):
     assert ed._verdict(ed.Scene(), rep(volumen_aenderung=vol), "obj")[0] == level
+
+
+# ----------------------------------------------------------------------------- Schritt 1 KI-Niveau: Detail unter dem Loch (specs/02-m1-diagnose.md)
+def wavy_case(tmp_path, amp, name="w.obj", freq=1):
+    """Geschlossene Kugel (r = 1 + amp * Wellen); oben ein Fleck 'patch' (amp=0: glatte Kugel)."""
+    import shapes
+    m = shapes.sphere(n=96, m=64)
+    V = m.V / np.linalg.norm(m.V, axis=1)[:, None]
+    th, ph = np.arccos(np.clip(V[:, 2], -1, 1)), np.arctan2(V[:, 1], V[:, 0])
+    V = V * (1 + amp * np.sin(24 * freq * th) * np.cos(12 * freq * ph))[:, None]
+    cen = (m.V[m.F].mean(axis=1))
+    top = np.arccos(np.clip(cen[:, 2] / np.linalg.norm(cen, axis=1), -1, 1)) < 0.35
+    lines = ["v %.17g %.17g %.17g" % tuple(p) for p in V]
+    for nm, sel in (("rest", ~top), ("patch", top)):
+        lines.append("o " + nm)
+        lines += ["f %d %d %d" % tuple(x + 1 for x in t) for t in m.F[sel]]
+    p = tmp_path / name
+    p.write_text("\n".join(lines) + "\n")
+    return p
+
+
+def test_detail_around_the_hole_is_unsure_with_a_plain_reason(tmp_path, monkeypatch):
+    p = wavy_case(tmp_path, 0.04, freq=2)                                  # Band-Restwinkel 46 Grad, Knick am Rand noch unter seiner Grenze
+    r = mc.remove(p, name="patch", out=tmp_path / "o.obj")
+    assert r["verdict"] == "unsicher" and r["reason"].startswith("die Flaeche um das Loch ist stark gegliedert")
+    monkeypatch.setattr(ed, "DETAIL_UNSURE", 50.0)                         # Grenze hoeher: dieselbe Fuellung ist wieder ok (der Grund ist allein das Detail)
+    assert mc.remove(p, name="patch", out=tmp_path / "o2.obj")["verdict"] == "ok"
+
+
+@pytest.mark.parametrize("amp,freq", [(0.0, 1), (0.003, 1), (0.03, 2)])
+def test_flat_or_gently_curved_surroundings_are_not_called_detail(tmp_path, amp, freq):
+    r = mc.remove(wavy_case(tmp_path, amp, freq=freq), name="patch", out=tmp_path / "o.obj")       # 0.03/2: 38 Grad, knapp unter der Grenze
+    assert "Oberflaechendetail" not in (r["reason"] or "")
+
+
+def test_detail_does_not_change_the_geometry(tmp_path, monkeypatch):
+    p = wavy_case(tmp_path, 0.04, freq=2)
+    mc.remove(p, name="patch", out=tmp_path / "a.obj")
+    monkeypatch.setattr(ed, "DETAIL_UNSURE", 1e9)
+    mc.remove(p, name="patch", out=tmp_path / "b.obj")
+    assert (tmp_path / "a.obj").read_bytes() == (tmp_path / "b.obj").read_bytes()
+
+
+C3D = Path.home() / "meshcut-ki-niveau-runs" / "cache" / "c3d"
+
+
+@pytest.mark.skipif(not (C3D / "horse.obj").exists(), reason="Fremdmodelle nicht im Cache (bench/ki/bestand.py bzw. kalibrier_detail.py laedt sie)")
+@pytest.mark.parametrize("name,idx,fi,detail", [("horse", 3, 0, True), ("ogre", 5, 0, True), ("beetle-alt", 2, 0, False), ("max-planck", 4, 1, False)])
+def test_m1_cases_of_the_used_blind_set(tmp_path, name, idx, fi, detail):
+    """horse 1 % / ogre 1 % (verschwiegene Fehler des pmp-Fuellers) liegen ueber der Grenze, glatte Faelle darunter."""
+    import real_bench as rb
+    sc0 = ed.read_scene(C3D / (name + ".obj"))
+    T0, _ = sc0.triangles()
+    patch = rb.grow_patch(T0, ed.position_ids(sc0), max(8, int(rb.FRACTIONS[fi] * len(T0))), 1000 + 5000 + idx * 10 + fi)   # wie real_bench --set held
+    data, _ = rb.punched_obj(sc0.V, T0, patch)
+    (tmp_path / "c.obj").write_bytes(data)
+    sc = ed.read_scene(tmp_path / "c.obj")
+    pid = ed.position_ids(sc)
+    removed = [i for i, f in enumerate(sc.faces) if f.obj == "patch"]
+    vals = [ed._band_detail(sc, pid, set(removed), {x[0] for x in lp}) for lp in ed._hole_loops(sc, pid, removed)]
+    assert (max(v for v in vals if v is not None) > ed.DETAIL_UNSURE) is detail
