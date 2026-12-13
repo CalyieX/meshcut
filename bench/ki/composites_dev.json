@@ -1,0 +1,396 @@
+[
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 10440,
+    "sha256": "81ae497e46cce3ea292e6a9c91536c233c499668701ef01b0ee37ee1b0fc5ab9"
+   },
+   "sep": {
+    "dreiecke": 10152,
+    "sha256": "a5c9aec184b633c55d36045ea0fed1d37358c74c0ea6f21a1b0f5e958bf90746"
+   }
+  },
+  "name": "sd_000",
+  "seed": 70000,
+  "teile": [
+   "thingi_40171",
+   "thingi_81221",
+   "thingi_132536"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 21346,
+    "sha256": "7ca5986294d122acf12d2d5bfba003b59c2a02a11e3c0a050ae7fe9b5cc18c4f"
+   },
+   "sep": {
+    "dreiecke": 20992,
+    "sha256": "940dd0d660254f3a896f7ff75191a53f82c7869f54c4defb1101dfc018985786"
+   }
+  },
+  "name": "sd_001",
+  "seed": 70001,
+  "teile": [
+   "thingi_104400",
+   "thingi_55177",
+   "thingi_84032",
+   "thingi_73866",
+   "thingi_71328"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 30080,
+    "sha256": "192f3bd1ea651f02c4e80e2e2d6f59efec38bb6f80ab2daa87326a0ef11aa6e5"
+   },
+   "sep": {
+    "dreiecke": 25812,
+    "sha256": "56c81570321e2203723c98fd03f64959d07b5887ed779ca0f3edb2b4b6d920a9"
+   }
+  },
+  "name": "sd_002",
+  "seed": 70002,
+  "teile": [
+   "thingi_500086",
+   "thingi_84042",
+   "keenan_bob"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 10014,
+    "sha256": "9426df2d0edd5dcdad0ccb945e98700599ba54eb4a93db5be7098a3a861dee8f"
+   },
+   "sep": {
+    "dreiecke": 7886,
+    "sha256": "e411db2228cc72ee8a040194137f8afee77b1c92b6ff704476ad4b954b956651"
+   }
+  },
+  "name": "sd_003",
+  "seed": 70003,
+  "teile": [
+   "thingi_500086",
+   "thingi_84032"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 39462,
+    "sha256": "af4efb20cbefa0f5ad484f66e8e26fab2a0bdd032156049ef726160897196952"
+   },
+   "sep": {
+    "dreiecke": 41144,
+    "sha256": "40f8a19cdf84eb8834228f4dada69740f6f49abfc1f16a81657929809172adf0"
+   }
+  },
+  "name": "sd_004",
+  "seed": 70004,
+  "teile": [
+   "keenan_bob",
+   "thingi_58933",
+   "thingi_40171"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 26520,
+    "sha256": "d6683afc43db4143ee07fcb9ab6a8f16c2a49e8431fdb8bd80f1608d3f13df96"
+   },
+   "sep": {
+    "dreiecke": 23088,
+    "sha256": "b741f8a666be2392973d6c18de8367da5f474805d066d49f421207d67fd27e89"
+   }
+  },
+  "name": "sd_005",
+  "seed": 70005,
+  "teile": [
+   "thingi_500086",
+   "thingi_71307",
+   "thingi_71328",
+   "thingi_55177",
+   "thingi_102248"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 28040,
+    "sha256": "42fae1168b0a1e37a2d9418dbdcabbced2218fa85c22cf0824a091f4d3878f6a"
+   },
+   "sep": {
+    "dreiecke": 27500,
+    "sha256": "6044709ff1833e0ee0279a2a54b7fe0d08db438054e573615424acf2f9af300a"
+   }
+  },
+  "name": "sd_006",
+  "seed": 70006,
+  "teile": [
+   "thingi_104400",
+   "thingi_84042",
+   "thingi_40171",
+   "keenan_bob",
+   "thingi_84032"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 6050,
+    "sha256": "e7049d1b1c14dccb9fe4445869a568ca7a9ad97a25982a57c3fd525dd6f238f9"
+   },
+   "sep": {
+    "dreiecke": 6004,
+    "sha256": "4f06e9d4ce4acd76a54cbbef21a6c5a9fa852e31393fabacc23d32b1b4106d5f"
+   }
+  },
+  "name": "sd_007",
+  "seed": 70007,
+  "teile": [
+   "thingi_73866",
+   "thingi_104400"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 51254,
+    "sha256": "ff98176a30e07c432ccebf2baa690e6596385806578f5979d6294133328ae295"
+   },
+   "sep": {
+    "dreiecke": 50760,
+    "sha256": "10ecd6fcdb255e3def5ea710704bb941ce7e89f6d9d71ec4f707b5b72d5ea755"
+   }
+  },
+  "name": "sd_008",
+  "seed": 70008,
+  "teile": [
+   "keenan_bob",
+   "thingi_1341742",
+   "thingi_40171",
+   "thingi_104400",
+   "thingi_58933"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 63288,
+    "sha256": "54ee8f66b28d8009b01bbb1eb9c8c6f06ec69cdc5e35c1e2dc371b13932db24b"
+   },
+   "sep": {
+    "dreiecke": 53468,
+    "sha256": "649a05f9177df22b5351481686df941196bcd0b1978063b8e25499699b26f46e"
+   }
+  },
+  "name": "sd_009",
+  "seed": 70009,
+  "teile": [
+   "thingi_73866",
+   "thingi_58933",
+   "keenan_oloid",
+   "thingi_55177",
+   "thingi_81221"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 28948,
+    "sha256": "02e9f00a57c9a85c76935603426075c60add3039b48d44bba8bb2232cc642797"
+   },
+   "sep": {
+    "dreiecke": 22420,
+    "sha256": "cda65e73862dc8828193fb5e48869065867c14d25861762ab3795029d3b42d85"
+   }
+  },
+  "name": "sd_010",
+  "seed": 70010,
+  "teile": [
+   "keenan_oloid",
+   "thingi_81221",
+   "thingi_104400",
+   "thingi_73866",
+   "thingi_71709"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 15334,
+    "sha256": "82d2d68810d944a8b585530c21cc22218e1245bda6dbd1c3f35eb4dc8c9bbbbc"
+   },
+   "sep": {
+    "dreiecke": 12624,
+    "sha256": "97e4a9fbf8176a813fa202a5f22fedd0f3ffb492374ea1dfb39b8731a877c868"
+   }
+  },
+  "name": "sd_011",
+  "seed": 70011,
+  "teile": [
+   "thingi_84032",
+   "thingi_132536",
+   "thingi_37743",
+   "thingi_55177"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 4068,
+    "sha256": "e1fd98798b0909a69b936288e40720e32fe914395411a1cae03bda723dd27596"
+   },
+   "sep": {
+    "dreiecke": 3536,
+    "sha256": "94aa53d70f65f098a9591593a14c95128b8219d6067982b52099b31461ecc0d6"
+   }
+  },
+  "name": "sd_012",
+  "seed": 70012,
+  "teile": [
+   "thingi_102248",
+   "thingi_71709"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 5636,
+    "sha256": "c32e374a30a36c3100b0728a422fbeab179298b88fb95082d51c807aa710d42e"
+   },
+   "sep": {
+    "dreiecke": 4658,
+    "sha256": "aa2679a247abb2b82cc4fb933a6c3bc67c912ae1d238817ef15a9018d431d0cc"
+   }
+  },
+  "name": "sd_013",
+  "seed": 70013,
+  "teile": [
+   "thingi_71709",
+   "thingi_84032",
+   "thingi_37743"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 18280,
+    "sha256": "e5e8dfb9e082b070dc3f40430abb2151103495bb6a8e153c2b33a82376fa0fff"
+   },
+   "sep": {
+    "dreiecke": 18192,
+    "sha256": "55a7687fa4647071114fea42fbfd81e0ce1e82b1a9cc53483010ff2240b399b9"
+   }
+  },
+  "name": "sd_014",
+  "seed": 70014,
+  "teile": [
+   "thingi_55177",
+   "thingi_71328",
+   "thingi_132536",
+   "thingi_84032",
+   "thingi_40171"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 41474,
+    "sha256": "f88c81284d6d7013e62adca5b7c8907c499d32da34a9204d0f2e4e0cc3003cf8"
+   },
+   "sep": {
+    "dreiecke": 41668,
+    "sha256": "35a6b071c9c6a5567a30e32df68410e14c58fa723ff19dddd4c3ca17de7e881e"
+   }
+  },
+  "name": "sd_015",
+  "seed": 70015,
+  "teile": [
+   "thingi_37743",
+   "thingi_40900",
+   "thingi_132536",
+   "keenan_bob"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 40420,
+    "sha256": "0d9596ffc16acab138d467f2dc0b93ab6ec0b34bdc7097cf67cdc904de878f45"
+   },
+   "sep": {
+    "dreiecke": 37912,
+    "sha256": "a23174d842cc57ce05158b614528fc2aa07e51703fe18e24974b71ca1695ae12"
+   }
+  },
+  "name": "sd_016",
+  "seed": 70016,
+  "teile": [
+   "thingi_40900",
+   "thingi_132536",
+   "thingi_71709",
+   "thingi_81221"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 40980,
+    "sha256": "a5a368247fcb7b0bc5544dc7f7782238eebc4fc8aeb30a536a51e191b30b04f5"
+   },
+   "sep": {
+    "dreiecke": 41518,
+    "sha256": "2115baa1a5a3d94576ab874ea4e5054cc41920f7af006c73e2401f2eab26810c"
+   }
+  },
+  "name": "sd_017",
+  "seed": 70017,
+  "teile": [
+   "thingi_71307",
+   "thingi_40171",
+   "thingi_81221",
+   "thingi_58933",
+   "thingi_132536"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 39018,
+    "sha256": "85f7baaa34d0bf4b75122c781707780c446b3f446ea01460248cd46cdf3f9d17"
+   },
+   "sep": {
+    "dreiecke": 38560,
+    "sha256": "3d1c45729fe4ea4e70df29b4b61f1889ece8a0dbdbb1577bd25ca8878234a03b"
+   }
+  },
+  "name": "sd_018",
+  "seed": 70018,
+  "teile": [
+   "thingi_58933",
+   "thingi_84042"
+  ]
+ },
+ {
+  "dateien": {
+   "mrg": {
+    "dreiecke": 14354,
+    "sha256": "ea4251922d2695a2b6bf6e954bf15475a0ae2feb71f8a37176aabe6702c9a8b4"
+   },
+   "sep": {
+    "dreiecke": 9416,
+    "sha256": "7f2e2df92b2056fb7f6df30c2e46344099249f7edc0653133f109d153e51fb7f"
+   }
+  },
+  "name": "sd_019",
+  "seed": 70019,
+  "teile": [
+   "thingi_40171",
+   "keenan_oloid"
+  ]
+ }
+]

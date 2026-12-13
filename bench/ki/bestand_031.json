@@ -1,0 +1,541 @@
+{
+ "join:cube_3mf": {
+  "gleich_quelle": true,
+  "sha": "0ab822c050227dd02a60aac924b638d1d8df47977f8832162bc4d7ca44e1701f"
+ },
+ "join:cube_grid": {
+  "gleich_quelle": true,
+  "sha": "0ab822c050227dd02a60aac924b638d1d8df47977f8832162bc4d7ca44e1701f"
+ },
+ "join:cube_obj": {
+  "gleich_quelle": true,
+  "sha": "0ab822c050227dd02a60aac924b638d1d8df47977f8832162bc4d7ca44e1701f"
+ },
+ "join:cube_wedges": {
+  "gleich_quelle": true,
+  "sha": "0ab822c050227dd02a60aac924b638d1d8df47977f8832162bc4d7ca44e1701f"
+ },
+ "join:cube_z": {
+  "gleich_quelle": true,
+  "sha": "0ab822c050227dd02a60aac924b638d1d8df47977f8832162bc4d7ca44e1701f"
+ },
+ "join:sphere_3mf": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:sphere_grid": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:sphere_obj": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:sphere_tilt": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:sphere_wedges": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:sphere_z": {
+  "gleich_quelle": true,
+  "sha": "959159bb1e3a7ee78ed8771444ea798972193e6f251291a00417f3d7c5bd68c3"
+ },
+ "join:torus_3mf": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "join:torus_grid": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "join:torus_obj": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "join:torus_tilt": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "join:torus_wedges": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "join:torus_z": {
+  "gleich_quelle": true,
+  "sha": "28d6d73e241ed7d97ef624401ef75f3c33333f4f16c60704b865bf3d7ed6dbd8"
+ },
+ "remove:alligator_0.01.obj": {
+  "grund": null,
+  "sha": "ed64a961d762cdb90241012462cc78ff9781da73b67fe9bdc000485195491b2e",
+  "verdict": "ok"
+ },
+ "remove:alligator_0.03.obj": {
+  "grund": null,
+  "sha": "4562b6f7e1a5abc84bd823502adb66c1086bde486604b241ef868233e434f0a8",
+  "verdict": "ok"
+ },
+ "remove:alligator_0.06.obj": {
+  "grund": null,
+  "sha": "d47e0f69b89eacc1a2c8731ec3ee41b68602efa997a8b7f1ae846e7674aa7f5f",
+  "verdict": "ok"
+ },
+ "remove:beetle_0.01.obj": {
+  "grund": "das Loch ist gross (8 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "8e5e4cf9ab843d94e2f8b427d58449871283a9984c1cd2047e5279b197731657",
+  "verdict": "unsicher"
+ },
+ "remove:beetle_0.03.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 28 Grad); das Loch ist gross (2 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "65ed542447dd5d48584ed4aae0eb92906ca38db96426fa56c711f84d5b54a27e",
+  "verdict": "unsicher"
+ },
+ "remove:beetle_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 36 Grad); das Loch ist gross (6 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "13caffed994ae2e6469cb00d1cd4aba7b741cce47b70fb4dae1ef95e50a4da7d",
+  "verdict": "unsicher"
+ },
+ "remove:cheburashka_0.01.obj": {
+  "grund": null,
+  "sha": "9096a270e46676951b0dd8fd41b53de00f00d3171ff923fd0dca90c1e01a758a",
+  "verdict": "ok"
+ },
+ "remove:cheburashka_0.03.obj": {
+  "grund": "das Loch ist gross (3 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "46a4e718a0ae6ae9685582efe61f2e12b5f5fa822d4f8c9f9b19383facef9d7e",
+  "verdict": "unsicher"
+ },
+ "remove:cheburashka_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 29 Grad); das Loch ist gross (8 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "f03efe1e4b5094f032a8c598cc324933fc31d40ac81381f70942475ce2542782",
+  "verdict": "unsicher"
+ },
+ "remove:cow_0.01.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 33 Grad)",
+  "sha": "af4e8043b7bae1903c9dec38959d188a08dbf87607ecf37a6609f77f978f8795",
+  "verdict": "unsicher"
+ },
+ "remove:cow_0.03.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 55 Grad); das Entfernen hinterlaesst 2 getrennte Loecher, die einzeln gefuellt werden",
+  "sha": "f21f65e56b8cc9b16ec680342d402e7d5e0e783522a8bd3ac8f61431c44134be",
+  "verdict": "unsicher"
+ },
+ "remove:cow_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 46 Grad); das Entfernen hinterlaesst 2 getrennte Loecher, die einzeln gefuellt werden; das Loch ist gross (7 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "e1708019bb271bd14a6b3f940f34e4ecb135a7f1d419576150ef3186353362ff",
+  "verdict": "unsicher"
+ },
+ "remove:fandisk_0.01.obj": {
+  "grund": null,
+  "sha": "8c631f02c9c5825cf599a807d2ed9d9061ddd226f9a6a2605df1b1643ae18ef1",
+  "verdict": "ok"
+ },
+ "remove:fandisk_0.03.obj": {
+  "grund": "das Loch ist gross (3 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "b8ecf1ba6553bb69722b25967589f7b6092eed3d559f015b1e7ba58053508dcb",
+  "verdict": "unsicher"
+ },
+ "remove:fandisk_0.06.obj": {
+  "grund": "das Loch ist gross (6 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "8a9ae60f65f2940d283eb64d38bf8f153055417c195271e68eccc0ed4859b2f0",
+  "verdict": "unsicher"
+ },
+ "remove:homer_0.01.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 53 Grad)",
+  "sha": "f0dcdc9a9ff927e92ac5d7ed84bf84c7e4b44d291b87c1e60fc0437e2d487391",
+  "verdict": "unsicher"
+ },
+ "remove:homer_0.03.obj": {
+  "grund": "das Loch ist gross (5 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "406127b6308f3d45e8260e6883556b7ff4dcbaa29767653243683c0e8afe1396",
+  "verdict": "unsicher"
+ },
+ "remove:homer_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung stark ab (im Mittel 64 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "2dc82c4c6f65ef77cc03b1b0089b9046f96af27d29e21e03a993b3a3266fba12",
+  "verdict": "nicht ok"
+ },
+ "remove:plate_c_0.001.obj": {
+  "grund": "das Loch ist gross (43 % der Oberflaeche): was darunter war, muss erfunden werden",
+  "sha": "d7b5f4aa35d94447ee83890c10b31077cc1ebbbe39bd5b4ec56c07cab73db623",
+  "verdict": "unsicher"
+ },
+ "remove:plate_c_1.obj": {
+  "grund": "das Loch ist gross (43 % der Oberflaeche): was darunter war, muss erfunden werden",
+  "sha": "2b461c4866cc73fd65df2fbe910bdb545aac14b05b567011ed645882aad7a262",
+  "verdict": "unsicher"
+ },
+ "remove:plate_c_1000.obj": {
+  "grund": "das Loch ist gross (43 % der Oberflaeche): was darunter war, muss erfunden werden",
+  "sha": "f40f48b8bd8271afd59447b60e33e255d5d2924fea500f210204dfcee5e443c0",
+  "verdict": "unsicher"
+ },
+ "remove:plate_c_1e+09.obj": {
+  "grund": "das Loch ist gross (43 % der Oberflaeche): was darunter war, muss erfunden werden",
+  "sha": "f842ee0a6384cbd4b374db472a82426ae376e15cdf555b838d1d1222bc06777f",
+  "verdict": "unsicher"
+ },
+ "remove:plate_c_1e-09.obj": {
+  "grund": "das Loch ist gross (43 % der Oberflaeche): was darunter war, muss erfunden werden",
+  "sha": "8cb04d92415187a2d99bf89e0bdf41b780de5d19a7a21eb34447ecdb8d881221",
+  "verdict": "unsicher"
+ },
+ "remove:plate_rect_0.001.obj": {
+  "grund": null,
+  "sha": "125f8f50e9a336659d558ac303074e57cb518a2062d606a9ad1695e8c80ea45b",
+  "verdict": "ok"
+ },
+ "remove:plate_rect_1.obj": {
+  "grund": null,
+  "sha": "7b2b865b8dcb734d84e2c4035307bb1bb987a329e5b134b3077fec0be5d88d3d",
+  "verdict": "ok"
+ },
+ "remove:plate_rect_1000.obj": {
+  "grund": null,
+  "sha": "ab18ba3b6eb5bbfa69bb564dd1db8a8afba946014dddcb085e9e0425233950a9",
+  "verdict": "ok"
+ },
+ "remove:plate_rect_1e+09.obj": {
+  "grund": null,
+  "sha": "2073d4a18033b80b600c1c8e578485bb6a0b113394a015509eaeb198b7456b63",
+  "verdict": "ok"
+ },
+ "remove:plate_rect_1e-09.obj": {
+  "grund": null,
+  "sha": "aabdc1504dfb5982d98f65610a22cfa0be3224dc518212961e10d583240dbf40",
+  "verdict": "ok"
+ },
+ "remove:rocker-arm_0.01.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 29 Grad)",
+  "sha": "a518fa6dfb32d70baf954fe4cfc86057a13efecb138d8632221f1e60d0095005",
+  "verdict": "unsicher"
+ },
+ "remove:rocker-arm_0.03.obj": {
+  "grund": "das Loch ist gross (2 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "05778bc76049d42b14a2a374a395fcd94ba939caa842e44423a950cf79497b6d",
+  "verdict": "unsicher"
+ },
+ "remove:rocker-arm_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 31 Grad); das Loch ist gross (6 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "90ebd6efe13f923069d767fdae53e031a48004af928caa4cb0f8b4edea7f3d0c",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_c_0.001.obj": {
+  "grund": "das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "3647651ade7097cb8306986c44b6e181b7f0da0f8f2a0c9029fe990a717fc909",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_c_1.obj": {
+  "grund": "das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "6de5dfd064d283ac576a4bf6e4a01a03795cf4c30b54fdb905a87bc3b108bb16",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_c_1000.obj": {
+  "grund": "das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "1b1390b5d5949247fd6a63b056de7f2456ca240c01c074dbe730319ae7a7d4a6",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_c_1e+09.obj": {
+  "grund": "das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "54c8a2db72f1d238975092b50de2798ad7058ac1825e2295ed515eb33748e401",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_c_1e-09.obj": {
+  "grund": "das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "77f41173e70bb84fbfe0edc9b18df2e8ca6f8c959d11b73ebd8d05fd9aacd905",
+  "verdict": "unsicher"
+ },
+ "remove:sphere_rect_0.001.obj": {
+  "grund": null,
+  "sha": "b4fd5f4a7a25149386901bfae75eae0e6fe10d9732e6f7a1aba0a84c3363e738",
+  "verdict": "ok"
+ },
+ "remove:sphere_rect_1.obj": {
+  "grund": null,
+  "sha": "71c20c87e4ebc8aaf3c1a3a270ee66321a1c3df1f7f58b845da7057073ff32e3",
+  "verdict": "ok"
+ },
+ "remove:sphere_rect_1000.obj": {
+  "grund": null,
+  "sha": "6127a6bd284a2caeaf6ac15f709dd744ed1cad1258da80c68b39674be6d4ecfb",
+  "verdict": "ok"
+ },
+ "remove:sphere_rect_1e+09.obj": {
+  "grund": null,
+  "sha": "a1d5c21d8510def8831f1ecb533ae0e19a7348c4848d08aa68c531e8476b41b6",
+  "verdict": "ok"
+ },
+ "remove:sphere_rect_1e-09.obj": {
+  "grund": null,
+  "sha": "ece35557029d1f0f948626149a8278e780e21da088e6d86c8643e43de69b61c8",
+  "verdict": "ok"
+ },
+ "remove:spot_0.01.obj": {
+  "grund": null,
+  "sha": "93a56f7ccdb9905d064e763aee1f56a28ffdfa38d81ae785f36bceece05672ed",
+  "verdict": "ok"
+ },
+ "remove:spot_0.03.obj": {
+  "grund": "das Loch ist gross (2 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "7f3de7e15632e2954916f08da03ab2b3b946fe3ed3ffa8227a1bc292e3357d7a",
+  "verdict": "unsicher"
+ },
+ "remove:spot_0.06.obj": {
+  "grund": "das Loch ist gross (7 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "8401b680079985f8c9ee287b0c4ef7689ee3ae26b5218a8dc493620001ad9494",
+  "verdict": "unsicher"
+ },
+ "remove:suzanne_0.01.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 27 Grad); die Fuellung ist flach, die Flaeche drumherum ist gewoelbt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "cc723d9b24dfce35d8bbae5bb92363d5c44a34771ea50f80174056973c39ad03",
+  "verdict": "unsicher"
+ },
+ "remove:suzanne_0.03.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 38 Grad); das Loch ist gross (3 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "ae80c89df6ee348c55d8a16316cbab865d64a2110480ad6b5d4cacedc632e97d",
+  "verdict": "unsicher"
+ },
+ "remove:suzanne_0.06.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 34 Grad); das Loch ist gross (24 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt; das Netz hat Kanten, an denen mehr als zwei Flaechen zusammentreffen",
+  "sha": "cddab135201bae6331acb2351a1fc39728a200df476041b7d04ae987c0be28ac",
+  "verdict": "unsicher"
+ },
+ "remove:teapot_0.01.obj": {
+  "grund": "das Loch ist gross (2 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt",
+  "sha": "ce9e5cfb402d51cb5e1e4636dc4be70706f2e8fb466611f1e237ef34b3bada9b",
+  "verdict": "unsicher"
+ },
+ "remove:teapot_0.03.obj": {
+  "grund": "die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 44 Grad)",
+  "sha": "b0647ec6aa6c1636aeef43403812e316720a371ef89a63f1ff40a1182dbceda3",
+  "verdict": "unsicher"
+ },
+ "remove:teapot_0.06.obj": {
+  "grund": null,
+  "sha": "b1c81f53229549806d8137ead89c2fa3694eaa02681949305258d96f4ac9b5e2",
+  "verdict": "ok"
+ },
+ "remove:woody_0.01.obj": {
+  "grund": null,
+  "sha": "2f232d301321cac4c8a56e50391bb16b38ff2f182d2cbbf01389945e1fa7d434",
+  "verdict": "ok"
+ },
+ "remove:woody_0.03.obj": {
+  "grund": null,
+  "sha": "da59695152d1920632a49af67034ac0da3fc9e45590d3785263b6db074f8fe6a",
+  "verdict": "ok"
+ },
+ "remove:woody_0.06.obj": {
+  "grund": null,
+  "sha": "9dc487d9cb506c8a29cf02fcd9f578da3430b53a49d92ed952d928a5bdc6c004",
+  "verdict": "ok"
+ },
+ "split:cube_3mf": {
+  "sha": {
+   "meshcut.json": "499b8fbfb11d510738367af7de1df70fc7878e9a0f587edb3dd52dd71dcbc1ae",
+   "parts.3mf": "8e481740bf34d2d387393c8292b3809ec445049159b2dd0f200ee58ae969f0da"
+  }
+ },
+ "split:cube_grid": {
+  "sha": {
+   "meshcut.json": "b5d2586c7777ce09e4c9b89615c49609a83412cafa69aaf4897310e4bb842613",
+   "part_0.stl": "562c894a7331c9de905155790200c78cb16dc91ef7f53f3d8c10e036c4572509",
+   "part_1.stl": "9a9c176688ec97608cddd5b6d4a6ea3542ae270bc51cedecd01387b58cf1c2b7",
+   "part_2.stl": "50873675c85b7334fa825c1b13a8a2602232ddadf7cab83aff36c9c95bd22202",
+   "part_3.stl": "ef44485bd94283c717c6899f05642d8baab6c12940b6bee2a59effc78adb0775"
+  }
+ },
+ "split:cube_obj": {
+  "sha": {
+   "meshcut.json": "06d79d4d8d2e4ca2da965c546b07cd8f6c32c99a2655109f67e0576203787dcf",
+   "part_0.obj": "35174e0a9541d3b71207c5263850d265a3e24a011a17a0d52a2b7e3088845250",
+   "part_1.obj": "ef70ef1bb6257afa2e67db21f67b209162a5f778982bddfd80a1b87a69a33216"
+  }
+ },
+ "split:cube_tilt": {
+  "fehler": "Die Ebene(n) schneiden das Netz nicht - es bleibt ein einziges Teil (liegt die Ebene nur um Rundungsbreite im Netz, waer"
+ },
+ "split:cube_wedges": {
+  "sha": {
+   "meshcut.json": "d6175db7e0d05a0023dd1d324c2dca5eb4e0113c1b3b5d0bb116a2340019f51c",
+   "part_0.stl": "6d4cd492d96a443282023b7a25e13248a84a4083e3083c847ed2fa8ef1e30eb8",
+   "part_1.stl": "9b1c0ddf6bde10010d7466d48d99b13323237b81b61aca7f094cbeadfeae8479",
+   "part_2.stl": "53ee602aeb5323d0412b4e20f2100d34d48415e3c8904a6e8dbead275b11eb0f",
+   "part_3.stl": "d981c8700954f00b4aa7b80d5e9812beaf6ed096dc5e19afc949135e9e5ea8e9"
+  }
+ },
+ "split:cube_z": {
+  "sha": {
+   "meshcut.json": "beb7798276ac70f296cb6c8d55273d15756e2706b08e348f6d8f2de3559002b9",
+   "part_0.stl": "3286fa0f19b0e163905d8dd276246e51280cbdf76f06020e99fe7b8e5c1fbaac",
+   "part_1.stl": "290add6b14e13065145646e1ff4d862ea7bc0be03808f45f25ea335c251ae1bb"
+  }
+ },
+ "split:sphere_3mf": {
+  "sha": {
+   "meshcut.json": "10116b6849184e0c774c3b00a0980f2168b20919dd55586f6c3cdddf2722845d",
+   "parts.3mf": "8bfe2d23f1abff24c8e661c1a0d52b1d40862832ee2ed095f65450664ea06eba"
+  }
+ },
+ "split:sphere_grid": {
+  "sha": {
+   "meshcut.json": "fc512272c1aecbc201c31b86bb11e1d7ec0dbd25d723de22e8a9484315603835",
+   "part_0.stl": "80fd227dcefb692f773e6e879e94aebfc809ecf5eb39ccd1b44575895b1eabfc",
+   "part_1.stl": "bdcf2778d8f8f5f5b6b323c2a3f12dbeb15f6fbcee7a79cc86cb1e85ad81f209",
+   "part_2.stl": "a5ba813c3c1dfdc414adbecd8f3c558eb9e69573781895255595604018bb9731",
+   "part_3.stl": "fabbb565828594da70b47a799de751ff66fcbcfb3bcb0a2ebf4160faef505f46"
+  }
+ },
+ "split:sphere_obj": {
+  "sha": {
+   "meshcut.json": "be87723f319118c5eb03885ea5dd97f97d1b229b4afe9441cbc4813dd41974ae",
+   "part_0.obj": "04287f48b12b7520d3db6e5a9f7a4452f1aa52b66b004fdfc2fb3133739f7789",
+   "part_1.obj": "26b5ea0fe7e245e518b934843af9abe44986130f33b34a4d21997beb25759a77"
+  }
+ },
+ "split:sphere_tilt": {
+  "sha": {
+   "meshcut.json": "c46911b5cc769bfafa126f31ea6fc2d818bb4c1daee79f0d28cf19bdf541e0ef",
+   "part_0.stl": "8fc7a4bb65e4cbc5ca7dc613d5a32676e4eb8377a7283fc5d31752d9b6abecb7",
+   "part_1.stl": "d0852ee2724833ad2f29dacc7742c6e147692c6c28eb2983e45e7c5185bae102"
+  }
+ },
+ "split:sphere_wedges": {
+  "sha": {
+   "meshcut.json": "6a52763ad00ec240fa1f8aefa411624096b596712857f1c61f9c8114538fbf8e",
+   "part_0.stl": "52a19af7d83b8963af7aafb0f06cf6385726bd550f5b8e2bac2c6389e5d850eb",
+   "part_1.stl": "bbfa5a9e43cc98f2a5d7ec55adc2e767b7708736dd9634d0877798f3104a30e1",
+   "part_2.stl": "95a93c951a80ebccf9055236a913ef730e5fea2a4f944e1c87387011cad36d9b",
+   "part_3.stl": "6b86ef04ab4b591440a4c3f88c772e1b19e3c77145319c83dc605d3c672385aa"
+  }
+ },
+ "split:sphere_z": {
+  "sha": {
+   "meshcut.json": "d9d7a7fc7ad08e7350e5127b8e94aa70901db6b603f26548b8152f00fa14d70a",
+   "part_0.stl": "439087d692b77ee9c05da4765b1f4fd648f09f7f1f6f5b0333c2ef22fd18e69f",
+   "part_1.stl": "3340e16e9285a5d5f42341ecaf8be19b268bf14e59ec71c739a1ca4ff95dc254"
+  }
+ },
+ "split:torus_3mf": {
+  "sha": {
+   "meshcut.json": "3128b932479ba26a9a8c80bcfc5dcf443cd83185037ade615c67c31394af1a16",
+   "parts.3mf": "43504859e232e99c92e106c85f350d094c5dff44672f0df4799b6d6d0817716a"
+  }
+ },
+ "split:torus_grid": {
+  "sha": {
+   "meshcut.json": "ee7557e3ceb00739d7371722228ea1af0520e00cafdbea59d27ed4f55811beaf",
+   "part_0.stl": "f3df0f1a95d1b421da37c82802d1cd86055f8d77f0eb244773aa73f7e1cb033f",
+   "part_1.stl": "2ababfc7bcd6c73542d55b1f36442af3e6e03537616edc77a70fc2a82c4a8b5f",
+   "part_2.stl": "f528437c530e1e5ae6abe1f66c057e85ac9fbc514ed5c5930a9cd836e48b9e01",
+   "part_3.stl": "2463ca01ade4d372cb7e5019f97e2395bd6f40c2373455653dd96550e2a81bbd"
+  }
+ },
+ "split:torus_obj": {
+  "sha": {
+   "meshcut.json": "710d7f54deffc3fde26430aa7f1fa8015f05b744ae95f59b4aba3ada71de9f4c",
+   "part_0.obj": "4c70749e28a2ee3b2e40e5a301611450fbec50128b460aeea80a317a33a1c6be",
+   "part_1.obj": "6eebca9cc8b30777002a1ae300b1ef67e8e15ea693a0b39b373e44c8cbf4731d"
+  }
+ },
+ "split:torus_tilt": {
+  "sha": {
+   "meshcut.json": "5867bcfd8f2e229d7bcf736e1641e1bfc62d11406a162cdb15a6e3c68014353f",
+   "part_0.stl": "d79796c25e6c233fc1f91ce4e37d1edff2aa81a9a930dec398ab4ff4c8506c8c",
+   "part_1.stl": "f359a2d82e071017b9183340d2568c5fb3e1479a09859866782949f564af2f40"
+  }
+ },
+ "split:torus_wedges": {
+  "sha": {
+   "meshcut.json": "03b65263b52d70c35f84a8352ec1308d71275f72ef567849d3185699de7b0830",
+   "part_0.stl": "fbda936e9d2250e335dfb10ebfc18ca88153f618168887726501d0c76927b48b",
+   "part_1.stl": "c1dd4411f59ceb883da061cda7c27d7ba0225dd071abd884c18d64b05c324d01",
+   "part_2.stl": "c7d5afe241a96047999732d2ca401e4aa4d22fc1720ef7ab9141df1c6df3635b",
+   "part_3.stl": "6b3d2b0ad842ba0228bd9666a9212609d34d300d9e88aa8bbe3177184a3ca6a6"
+  }
+ },
+ "split:torus_z": {
+  "sha": {
+   "meshcut.json": "8d755a70687178417c362f73d076457c6d058af96b26b7f3a5375fb95b3cbe4f",
+   "part_0.stl": "effe5e74f212146486a7cc93278c5c4b5d60e69ce3be1ade32069e062d5899ba",
+   "part_1.stl": "f01ca52d97bb021883319974fc8c16aa44b230fa584fcfb3fed7bca4b23a61a9"
+  }
+ },
+ "swap:swap_box_0.001.obj": {
+  "grund": null,
+  "sha": "0b00a5114cb08f095ed143888f63e860ae7079b83397086f3fe2f4134ffe61f5",
+  "verdict": "ok"
+ },
+ "swap:swap_box_1.obj": {
+  "grund": null,
+  "sha": "6b22e1001c27a01539895acca8f736ce5c967f66f4d1feae12ec5bee4ab0fb36",
+  "verdict": "ok"
+ },
+ "swap:swap_box_1000.obj": {
+  "grund": null,
+  "sha": "835ffccdfd80d55c4c18af647ecddac4b85e88fa9b5b564627ec043df781ab02",
+  "verdict": "ok"
+ },
+ "swap:swap_box_1e+09.obj": {
+  "grund": null,
+  "sha": "627a83377aac77ab5aa5940e7501dc0999c0e934bee4865568b56b7c6302d7e1",
+  "verdict": "ok"
+ },
+ "swap:swap_box_1e-09.obj": {
+  "grund": null,
+  "sha": "da796a3c647146e305ae1e268491c9ad4d3fb3e85aa3c6a5ae13bb1240704cc5",
+  "verdict": "ok"
+ },
+ "swap:swap_cylinder_0.001.obj": {
+  "grund": null,
+  "sha": "d7e37b44269a13e98ddf83ba1d148d345362b0f3aa7e926f1b908fa8abc7a371",
+  "verdict": "ok"
+ },
+ "swap:swap_cylinder_1.obj": {
+  "grund": null,
+  "sha": "93347a845f050e53d287f06ff53f281e68f63657c6c08c22e858f83b471b71c1",
+  "verdict": "ok"
+ },
+ "swap:swap_cylinder_1000.obj": {
+  "grund": null,
+  "sha": "52051372f9b2256020814484f1bd0508e04c86ae0841b82a611fe322c5277032",
+  "verdict": "ok"
+ },
+ "swap:swap_cylinder_1e+09.obj": {
+  "grund": null,
+  "sha": "d6c5c607aadc116631c993b3733c5dc2e6fe9215e4c64b77cca21654ddf439eb",
+  "verdict": "ok"
+ },
+ "swap:swap_cylinder_1e-09.obj": {
+  "grund": null,
+  "sha": "bd236cd81afa0a1cffc42197fe4901676199d4e19aca32e79d1f96e2339680f9",
+  "verdict": "ok"
+ },
+ "swap:swap_sphere_0.001.obj": {
+  "grund": null,
+  "sha": "9a564907f627ec5de9c644870eef2f3d5be0333d7d45d207ee25224353d77e86",
+  "verdict": "ok"
+ },
+ "swap:swap_sphere_1.obj": {
+  "grund": null,
+  "sha": "7dabe204ffbdc45cc9ed02116107c6542d2e45feb83a47b0c73ffc417bc54f28",
+  "verdict": "ok"
+ },
+ "swap:swap_sphere_1000.obj": {
+  "grund": null,
+  "sha": "ed10c4d5d05203f01f7487991bdcbf442a308904ac24ad0ef810bcaf4e63d24a",
+  "verdict": "ok"
+ },
+ "swap:swap_sphere_1e+09.obj": {
+  "grund": null,
+  "sha": "b4bede8d3a2167acf34bc3f68b389ac88abb9eab42e06457cc624ce3b68e79e7",
+  "verdict": "ok"
+ },
+ "swap:swap_sphere_1e-09.obj": {
+  "grund": null,
+  "sha": "2b61d9ba1d9ea20598253a9644a9928300e3d64974143f929daedb65bd2caf04",
+  "verdict": "ok"
+ }
+}
