@@ -22,6 +22,7 @@ import kkmeshcut as mc
 from kkmeshcut import MeshcutError
 
 MAX_BODY = 1 << 20
+DRAIN_MAX = 1 << 16                                              # Byte: so viel Body einer abgelehnten Anfrage wird noch gelesen (sonst verwirft ein RST die Antwort)
 NL = chr(10)
 LOCK = threading.Lock()                                       # ein Werkzeug zur Zeit: die Werkzeuge schreiben auf die Platte
 MCP_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
@@ -319,6 +320,7 @@ def make_handler(tools, token, timeout=30):
             body = json.dumps(obj, ensure_ascii=False).encode("utf-8", "replace")     # ein einzelnes Surrogat im JSON darf die Antwort nicht abbrechen
             if code >= 400:
                 self.close_connection = True                       # der Body einer abgelehnten Anfrage wurde nicht gelesen: sonst wird er als naechste Anfrage geparst (Request-Smuggling)
+                self._drain()
             self.send_response(code)
             if code >= 400:
                 self.send_header("Connection", "close")
@@ -327,6 +329,20 @@ def make_handler(tools, token, timeout=30):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
+
+        def _drain(self):
+            """Kleinen, sauber angekuendigten Body einer abgelehnten Anfrage lesen, bevor die Verbindung schliesst: ungelesene Daten beim Schliessen
+            schicken ein RST, und das verwirft beim Client die Antwort (401/415 kamen dann als 'Verbindung abgebrochen' an). Groessere oder unklare
+            Bodies werden nicht gelesen (die Verbindung schliesst ohnehin)."""
+            if getattr(self, "_body_read", True) or self._bad_framing():
+                return
+            self._body_read = True
+            n = int(self.headers.get("Content-Length", "0") or 0)
+            if 0 < n <= DRAIN_MAX:
+                try:
+                    self.rfile.read(n)
+                except OSError:
+                    pass
 
         def _authorized(self):
             if not token:
@@ -343,6 +359,7 @@ def make_handler(tools, token, timeout=30):
             return len(lens) > 1 or any(not re.fullmatch(r"[0-9]{1,12}", x.strip()) for x in lens) or bool(self.headers.get("Transfer-Encoding"))
 
         def do_GET(self):
+            self._body_read = False
             if self._bad_framing() or int(self.headers.get("Content-Length", "0") or 0) > 0:      # ein GET braucht keinen Body; ungelesen bliebe er als naechste Anfrage stehen
                 return self._send(400, {"error": "Ungueltige Anfrage (Content-Length oder Body bei GET)."})
             if not self._authorized():
@@ -354,6 +371,7 @@ def make_handler(tools, token, timeout=30):
             self._send(404, {"error": "Unbekannter Pfad."})
 
         def do_POST(self):
+            self._body_read = False
             if not self._authorized():
                 return self._send(401, {"error": "Schluessel fehlt oder falsch."})
             if not self.path.startswith("/v1/"):
@@ -365,6 +383,7 @@ def make_handler(tools, token, timeout=30):
             n = -1 if self._bad_framing() else int(self.headers.get("Content-Length", "0"))
             if n < 0 or n > MAX_BODY:
                 return self._send(413, {"error": "Anfrage zu gross (hoechstens %d Byte)." % MAX_BODY})
+            self._body_read = True
             try:
                 args = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
             except Exception:                                    # ValueError, UnicodeDecodeError, RecursionError

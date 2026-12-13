@@ -1096,3 +1096,24 @@ def test_local_host_header_forms(tmp_path, host, code):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+@pytest.mark.parametrize("auth,ctype", [("Bearer falsch", "application/json"), ("Bearer tok", "text/plain")])
+def test_rejected_request_is_answered_even_when_the_client_reads_late(api, auth, ctype):
+    # Ursache der wackligen Tests (WinError 10053 beim Lesen der 401): der Dienst lehnte ab und schloss, ohne den Body zu lesen; ungelesene
+    # Daten beim Schliessen schicken ein RST, das die Antwort beim Client verwirft. Liest der Client spaet, ist die Antwort ohne Fix immer weg.
+    import socket
+    import time
+    body = b"{" + b" " * 30000 + b"}"
+    s = socket.create_connection(("127.0.0.1", api[0]), timeout=30)
+    s.sendall(b"POST /v1/info HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: %s\r\nContent-Type: %s\r\nContent-Length: %d\r\n\r\n"
+              % (auth.encode(), ctype.encode(), len(body)) + body)
+    time.sleep(0.5)                                                                   # der Dienst hat laengst geantwortet und geschlossen
+    got = b""
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        got += chunk
+    s.close()
+    assert got.split(b"\r\n", 1)[0] in (b"HTTP/1.1 401 Unauthorized", b"HTTP/1.1 415 Unsupported Media Type")
