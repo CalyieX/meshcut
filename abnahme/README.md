@@ -41,7 +41,7 @@ python tests/mutate.py ki1 ki2 ki3 ki4 ki5 "ki3 Falte" "serve: Body" "verify vol
 | Schritt 3c | 864 passed | 0 | 21 (+ teapot 6 % ok → unsicher, Fehlalarm) | Falte 4/4 |
 | Schritt 5 | 879 passed | 0 | wie 3c | ki5 5/5 + verify-Volumen |
 
-**Endstand aller Mutanten des Zweigs** (ki1–ki5, Falte, serve, verify-Volumen) auf b2c8054 = Code 45388a9: **33 von 33 getötet**, keiner über den HTTP-Test (`rohdaten/pruefungen/mutate_final.log`). Die Einzel-Logs je Schritt sind Zwischenstände, Überlebende darin bekamen danach Tests.
+**Endstand aller Mutanten des Zweigs** (ki1–ki5, Falte, serve, verify-Volumen) auf b2c8054 = Code 45388a9: **33 von 33 getötet**, keiner über den früher wackligen Verbindungsabbruch, die zwei serve-Mutanten fallen an ihren eigenen Prüfungen (`rohdaten/pruefungen/mutate_final.log`). Die Einzel-Logs je Schritt sind Zwischenstände, Überlebende darin bekamen danach Tests.
 
 Rohdaten: `rohdaten/pruefungen/`. Hinweise zum Lesen:
 - `mutate_ki3.log`: alle fünf „überlebt“, weil `mutate.py` für `kkmeshcut_edit.py` nur eine feste Testliste ohne `test_filler.py` lief. Behoben in 7838b9b, danach gültig getötet.
