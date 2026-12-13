@@ -1,0 +1,4 @@
+ki4 Vorgabe wieder kmeans                GETOETET     FAILED tests/test_segment_auto.py::test_library_defaults_are_auto - Assertion... | C:\Users\borro\AppData\Local\Temp\mut_oozzil9n\tests\test_segment_auto.py:194: AssertionError: assert 'kmeans' == 'components'
+ki4 geometric: Knickgrenze 60            GETOETET     FAILED tests/test_segment_auto.py::test_geometric_splits_at_an_inner_crease_above_the_limit[35.0] | C:\Users\borro\AppData\Local\Temp\mut_n13sjqdm\kkmeshcut.py:69: kkmeshcut.MeshcutError: geometric: keine Teilgrenze gefunden (kein Innenknick ueber 60 Grad).
+
+2 Mutanten, 2 getoetet, 0 ueberlebt/ungueltig

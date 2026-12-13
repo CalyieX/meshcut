@@ -1,0 +1,28 @@
+............................................----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61895)
+............................ [  8%]
+.........................----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61960)
+.Exception occurred during processing of request from ('127.0.0.1', 61965)
+.............................................. [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+tests/test_edit.py::test_huge_coordinates_give_a_clear_message_not_a_numpy_one
+  C:\Users\borro\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\linalg\_linalg.py:2780: RuntimeWarning: overflow encountered in multiply
+    s = (x.conj() * x).real
+
+tests/test_edit.py::test_huge_coordinates_give_a_clear_message_not_a_numpy_one
+  C:\Users\borro\meshcut-ki-niveau\kkmeshcut_edit.py:956: RuntimeWarning: invalid value encountered in divide
+    u /= np.linalg.norm(u)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+835 passed, 2 warnings in 576.10s (0:09:36)

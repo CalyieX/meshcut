@@ -1,0 +1,7 @@
+ki4 auto: immer kmeans                   GETOETET     FAILED tests/test_segment_auto.py::test_auto_takes_the_geometric_method_for_one_shell_and_finds_the_tower | C:\Users\borro\AppData\Local\Temp\mut_zo9kq4_w\tests\test_segment_auto.py:71: AssertionError: assert ('kmeans' == 'geometric'
+ki4 Vorgabe wieder kmeans                UEBERLEBT    
+ki4 geometric: Knickgrenze 60            UEBERLEBT    
+
+3 Mutanten, 1 getoetet, 2 ueberlebt/ungueltig
+  -> ki4 Vorgabe wieder kmeans
+  -> ki4 geometric: Knickgrenze 60

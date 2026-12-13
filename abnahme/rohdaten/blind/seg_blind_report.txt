@@ -1,0 +1,20 @@
+Fassung mrg: 100 Netze, Messung gueltig
+  alles_ein_teil     mIoU 0.484   Rand-Fehler 0.574
+  boese_vertauscht   mIoU 0.337   Rand-Fehler 0.470
+  jedes_dreieck      mIoU 0.015   Rand-Fehler 0.424
+  kmeans             mIoU 0.574   Rand-Fehler 0.337
+  komponenten        mIoU 0.484   Rand-Fehler 0.574
+  meshcut            mIoU 0.701   Rand-Fehler nan
+  referenz           mIoU 1.000   Rand-Fehler -0.000
+  bester Gegner: kmeans; meshcut - Gegner: +0.127 [0.057, 0.191], Streuung je Netz 0.344 -> besser
+  H1 segment->split->join bitgleich: 88 von 100 (12 Fehler)
+Fassung sep: 100 Netze, Messung gueltig
+  alles_ein_teil     mIoU 0.472   Rand-Fehler 0.585
+  boese_vertauscht   mIoU 0.339   Rand-Fehler 0.474
+  jedes_dreieck      mIoU 0.017   Rand-Fehler 0.411
+  kmeans             mIoU 0.542   Rand-Fehler 0.359
+  komponenten        mIoU 1.000   Rand-Fehler 0.000
+  meshcut            mIoU 1.000   Rand-Fehler 0.000
+  referenz           mIoU 1.000   Rand-Fehler 0.000
+  bester Gegner: komponenten; meshcut - Gegner: +0.000 [-0.000, 0.000], Streuung je Netz 0.000 -> gleichwertig
+  H1 segment->split->join bitgleich: 100 von 100 (0 Fehler)

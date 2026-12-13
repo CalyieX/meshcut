@@ -1,0 +1,7 @@
+ki3 Falte: Regel aus                     GETOETET     FAILED tests/test_filler.py::test_fill_that_folds_is_unsure_and_says_so - Ass... | ickt an der Fuellung sichtbar ab (im Mittel 52 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt'
+ki3 Falte: Grenze 180                    GETOETET     FAILED tests/test_filler.py::test_fill_that_folds_is_unsure_and_says_so - Ass... | ickt an der Fuellung sichtbar ab (im Mittel 52 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt'
+ki3 Falte: Randflaeche der falschen Kante UEBERLEBT    
+ki3 Falte: innere Kanten egal            GETOETET     FAILED tests/test_filler.py::test_fill_fold_measures_inner_edges_and_the_rim | C:\Users\borro\AppData\Local\Temp\mut_vqh3ojh0\tests\test_filler.py:181: AssertionError: assert (161.92554516239585 > 90 and 'am Lochrand' == 'innen'
+
+4 Mutanten, 3 getoetet, 1 ueberlebt/ungueltig
+  -> ki3 Falte: Randflaeche der falschen Kante

@@ -1,0 +1,12 @@
+ki3 fueller: Vertrag aus                 UEBERLEBT    
+ki3 fueller: Schnitte nicht gezaehlt     UEBERLEBT    
+ki3 fueller: umgeklappt nicht gezaehlt   UEBERLEBT    
+ki3 fueller: Randkante egal              UEBERLEBT    
+ki3 fueller: Befehl immer builtin        UEBERLEBT    
+
+5 Mutanten, 0 getoetet, 5 ueberlebt/ungueltig
+  -> ki3 fueller: Vertrag aus
+  -> ki3 fueller: Schnitte nicht gezaehlt
+  -> ki3 fueller: umgeklappt nicht gezaehlt
+  -> ki3 fueller: Randkante egal
+  -> ki3 fueller: Befehl immer builtin

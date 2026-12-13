@@ -14,6 +14,8 @@ CI: der rote `tests`-Lauf vom 02.12. war ein macOS-Runner, der nach 32 min abgeb
 ## Zweig `ki-niveau` (13.12.2026, nicht veröffentlicht)
 Plan `specs/meshcut-ki-niveau-plan-2026-12-08.md`, je Schritt ein Commit; Abnahme durch Spock (Paket `abnahme/`).
 - **Verhaltensänderung `segment`:** Vorgabe ist jetzt `--backend auto` statt `kmeans` (getrennte Hüllen → `components`, sonst `MESHCUT_SEGMENTER_CMD`, wenn gesetzt, sonst das eingebaute `geometric`). Wer die Teilung von 0.3.1 braucht: `--backend kmeans` (Etiketten bitgleich zu 0.3.1, per Test festgehalten). Die Ausgabe nennt das gewählte Verfahren.
+- **Neu, ohne Änderung bestehender Ausgaben** (Bestand 103 Dateien bitgleich bzw. 3MF nach Inhalt gleich): Urteil erkennt Detail unter dem Loch und gefaltete Füllungen („unsicher“); Deckel bei Netzen mit Löchern (`--cap auto`); Füller als Baukasten (`--filler builtin|pmp|command`, CGAL über `docs/filler_cgal.py`); `split --dowels` mit Spielmaß und `meshcut testpiece`.
+- **Strengere Urteile:** 21 der 103 Bestandsausgaben haben bei gleicher Geometrie ein strengeres Urteil (Abgleich mit der Wahrheit in `abnahme/`).
 
 ## Erledigt (Harness wie pixelcut)
 - `regions` (Bild + JSON, Nummern), `tools` (Schema aus dem Parser), Prüfzeile nach `remove`/`swap`, Urteil `ok/unsicher/nicht ok` mit vorab eingefrorenen Schwellen (`bench/OK_SCHWELLEN.md`), Ein-Satz-Befehl `edit`. Der Punkt „meshcut zieht pixelcut-Harness nach“ ist damit erledigt.

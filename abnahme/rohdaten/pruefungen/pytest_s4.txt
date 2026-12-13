@@ -1,0 +1,78 @@
+............................................----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51225)
+............................ [  8%]
+.....................F...Exception occurred during processing of request from ('127.0.0.1', 51647)
+.Exception occurred during processing of request from ('127.0.0.1', 51652)
+.............................................. [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+...............................................................          [100%]
+================================== FAILURES ===================================
+________________ test_http_key_must_match_exactly[Bearer tox] _________________
+
+api = (51634, WindowsPath('C:/Users/borro/AppData/Local/Temp/pytest-of-borro/pytest-298/test_http_key_must_match_exact2'))
+auth = 'Bearer tox'
+
+    @pytest.mark.parametrize("auth", ["Bearer tok2", "Bearer to", "Bearer tox", "Bearer ", "tok", "Basic tok"])
+    def test_http_key_must_match_exactly(api, auth):
+        port, root = api
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+        c.request("POST", "/v1/info", body=b"{}", headers={"Authorization": auth, "Content-Type": "application/json"})
+>       assert c.getresponse().status == 401
+               ^^^^^^^^^^^^^^^
+
+tests\test_ai.py:664: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\AppData\Local\Programs\Python\Python312\Lib\http\client.py:1430: in getresponse
+    response.begin()
+..\AppData\Local\Programs\Python\Python312\Lib\http\client.py:331: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python312\Lib\http\client.py:292: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <socket.SocketIO object at 0x00000286278803D0>
+b = <memory at 0x0000028626CFF940>
+
+    def readinto(self, b):
+        """Read up to len(b) bytes into the writable buffer *b* and return
+        the number of bytes read.  If the socket is non-blocking and no bytes
+        are available, None is returned.
+    
+        If *b* is non-empty, a 0 return value indicates that the connection
+        was shutdown at the other end.
+        """
+        self._checkClosed()
+        self._checkReadable()
+        if self._timeout_occurred:
+            raise OSError("cannot read from timed out object")
+        while True:
+            try:
+>               return self._sock.recv_into(b)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+E               ConnectionAbortedError: [WinError 10053] Eine bestehende Verbindung wurde softwaregesteuert
+E               durch den Hostcomputer abgebrochen
+
+..\AppData\Local\Programs\Python\Python312\Lib\socket.py:720: ConnectionAbortedError
+============================== warnings summary ===============================
+tests/test_edit.py::test_huge_coordinates_give_a_clear_message_not_a_numpy_one
+  C:\Users\borro\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\linalg\_linalg.py:2780: RuntimeWarning: overflow encountered in multiply
+    s = (x.conj() * x).real
+
+tests/test_edit.py::test_huge_coordinates_give_a_clear_message_not_a_numpy_one
+  C:\Users\borro\meshcut-ki-niveau\kkmeshcut_edit.py:956: RuntimeWarning: invalid value encountered in divide
+    u /= np.linalg.norm(u)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_ai.py::test_http_key_must_match_exactly[Bearer tox] - ConnectionAbortedError: [WinError 10053] Eine bestehende Verbindung wurde softwaregesteuert
+1 failed, 854 passed, 2 warnings in 544.78s (0:09:04)

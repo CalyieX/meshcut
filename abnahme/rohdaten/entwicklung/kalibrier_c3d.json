@@ -1,0 +1,530 @@
+[
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "alligator 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "alligator 0.03",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "alligator 0.06",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 10.876187735208168,
+  "eben": false,
+  "fall": "beetle 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 15.023851237741695,
+  "eben": false,
+  "fall": "beetle 0.03",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 17.726671772900445,
+  "eben": false,
+  "fall": "beetle 0.06",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 23.230799701100626,
+  "eben": false,
+  "fall": "cheburashka 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 56.260573763304045,
+  "eben": false,
+  "fall": "cheburashka 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 46.1398926183232,
+  "eben": false,
+  "fall": "cheburashka 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 44.522635005225695,
+  "eben": false,
+  "fall": "cow 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 41.558378917765104,
+  "eben": false,
+  "fall": "cow 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 73.80580732835924,
+  "eben": false,
+  "fall": "cow 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 30.61380296113026,
+  "eben": false,
+  "fall": "fandisk 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 34.832106757447804,
+  "eben": false,
+  "fall": "fandisk 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 26.95114655483198,
+  "eben": false,
+  "fall": "fandisk 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 55.396865919489834,
+  "eben": false,
+  "fall": "homer 0.01",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 22.482849533074255,
+  "eben": false,
+  "fall": "homer 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 97.36700750826066,
+  "eben": false,
+  "fall": "homer 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 36.09723352263257,
+  "eben": false,
+  "fall": "rocker-arm 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 23.57032495192821,
+  "eben": false,
+  "fall": "rocker-arm 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 50.46016605695497,
+  "eben": false,
+  "fall": "rocker-arm 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 32.56939074818511,
+  "eben": false,
+  "fall": "spot 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 35.46884171476397,
+  "eben": false,
+  "fall": "spot 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 42.018906985758996,
+  "eben": false,
+  "fall": "spot 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 47.146944222391774,
+  "eben": false,
+  "fall": "suzanne 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 46.74639799748276,
+  "eben": false,
+  "fall": "suzanne 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 82.56302945821136,
+  "eben": false,
+  "fall": "suzanne 0.06",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 6.126353587568036,
+  "eben": false,
+  "fall": "teapot 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 67.05556368341365,
+  "eben": false,
+  "fall": "teapot 0.03",
+  "gut": false,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 12.802591609079801,
+  "eben": false,
+  "fall": "teapot 0.06",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "woody 0.01",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "woody 0.03",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 0.0,
+  "eben": true,
+  "fall": "woody 0.06",
+  "gut": true,
+  "quelle": "c3d-dev 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 15.493361562069694,
+  "eben": false,
+  "fall": "armadillo 0.01",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 84.7716143379351,
+  "eben": false,
+  "fall": "armadillo 0.06",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 81.17846603718125,
+  "eben": false,
+  "fall": "beast 0.01",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 59.62536542109012,
+  "eben": false,
+  "fall": "beast 0.03",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 86.52763634730212,
+  "eben": false,
+  "fall": "beast 0.06",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 5.6089914344954375,
+  "eben": false,
+  "fall": "beetle-alt 0.01",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 8.300105712812872,
+  "eben": false,
+  "fall": "beetle-alt 0.03",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 13.616279852063306,
+  "eben": false,
+  "fall": "beetle-alt 0.06",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 72.03123213377533,
+  "eben": false,
+  "fall": "horse 0.01",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 85.74570770096852,
+  "eben": false,
+  "fall": "horse 0.03",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 90.21833537205158,
+  "eben": false,
+  "fall": "horse 0.06",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 4.980344682725403,
+  "eben": false,
+  "fall": "max-planck 0.01",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "ok"
+ },
+ {
+  "detail": 13.066087266411857,
+  "eben": false,
+  "fall": "max-planck 0.03",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 21.931733174570752,
+  "eben": false,
+  "fall": "max-planck 0.06",
+  "gut": true,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 99.9318574239854,
+  "eben": false,
+  "fall": "ogre 0.01",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 38.69792596953137,
+  "eben": false,
+  "fall": "ogre 0.03",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "nicht ok"
+ },
+ {
+  "detail": 34.34067485853515,
+  "eben": false,
+  "fall": "ogre 0.06",
+  "gut": false,
+  "quelle": "c3d-held 0.3.1",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 15.493361562069694,
+  "eben": false,
+  "fall": "armadillo 0.01",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 84.7716143379351,
+  "eben": false,
+  "fall": "armadillo 0.06",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 81.17846603718125,
+  "eben": false,
+  "fall": "beast 0.01",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 59.62536542109012,
+  "eben": false,
+  "fall": "beast 0.03",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 86.52763634730212,
+  "eben": false,
+  "fall": "beast 0.06",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 5.6089914344954375,
+  "eben": false,
+  "fall": "beetle-alt 0.01",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 8.300105712812872,
+  "eben": false,
+  "fall": "beetle-alt 0.03",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 13.616279852063306,
+  "eben": false,
+  "fall": "beetle-alt 0.06",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 72.03123213377533,
+  "eben": false,
+  "fall": "horse 0.01",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 90.21833537205158,
+  "eben": false,
+  "fall": "horse 0.06",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 4.980344682725403,
+  "eben": false,
+  "fall": "max-planck 0.01",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 13.066087266411857,
+  "eben": false,
+  "fall": "max-planck 0.03",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 21.931733174570752,
+  "eben": false,
+  "fall": "max-planck 0.06",
+  "gut": true,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 99.9318574239854,
+  "eben": false,
+  "fall": "ogre 0.01",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "ok"
+ },
+ {
+  "detail": 38.69792596953137,
+  "eben": false,
+  "fall": "ogre 0.03",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ },
+ {
+  "detail": 34.34067485853515,
+  "eben": false,
+  "fall": "ogre 0.06",
+  "gut": false,
+  "quelle": "c3d-held pmp",
+  "verdict": "unsicher"
+ }
+]

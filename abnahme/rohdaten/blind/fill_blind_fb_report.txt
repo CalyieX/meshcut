@@ -1,0 +1,30 @@
+Umgebung alle: 120 Faelle
+  cgal         gut  47 (39 %)  streng  47  Rest veraendert in 0 Faellen
+  meshcut_031  gut  29 (24 %)  streng  29  Rest veraendert in 0 Faellen  ok 34, davon gut 22 (Wilson-Untergrenze 0.48), ok-und-gut 22, verschwiegen 12
+  meshcut_fb   gut  45 (38 %)  streng  45  Rest veraendert in 0 Faellen  ok 20, davon gut 19 (Wilson-Untergrenze 0.76), ok-und-gut 19, verschwiegen 1
+  meshcut_neu  gut  30 (25 %)  streng  30  Rest veraendert in 0 Faellen  ok 19, davon gut 18 (Wilson-Untergrenze 0.75), ok-und-gut 18, verschwiegen 1
+  open3d       gut   0 (0 %)  streng   0  Rest veraendert in 64 Faellen
+  pymeshfix    gut  13 (11 %)  streng   9  Rest veraendert in 87 Faellen
+  pymeshlab    gut  24 (20 %)  streng  24  Rest veraendert in 0 Faellen
+  trimesh      gut   0 (0 %)  streng   0  Rest veraendert in 0 Faellen
+  meshcut_fb gegen besten Gegner cgal: -0.017 [-0.042, 0.000], McNemar p=0.5 (b=0, c=2) -> gleichwertig
+Umgebung glatt: 17 Faelle
+  cgal         gut  13 (76 %)  streng  13  Rest veraendert in 0 Faellen
+  meshcut_031  gut  13 (76 %)  streng  13  Rest veraendert in 0 Faellen  ok 9, davon gut 8 (Wilson-Untergrenze 0.56), ok-und-gut 8, verschwiegen 1
+  meshcut_fb   gut  13 (76 %)  streng  13  Rest veraendert in 0 Faellen  ok 8, davon gut 8 (Wilson-Untergrenze 0.68), ok-und-gut 8, verschwiegen 0
+  meshcut_neu  gut  13 (76 %)  streng  13  Rest veraendert in 0 Faellen  ok 8, davon gut 8 (Wilson-Untergrenze 0.68), ok-und-gut 8, verschwiegen 0
+  open3d       gut   0 (0 %)  streng   0  Rest veraendert in 5 Faellen
+  pymeshfix    gut   4 (24 %)  streng   2  Rest veraendert in 9 Faellen
+  pymeshlab    gut   7 (41 %)  streng   7  Rest veraendert in 0 Faellen
+  trimesh      gut   0 (0 %)  streng   0  Rest veraendert in 0 Faellen
+  meshcut_fb gegen besten Gegner cgal: +0.000 [0.000, 0.000], McNemar p=1 (b=0, c=0) -> gleichwertig
+Umgebung detail: 103 Faelle
+  cgal         gut  34 (33 %)  streng  34  Rest veraendert in 0 Faellen
+  meshcut_031  gut  16 (16 %)  streng  16  Rest veraendert in 0 Faellen  ok 25, davon gut 14 (Wilson-Untergrenze 0.37), ok-und-gut 14, verschwiegen 11
+  meshcut_fb   gut  32 (31 %)  streng  32  Rest veraendert in 0 Faellen  ok 12, davon gut 11 (Wilson-Untergrenze 0.65), ok-und-gut 11, verschwiegen 1
+  meshcut_neu  gut  17 (17 %)  streng  17  Rest veraendert in 0 Faellen  ok 11, davon gut 10 (Wilson-Untergrenze 0.62), ok-und-gut 10, verschwiegen 1
+  open3d       gut   0 (0 %)  streng   0  Rest veraendert in 59 Faellen
+  pymeshfix    gut   9 (9 %)  streng   7  Rest veraendert in 78 Faellen
+  pymeshlab    gut  17 (17 %)  streng  17  Rest veraendert in 0 Faellen
+  trimesh      gut   0 (0 %)  streng   0  Rest veraendert in 0 Faellen
+  meshcut_fb gegen besten Gegner cgal: -0.019 [-0.049, 0.000], McNemar p=0.5 (b=0, c=2) -> gleichwertig

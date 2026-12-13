@@ -1,0 +1,18 @@
+Netze alle: 300 Schnitte
+  manifold  Erfolg 213 (71 %, 66-76 %)
+  meshcut   Erfolg 296 (99 %, 97-99 %)
+  trimesh   Erfolg 279 (93 %, 90-95 %)
+  H1 join bitgleich: 299 von 299 gelieferten Schnitten
+  meshcut gegen trimesh: +0.057 [0.027, 0.090], McNemar p=1.53e-05 (b=17, c=0) -> besser
+Netze geschlossen: 216 Schnitte
+  manifold  Erfolg 213 (99 %, 96-100 %)
+  meshcut   Erfolg 213 (99 %, 96-100 %)
+  trimesh   Erfolg 203 (94 %, 90-96 %)
+  H1 join bitgleich: 216 von 216 gelieferten Schnitten
+  meshcut gegen manifold: +0.000 [0.000, 0.000], McNemar p=1 (b=0, c=0) -> gleichwertig
+Netze mit Loch: 84 Schnitte
+  manifold  Erfolg   0 (0 %, 0-4 %)
+  meshcut   Erfolg  83 (99 %, 94-100 %)
+  trimesh   Erfolg  76 (90 %, 82-95 %)
+  H1 join bitgleich: 83 von 83 gelieferten Schnitten
+  meshcut gegen trimesh: +0.083 [0.036, 0.143], McNemar p=0.0156 (b=7, c=0) -> besser

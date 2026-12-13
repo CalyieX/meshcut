@@ -1,0 +1,11 @@
+wasserdicht nicht geprueft               GETOETET     FAILED tests/test_mutants.py::test_verify_watertight_check_after_a_consistent_edit | C:\Users\borro\AppData\Local\Temp\mut_d7xadrwb\tests\test_mutants.py:209: AssertionError: assert 'wasserdicht' in ['euler', 'volumen']
+offene Kanten nicht gezaehlt             GETOETET     FAILED tests/test_core.py::test_open_mesh_cut_through_the_hole_is_refused_and_no_cap_works | C:\Users\borro\AppData\Local\Temp\mut_ou325h0s\tests\test_core.py:157: AssertionError: Regex pattern did not match.
+wasserdicht-Pruefung vor Schnitt weg     GETOETET     FAILED tests/test_open_cut.py::test_non_manifold_edges_are_still_refused - Fa... | C:\Users\borro\AppData\Local\Temp\mut_eybzj_r0\tests\test_open_cut.py:108: Failed: DID NOT RAISE MeshcutError
+ki2 Schleifenpruefung aus                GETOETET     FAILED tests/test_core.py::test_open_mesh_cut_through_the_hole_is_refused_and_no_cap_works | C:\Users\borro\AppData\Local\Temp\mut_f2ympkmg\tests\test_core.py:157: AssertionError: Regex pattern did not match.
+ki2 alte Loecher als Schnittkanten       GETOETET     FAILED tests/test_open_cut.py::test_hole_rim_on_the_plane_gets_no_cap[True] | C:\Users\borro\AppData\Local\Temp\mut_tgs_kz47\tests\test_open_cut.py:172: assert not np.True_
+ki2 verify offene Kanten nicht gezaehlt  GETOETET     FAILED tests/test_ki_bench.py::test_coplanar_neighbours_that_do_not_touch_are_no_intersection | C:\Users\borro\AppData\Local\Temp\mut_du7113s5\tests\test_ki_bench.py:83: assert (False)
+Ebene: Gewicht Default                   GETOETET     FAILED tests/test_core.py::test_planes_through_vertices_edges_and_faces - ass... | C:\Users\borro\AppData\Local\Temp\mut_7renript\tests\test_core.py:99: assert 4 == 8
+Hinweis nicht wasserdicht                GETOETET     FAILED tests/test_mutants.py::test_non_watertight_part_gets_a_hint - Assertio... | cht' in '2 Teile + meshcut.json in C:\\Users\\borro\\AppData\\Local\\Temp\\pytest-of-borro\\pytest-244\\test_non_watertight_part_gets_0\\o geschrieben (obj).\n'
+r31 urteil: offene Kanten tolerant       GETOETET     FAILED tests/test_verdict.py::test_limit_new_open_edges_is_not_ok - Assertion... | C:\Users\borro\AppData\Local\Temp\mut_i37081af\tests\test_verdict.py:144: AssertionError: assert ('ok' == 'nicht ok'
+
+9 Mutanten, 9 getoetet, 0 ueberlebt/ungueltig

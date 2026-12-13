@@ -1,0 +1,8 @@
+verify volumen ohne Pruefung             GETOETET     FAILED tests/test_edit.py::test_verify_sees_a_one_percent_forged_source_figure[volume-0.0] | C:\Users\borro\AppData\Local\Temp\mut_p872e5vp\tests\test_edit.py:2206: assert not True
+ki5 Duebel: Tiefe ohne Spiel             GETOETET     FAILED tests/test_dowels.py::test_holes_share_axes_and_have_the_set_clearance | C:\Users\borro\AppData\Local\Temp\mut_5z8mxn7u\tests\test_dowels.py:38: assert 6.0 == 6.2 ± 1.0e-12
+ki5 Duebel: Spiel radial fehlt           GETOETET     FAILED tests/test_dowels.py::test_holes_share_axes_and_have_the_set_clearance | C:\Users\borro\AppData\Local\Temp\mut_l0iyskcx\tests\test_dowels.py:37: assert 2.0 == 2.15 ± 1.0e-12
+ki5 Duebel: Wand nie geprueft            GETOETET     FAILED tests/test_dowels.py::test_hole_too_close_to_the_skin_is_left_out_and_reported | C:\Users\borro\AppData\Local\Temp\mut_iphhsyyk\tests\test_dowels.py:82: AssertionError: assert [{'center': [...': 40.2, ...}] == []
+ki5 Duebel: Abstand zu gesetzten Loechern egal GETOETET     FAILED tests/test_dowels.py::test_parts_with_holes_are_watertight_and_join_is_bit_identical | C:\Users\borro\AppData\Local\Temp\mut_8_b7mv1x\tests\test_dowels.py:65: assert False
+ki5 Duebel: Volumen ohne Loecher         GETOETET     FAILED tests/test_dowels.py::test_parts_with_holes_are_watertight_and_join_is_bit_identical | C:\Users\borro\AppData\Local\Temp\mut_384x4qd1\tests\test_dowels.py:67: AssertionError: [('volumen', False, 'Summe der Teile 59642.163744, Original 60000')]
+
+6 Mutanten, 6 getoetet, 0 ueberlebt/ungueltig

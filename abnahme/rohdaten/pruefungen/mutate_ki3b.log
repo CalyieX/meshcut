@@ -1,0 +1,9 @@
+ki3 fueller: Vertrag aus                 GETOETET     FAILED tests/test_filler.py::test_broken_filler_output_is_rejected_with_the_reason[edge_missing-Randkante] | erial und UV der Umgebung uebernommen... 27 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt\n')
+ki3 fueller: Schnitte nicht gezaehlt     GETOETET     FAILED tests/test_filler.py::test_filler_that_pokes_through_the_model_is_not_ok | che knickt an der Fuellung sichtbar ab...el 33 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt'
+ki3 fueller: umgeklappt nicht gezaehlt   UEBERLEBT    
+ki3 fueller: Randkante egal              UEBERLEBT    
+ki3 fueller: Befehl immer builtin        GETOETET     FAILED tests/test_filler.py::test_broken_filler_output_is_rejected_with_the_reason[edge_missing-Randkante] | erial und UV der Umgebung uebernommen...unsicher - das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt\n')
+
+5 Mutanten, 3 getoetet, 2 ueberlebt/ungueltig
+  -> ki3 fueller: umgeklappt nicht gezaehlt
+  -> ki3 fueller: Randkante egal

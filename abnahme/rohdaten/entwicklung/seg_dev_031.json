@@ -1,0 +1,2894 @@
+{
+ "faelle": [
+  {
+   "dreiecke": 10152,
+   "fassung": "sep",
+   "netz": "sd_000",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4013689940660684,
+     "miou_pred": 0.4293906238494445,
+     "miou_ref": 0.3733473642826924,
+     "rand_fehler": 0.6266526357173077,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.31242859657208133,
+     "miou_pred": 0.30667004693170385,
+     "miou_ref": 0.31818714621245875,
+     "rand_fehler": 0.5057146885448834,
+     "sekunden": 0.088,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.004011723330728689,
+     "miou_pred": 0.0026091448157718722,
+     "miou_ref": 0.005414301845685506,
+     "rand_fehler": 0.3722579079076372,
+     "sekunden": 0.006,
+     "teile": 10152,
+     "teile_verh": 3384.0
+    },
+    "kmeans": {
+     "miou": 0.6491275553975462,
+     "miou_pred": 0.6827144467936465,
+     "miou_ref": 0.615540664001446,
+     "rand_fehler": 0.2612857795387655,
+     "sekunden": 0.176,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 1.0,
+     "miou_pred": 1.0,
+     "miou_ref": 1.0,
+     "rand_fehler": 0.0,
+     "sekunden": 0.019,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.6491275553975462,
+     "miou_pred": 0.6827144467936465,
+     "miou_ref": 0.615540664001446,
+     "rand_fehler": 0.2612857795387655,
+     "sekunden": 0.19,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.0,
+     "miou_pred": 1.0,
+     "miou_ref": 1.0,
+     "rand_fehler": 0.0,
+     "sekunden": 0.003,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 10440,
+   "fassung": "mrg",
+   "netz": "sd_000",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.40255258378963377,
+     "miou_pred": 0.4316633100776378,
+     "miou_ref": 0.3734418575016298,
+     "rand_fehler": 0.6265581424983704,
+     "sekunden": 0.006,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.3062665799465291,
+     "miou_pred": 0.2994655621231021,
+     "miou_ref": 0.31306759776995613,
+     "rand_fehler": 0.4989694891989045,
+     "sekunden": 0.003,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0037991815873998904,
+     "miou_pred": 0.002113186089325776,
+     "miou_ref": 0.0054851770854740045,
+     "rand_fehler": 0.3725635731452881,
+     "sekunden": 0.004,
+     "teile": 10440,
+     "teile_verh": 3480.0
+    },
+    "kmeans": {
+     "miou": 0.6563873219184964,
+     "miou_pred": 0.6873356666745969,
+     "miou_ref": 0.6254389771623957,
+     "rand_fehler": 0.2654044487762689,
+     "sekunden": 0.098,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 0.40255258378963377,
+     "miou_pred": 0.4316633100776378,
+     "miou_ref": 0.3734418575016298,
+     "rand_fehler": 0.6265581424983704,
+     "sekunden": 0.032,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "meshcut": {
+     "miou": 0.6563873219184964,
+     "miou_pred": 0.6873356666745969,
+     "miou_ref": 0.6254389771623957,
+     "rand_fehler": 0.2654044487762689,
+     "sekunden": 0.091,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 20992,
+   "fassung": "sep",
+   "netz": "sd_001",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.34515543520237035,
+     "miou_pred": 0.4214451049538651,
+     "miou_ref": 0.26886576545087554,
+     "rand_fehler": 0.7311342345491217,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.1741017277923606,
+     "miou_pred": 0.17691299773840058,
+     "miou_ref": 0.17129045784632063,
+     "rand_fehler": 0.38534884653538914,
+     "sekunden": 0.003,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.009272919814494403,
+     "miou_pred": 0.0044070744546208665,
+     "miou_ref": 0.01413876517436794,
+     "rand_fehler": 0.26805853739990443,
+     "sekunden": 0.014,
+     "teile": 20992,
+     "teile_verh": 4198.4
+    },
+    "kmeans": {
+     "miou": 0.5880367293884448,
+     "miou_pred": 0.6253454402272113,
+     "miou_ref": 0.5507280185496781,
+     "rand_fehler": 0.2510632887784275,
+     "sekunden": 0.153,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.9999999999999984,
+     "miou_pred": 0.9999999999999984,
+     "miou_ref": 0.9999999999999984,
+     "rand_fehler": 0.0,
+     "sekunden": 0.04,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5880367293884448,
+     "miou_pred": 0.6253454402272113,
+     "miou_ref": 0.5507280185496781,
+     "rand_fehler": 0.2510632887784275,
+     "sekunden": 0.161,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999984,
+     "miou_pred": 0.9999999999999984,
+     "miou_ref": 0.9999999999999984,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 21346,
+   "fassung": "mrg",
+   "netz": "sd_001",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.37362986065739,
+     "miou_pred": 0.4544475928827597,
+     "miou_ref": 0.29281212843202026,
+     "rand_fehler": 0.707187871567979,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.199298634823382,
+     "miou_pred": 0.1972172250646165,
+     "miou_ref": 0.20138004458214753,
+     "rand_fehler": 0.3940151078855887,
+     "sekunden": 0.005,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.00896724961939239,
+     "miou_pred": 0.003689915145364092,
+     "miou_ref": 0.014244584093420689,
+     "rand_fehler": 0.29208827381565056,
+     "sekunden": 0.01,
+     "teile": 21346,
+     "teile_verh": 4269.2
+    },
+    "kmeans": {
+     "miou": 0.6208059821905902,
+     "miou_pred": 0.6566518432565333,
+     "miou_ref": 0.5849601211246471,
+     "rand_fehler": 0.22208701665763902,
+     "sekunden": 0.155,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.37362986065739,
+     "miou_pred": 0.4544475928827597,
+     "miou_ref": 0.29281212843202026,
+     "rand_fehler": 0.707187871567979,
+     "sekunden": 0.043,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.6208059821905902,
+     "miou_pred": 0.6566518432565333,
+     "miou_ref": 0.5849601211246471,
+     "rand_fehler": 0.22208701665763902,
+     "sekunden": 0.147,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999997,
+     "miou_pred": 0.9999999999999997,
+     "miou_ref": 0.9999999999999997,
+     "rand_fehler": 0.0,
+     "sekunden": 0.006,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 25812,
+   "fassung": "sep",
+   "netz": "sd_002",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5119750246284023,
+     "miou_pred": 0.5581252842773338,
+     "miou_ref": 0.4658247649794707,
+     "rand_fehler": 0.5341752350205299,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.2755493777330119,
+     "miou_pred": 0.2738807899445966,
+     "miou_ref": 0.2772179655214272,
+     "rand_fehler": 0.49011530784256724,
+     "sekunden": 0.005,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.011542032512241528,
+     "miou_pred": 0.003021446173659177,
+     "miou_ref": 0.020062618850823877,
+     "rand_fehler": 0.46462302392311666,
+     "sekunden": 0.012,
+     "teile": 25812,
+     "teile_verh": 8604.0
+    },
+    "kmeans": {
+     "miou": 0.6043031506963602,
+     "miou_pred": 0.6150278724984133,
+     "miou_ref": 0.5935784288943071,
+     "rand_fehler": 0.3645783753941629,
+     "sekunden": 0.234,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.043,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.6043031506963602,
+     "miou_pred": 0.6150278724984133,
+     "miou_ref": 0.5935784288943071,
+     "rand_fehler": 0.3645783753941629,
+     "sekunden": 0.234,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.004,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 30080,
+   "fassung": "mrg",
+   "netz": "sd_002",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5482575915793584,
+     "miou_pred": 0.6016716726309551,
+     "miou_ref": 0.49484351052776154,
+     "rand_fehler": 0.5051564894722356,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.2824238689919718,
+     "miou_pred": 0.2804068528972949,
+     "miou_ref": 0.2844408850866487,
+     "rand_fehler": 0.49774227412885147,
+     "sekunden": 0.005,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.006589349873668793,
+     "miou_pred": 0.0016999655458695372,
+     "miou_ref": 0.01147873420146805,
+     "rand_fehler": 0.49418811341984503,
+     "sekunden": 0.007,
+     "teile": 30080,
+     "teile_verh": 10026.666666666666
+    },
+    "kmeans": {
+     "miou": 0.6226529896274571,
+     "miou_pred": 0.6263689270059639,
+     "miou_ref": 0.6189370522489503,
+     "rand_fehler": 0.3498628789597878,
+     "sekunden": 0.252,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 0.5482575915793584,
+     "miou_pred": 0.6016716726309551,
+     "miou_ref": 0.49484351052776154,
+     "rand_fehler": 0.5051564894722356,
+     "sekunden": 0.064,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "meshcut": {
+     "miou": 0.6226529896274571,
+     "miou_pred": 0.6263689270059639,
+     "miou_ref": 0.6189370522489503,
+     "rand_fehler": 0.3498628789597878,
+     "sekunden": 0.25,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 0.9999999999999979,
+     "miou_pred": 0.9999999999999979,
+     "miou_ref": 0.9999999999999979,
+     "rand_fehler": 0.0,
+     "sekunden": 0.005,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 7886,
+   "fassung": "sep",
+   "netz": "sd_003",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5472196174326979,
+     "miou_pred": 0.581239516713658,
+     "miou_ref": 0.5131997181517377,
+     "rand_fehler": 0.48680028184826335,
+     "sekunden": 0.001,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.41847512168075157,
+     "miou_pred": 0.40728276266450825,
+     "miou_ref": 0.4296674806969949,
+     "rand_fehler": 0.49868525425101695,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.02164608239545361,
+     "miou_pred": 0.007940845735771185,
+     "miou_ref": 0.03535131905513604,
+     "rand_fehler": 0.5090827182956318,
+     "sekunden": 0.01,
+     "teile": 7886,
+     "teile_verh": 3943.0
+    },
+    "kmeans": {
+     "miou": 0.6245221305478907,
+     "miou_pred": 0.6293984242490858,
+     "miou_ref": 0.6196458368466958,
+     "rand_fehler": 0.3556414232581786,
+     "sekunden": 0.057,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 1.0000000000000007,
+     "miou_pred": 1.0000000000000007,
+     "miou_ref": 1.0000000000000007,
+     "rand_fehler": 0.0,
+     "sekunden": 0.011,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.6245221305478907,
+     "miou_pred": 0.6293984242490858,
+     "miou_ref": 0.6196458368466958,
+     "rand_fehler": 0.3556414232581786,
+     "sekunden": 0.049,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.0000000000000007,
+     "miou_pred": 1.0000000000000007,
+     "miou_ref": 1.0000000000000007,
+     "rand_fehler": 0.0,
+     "sekunden": 0.003,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 10014,
+   "fassung": "mrg",
+   "netz": "sd_003",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5500032723344539,
+     "miou_pred": 0.5854150746976846,
+     "miou_ref": 0.5145914699712231,
+     "rand_fehler": 0.4854085300287817,
+     "sekunden": 0.002,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.41274844255674015,
+     "miou_pred": 0.40171234156792224,
+     "miou_ref": 0.423784543545558,
+     "rand_fehler": 0.4992891492921047,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.02127546754556966,
+     "miou_pred": 0.006600377297317377,
+     "miou_ref": 0.03595055779382195,
+     "rand_fehler": 0.5112393999751155,
+     "sekunden": 0.003,
+     "teile": 10014,
+     "teile_verh": 5007.0
+    },
+    "kmeans": {
+     "miou": 0.6280076545472953,
+     "miou_pred": 0.6320202698721911,
+     "miou_ref": 0.6239950392223996,
+     "rand_fehler": 0.3527252577265097,
+     "sekunden": 0.068,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.5500032723344539,
+     "miou_pred": 0.5854150746976846,
+     "miou_ref": 0.5145914699712231,
+     "rand_fehler": 0.4854085300287817,
+     "sekunden": 0.014,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "meshcut": {
+     "miou": 0.6280076545472953,
+     "miou_pred": 0.6320202698721911,
+     "miou_ref": 0.6239950392223996,
+     "rand_fehler": 0.3527252577265097,
+     "sekunden": 0.073,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.000000000000003,
+     "miou_pred": 1.000000000000003,
+     "miou_ref": 1.000000000000003,
+     "rand_fehler": 0.0,
+     "sekunden": 0.001,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 41144,
+   "fassung": "sep",
+   "netz": "sd_004",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.48149987638607483,
+     "miou_pred": 0.5410627036319333,
+     "miou_ref": 0.4219370491402163,
+     "rand_fehler": 0.5780629508597854,
+     "sekunden": 0.01,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.3616621211351069,
+     "miou_pred": 0.37003804456063266,
+     "miou_ref": 0.3532861977095811,
+     "rand_fehler": 0.5101967837473502,
+     "sekunden": 0.011,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0027057482284850655,
+     "miou_pred": 0.000947453665146427,
+     "miou_ref": 0.004464042791823704,
+     "rand_fehler": 0.421472855543218,
+     "sekunden": 0.018,
+     "teile": 41144,
+     "teile_verh": 13714.666666666666
+    },
+    "kmeans": {
+     "miou": 0.7662036056136503,
+     "miou_pred": 0.7867118819380423,
+     "miou_ref": 0.7456953292892584,
+     "rand_fehler": 0.1729119561279045,
+     "sekunden": 0.384,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 1.000000000000001,
+     "miou_pred": 1.000000000000001,
+     "miou_ref": 1.000000000000001,
+     "rand_fehler": 0.0,
+     "sekunden": 0.158,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.7662036056136503,
+     "miou_pred": 0.7867118819380423,
+     "miou_ref": 0.7456953292892584,
+     "rand_fehler": 0.1729119561279045,
+     "sekunden": 0.469,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.000000000000001,
+     "miou_pred": 1.000000000000001,
+     "miou_ref": 1.000000000000001,
+     "rand_fehler": 0.0,
+     "sekunden": 0.016,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 39462,
+   "fassung": "mrg",
+   "netz": "sd_004",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.49607258965931467,
+     "miou_pred": 0.559270980102436,
+     "miou_ref": 0.4328741992161933,
+     "rand_fehler": 0.5671258007838036,
+     "sekunden": 0.006,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.36855500191257184,
+     "miou_pred": 0.37583435650535146,
+     "miou_ref": 0.3612756473197923,
+     "rand_fehler": 0.5089016623212751,
+     "sekunden": 0.011,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0028301750786629987,
+     "miou_pred": 0.0009940326830056823,
+     "miou_ref": 0.004666317474320315,
+     "rand_fehler": 0.4323789882152037,
+     "sekunden": 0.011,
+     "teile": 39462,
+     "teile_verh": 13154.0
+    },
+    "kmeans": {
+     "miou": 0.7944585256550334,
+     "miou_pred": 0.8153213778262959,
+     "miou_ref": 0.773595673483771,
+     "rand_fehler": 0.14524348305262832,
+     "sekunden": 0.329,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 0.49607258965931467,
+     "miou_pred": 0.559270980102436,
+     "miou_ref": 0.4328741992161933,
+     "rand_fehler": 0.5671258007838036,
+     "sekunden": 0.076,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "meshcut": {
+     "miou": 0.7944585256550334,
+     "miou_pred": 0.8153213778262959,
+     "miou_ref": 0.773595673483771,
+     "rand_fehler": 0.14524348305262832,
+     "sekunden": 0.355,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 0.9999999999999981,
+     "miou_pred": 0.9999999999999981,
+     "miou_ref": 0.9999999999999981,
+     "rand_fehler": 0.0,
+     "sekunden": 0.007,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 23088,
+   "fassung": "sep",
+   "netz": "sd_005",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4995452773784179,
+     "miou_pred": 0.5910560781903338,
+     "miou_ref": 0.40803447656650205,
+     "rand_fehler": 0.5919655234335012,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.1927416942125133,
+     "miou_pred": 0.19449429981017105,
+     "miou_ref": 0.19098908861485558,
+     "rand_fehler": 0.4508875850285378,
+     "sekunden": 0.01,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.019078299740793454,
+     "miou_pred": 0.005464858160023114,
+     "miou_ref": 0.03269174132156379,
+     "rand_fehler": 0.40533389944874226,
+     "sekunden": 0.015,
+     "teile": 23088,
+     "teile_verh": 4617.6
+    },
+    "kmeans": {
+     "miou": 0.7067100111085506,
+     "miou_pred": 0.7717076296891394,
+     "miou_ref": 0.6417123925279618,
+     "rand_fehler": 0.23800183694641136,
+     "sekunden": 0.167,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 1.000000000000002,
+     "miou_pred": 1.000000000000002,
+     "miou_ref": 1.000000000000002,
+     "rand_fehler": 1.3404985832077465e-16,
+     "sekunden": 0.068,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.7067100111085506,
+     "miou_pred": 0.7717076296891394,
+     "miou_ref": 0.6417123925279618,
+     "rand_fehler": 0.23800183694641136,
+     "sekunden": 0.203,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.000000000000002,
+     "miou_pred": 1.000000000000002,
+     "miou_ref": 1.000000000000002,
+     "rand_fehler": 1.3404985832077465e-16,
+     "sekunden": 0.008,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 26520,
+   "fassung": "mrg",
+   "netz": "sd_005",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5039117813096187,
+     "miou_pred": 0.5953969960685057,
+     "miou_ref": 0.4124265665507317,
+     "rand_fehler": 0.58757343344926,
+     "sekunden": 0.004,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.1927142270470845,
+     "miou_pred": 0.19514077424796253,
+     "miou_ref": 0.19028767984620645,
+     "rand_fehler": 0.45356406329281795,
+     "sekunden": 0.004,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.010224117960081533,
+     "miou_pred": 0.0030807357316126956,
+     "miou_ref": 0.01736750018855037,
+     "rand_fehler": 0.411090404398525,
+     "sekunden": 0.018,
+     "teile": 26520,
+     "teile_verh": 5304.0
+    },
+    "kmeans": {
+     "miou": 0.7182180190495203,
+     "miou_pred": 0.7837189069087053,
+     "miou_ref": 0.6527171311903354,
+     "rand_fehler": 0.23046466956561368,
+     "sekunden": 0.255,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.5039117813096187,
+     "miou_pred": 0.5953969960685057,
+     "miou_ref": 0.4124265665507317,
+     "rand_fehler": 0.58757343344926,
+     "sekunden": 0.075,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.7182180190495203,
+     "miou_pred": 0.7837189069087053,
+     "miou_ref": 0.6527171311903354,
+     "rand_fehler": 0.23046466956561368,
+     "sekunden": 0.183,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.999999999999995,
+     "miou_pred": 0.999999999999995,
+     "miou_ref": 0.999999999999995,
+     "rand_fehler": 0.0,
+     "sekunden": 0.004,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 27500,
+   "fassung": "sep",
+   "netz": "sd_006",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.31090594870967725,
+     "miou_pred": 0.35405824275620834,
+     "miou_ref": 0.26775365466314616,
+     "rand_fehler": 0.732246345336853,
+     "sekunden": 0.007,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.18359634825071292,
+     "miou_pred": 0.1828369732452788,
+     "miou_ref": 0.18435572325614705,
+     "rand_fehler": 0.4035507497897924,
+     "sekunden": 0.008,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.014732008873315949,
+     "miou_pred": 0.007728701306128171,
+     "miou_ref": 0.02173531644050373,
+     "rand_fehler": 0.26526770417457346,
+     "sekunden": 0.026,
+     "teile": 27500,
+     "teile_verh": 5500.0
+    },
+    "kmeans": {
+     "miou": 0.46460675004463997,
+     "miou_pred": 0.48142756415390636,
+     "miou_ref": 0.4477859359353736,
+     "rand_fehler": 0.30382036276152935,
+     "sekunden": 0.22,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.9999999999999994,
+     "miou_pred": 0.9999999999999994,
+     "miou_ref": 0.9999999999999994,
+     "rand_fehler": -1.2726299251818285e-16,
+     "sekunden": 0.05,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.46460675004463997,
+     "miou_pred": 0.48142756415390636,
+     "miou_ref": 0.4477859359353736,
+     "rand_fehler": 0.30382036276152935,
+     "sekunden": 0.183,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999994,
+     "miou_pred": 0.9999999999999994,
+     "miou_ref": 0.9999999999999994,
+     "rand_fehler": -1.2726299251818285e-16,
+     "sekunden": 0.007,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 28040,
+   "fassung": "mrg",
+   "netz": "sd_006",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3239323432079182,
+     "miou_pred": 0.36992059902054825,
+     "miou_ref": 0.27794408739528814,
+     "rand_fehler": 0.72205591260471,
+     "sekunden": 0.005,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.17818367940600827,
+     "miou_pred": 0.17985280715078142,
+     "miou_ref": 0.17651455166123511,
+     "rand_fehler": 0.3924882828692641,
+     "sekunden": 0.006,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.01537044942968933,
+     "miou_pred": 0.007728254596740619,
+     "miou_ref": 0.023012644262638042,
+     "rand_fehler": 0.27530684938967614,
+     "sekunden": 0.035,
+     "teile": 28040,
+     "teile_verh": 5608.0
+    },
+    "kmeans": {
+     "miou": 0.4817061375994116,
+     "miou_pred": 0.5046624781723702,
+     "miou_ref": 0.458749797026453,
+     "rand_fehler": 0.3031377134241529,
+     "sekunden": 0.176,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.3239323432079182,
+     "miou_pred": 0.36992059902054825,
+     "miou_ref": 0.27794408739528814,
+     "rand_fehler": 0.72205591260471,
+     "sekunden": 0.07,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.4817061375994116,
+     "miou_pred": 0.5046624781723702,
+     "miou_ref": 0.458749797026453,
+     "rand_fehler": 0.3031377134241529,
+     "sekunden": 0.232,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999989,
+     "miou_pred": 0.9999999999999989,
+     "miou_ref": 0.9999999999999989,
+     "rand_fehler": 0.0,
+     "sekunden": 0.005,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 6004,
+   "fassung": "sep",
+   "netz": "sd_007",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.534652045981821,
+     "miou_pred": 0.5616922295820365,
+     "miou_ref": 0.5076118623816056,
+     "rand_fehler": 0.4923881376183954,
+     "sekunden": 0.001,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.40977079229356017,
+     "miou_pred": 0.3942738333859136,
+     "miou_ref": 0.42526775120120675,
+     "rand_fehler": 0.49970911731161727,
+     "sekunden": 0.001,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.020367023556202478,
+     "miou_pred": 0.009507398535469119,
+     "miou_ref": 0.03122664857693584,
+     "rand_fehler": 0.5032884060496,
+     "sekunden": 0.005,
+     "teile": 6004,
+     "teile_verh": 3002.0
+    },
+    "kmeans": {
+     "miou": 0.889225078773366,
+     "miou_pred": 0.8888262239716709,
+     "miou_ref": 0.8896239335750611,
+     "rand_fehler": 0.11041819686250585,
+     "sekunden": 0.055,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 1.0000000000000007,
+     "miou_pred": 1.0000000000000007,
+     "miou_ref": 1.0000000000000007,
+     "rand_fehler": 0.0,
+     "sekunden": 0.015,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.889225078773366,
+     "miou_pred": 0.8888262239716709,
+     "miou_ref": 0.8896239335750611,
+     "rand_fehler": 0.11041819686250585,
+     "sekunden": 0.051,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.0000000000000007,
+     "miou_pred": 1.0000000000000007,
+     "miou_ref": 1.0000000000000007,
+     "rand_fehler": 0.0,
+     "sekunden": 0.001,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 6050,
+   "fassung": "mrg",
+   "netz": "sd_007",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5347456451448163,
+     "miou_pred": 0.5618423402054571,
+     "miou_ref": 0.5076489500841755,
+     "rand_fehler": 0.49235104991582634,
+     "sekunden": 0.002,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.4065692334835651,
+     "miou_pred": 0.3937672308423238,
+     "miou_ref": 0.4193712361248064,
+     "rand_fehler": 0.4982296626574808,
+     "sekunden": 0.001,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.020199172695880112,
+     "miou_pred": 0.009141064308013553,
+     "miou_ref": 0.03125728108374667,
+     "rand_fehler": 0.5034868464678389,
+     "sekunden": 0.002,
+     "teile": 6050,
+     "teile_verh": 3025.0
+    },
+    "kmeans": {
+     "miou": 0.8902781425300175,
+     "miou_pred": 0.8898814097845968,
+     "miou_ref": 0.890674875275438,
+     "rand_fehler": 0.10937652443285424,
+     "sekunden": 0.052,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.5347456451448163,
+     "miou_pred": 0.5618423402054571,
+     "miou_ref": 0.5076489500841755,
+     "rand_fehler": 0.49235104991582634,
+     "sekunden": 0.024,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "meshcut": {
+     "miou": 0.8902781425300175,
+     "miou_pred": 0.8898814097845968,
+     "miou_ref": 0.890674875275438,
+     "rand_fehler": 0.10937652443285424,
+     "sekunden": 0.061,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.0000000000000013,
+     "miou_pred": 1.0000000000000013,
+     "miou_ref": 1.0000000000000013,
+     "rand_fehler": 0.0,
+     "sekunden": 0.004,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 50760,
+   "fassung": "sep",
+   "netz": "sd_008",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.44640413814827584,
+     "miou_pred": 0.540796229863982,
+     "miou_ref": 0.3520120464325697,
+     "rand_fehler": 0.6479879535674281,
+     "sekunden": 0.008,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.262175352254039,
+     "miou_pred": 0.27335596017869873,
+     "miou_ref": 0.2509947443293793,
+     "rand_fehler": 0.4715954033407304,
+     "sekunden": 0.013,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.021012529203226663,
+     "miou_pred": 0.010549412854613992,
+     "miou_ref": 0.031475645551839335,
+     "rand_fehler": 0.3464716586840533,
+     "sekunden": 0.047,
+     "teile": 50760,
+     "teile_verh": 10152.0
+    },
+    "kmeans": {
+     "miou": 0.43655074167019337,
+     "miou_pred": 0.41994066676718467,
+     "miou_ref": 0.4531608165732021,
+     "rand_fehler": 0.42889332553819554,
+     "sekunden": 0.638,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.9999999999999988,
+     "miou_pred": 0.9999999999999988,
+     "miou_ref": 0.9999999999999988,
+     "rand_fehler": 0.0,
+     "sekunden": 0.245,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.43655074167019337,
+     "miou_pred": 0.41994066676718467,
+     "miou_ref": 0.4531608165732021,
+     "rand_fehler": 0.42889332553819554,
+     "sekunden": 0.589,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999988,
+     "miou_pred": 0.9999999999999988,
+     "miou_ref": 0.9999999999999988,
+     "rand_fehler": 0.0,
+     "sekunden": 0.009,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 51254,
+   "fassung": "mrg",
+   "netz": "sd_008",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4520744833846726,
+     "miou_pred": 0.5462158638054154,
+     "miou_ref": 0.3579331029639298,
+     "rand_fehler": 0.642066897036071,
+     "sekunden": 0.014,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.2559484419552841,
+     "miou_pred": 0.257185449460851,
+     "miou_ref": 0.2547114344497173,
+     "rand_fehler": 0.46355535015564386,
+     "sekunden": 0.008,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.021032667378874974,
+     "miou_pred": 0.009164080911480953,
+     "miou_ref": 0.032901253846269,
+     "rand_fehler": 0.3531003140007548,
+     "sekunden": 0.04,
+     "teile": 51254,
+     "teile_verh": 10250.8
+    },
+    "kmeans": {
+     "miou": 0.6026980511834751,
+     "miou_pred": 0.6238142710650075,
+     "miou_ref": 0.5815818313019426,
+     "rand_fehler": 0.24666541022425867,
+     "sekunden": 0.655,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.4520744833846726,
+     "miou_pred": 0.5462158638054154,
+     "miou_ref": 0.3579331029639298,
+     "rand_fehler": 0.642066897036071,
+     "sekunden": 0.279,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.6026980511834751,
+     "miou_pred": 0.6238142710650075,
+     "miou_ref": 0.5815818313019426,
+     "rand_fehler": 0.24666541022425867,
+     "sekunden": 0.646,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.014,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 53468,
+   "fassung": "sep",
+   "netz": "sd_009",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3685524386665868,
+     "miou_pred": 0.4368887518102528,
+     "miou_ref": 0.3002161255229209,
+     "rand_fehler": 0.6997838744770801,
+     "sekunden": 0.028,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.2256525656356736,
+     "miou_pred": 0.22155185444792672,
+     "miou_ref": 0.22975327682342048,
+     "rand_fehler": 0.4444541516254918,
+     "sekunden": 0.012,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.005714679926691624,
+     "miou_pred": 0.0014563563421632747,
+     "miou_ref": 0.009973003511219974,
+     "rand_fehler": 0.29969701019104683,
+     "sekunden": 0.045,
+     "teile": 53468,
+     "teile_verh": 10693.6
+    },
+    "kmeans": {
+     "miou": 0.5826986395797021,
+     "miou_pred": 0.6316735398180295,
+     "miou_ref": 0.5337237393413747,
+     "rand_fehler": 0.2900843962632573,
+     "sekunden": 0.581,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.215,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5826986395797021,
+     "miou_pred": 0.6316735398180295,
+     "miou_ref": 0.5337237393413747,
+     "rand_fehler": 0.2900843962632573,
+     "sekunden": 0.609,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.011,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 63288,
+   "fassung": "mrg",
+   "netz": "sd_009",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.41522263346985155,
+     "miou_pred": 0.4886535745679139,
+     "miou_ref": 0.34179169237178925,
+     "rand_fehler": 0.6582083076282099,
+     "sekunden": 0.01,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.2474089099634239,
+     "miou_pred": 0.2432305721144241,
+     "miou_ref": 0.25158724781242375,
+     "rand_fehler": 0.4479844503219429,
+     "sekunden": 0.01,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.005854639501123563,
+     "miou_pred": 0.0015094107428307389,
+     "miou_ref": 0.010199868259416387,
+     "rand_fehler": 0.3411715276824601,
+     "sekunden": 0.036,
+     "teile": 63288,
+     "teile_verh": 12657.6
+    },
+    "kmeans": {
+     "miou": 0.6416393356613894,
+     "miou_pred": 0.6855202994865018,
+     "miou_ref": 0.5977583718362771,
+     "rand_fehler": 0.2516616303574694,
+     "sekunden": 0.747,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.41522263346985155,
+     "miou_pred": 0.4886535745679139,
+     "miou_ref": 0.34179169237178925,
+     "rand_fehler": 0.6582083076282099,
+     "sekunden": 0.292,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.6416393356613894,
+     "miou_pred": 0.6855202994865018,
+     "miou_ref": 0.5977583718362771,
+     "rand_fehler": 0.2516616303574694,
+     "sekunden": 0.918,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999994,
+     "miou_pred": 0.9999999999999994,
+     "miou_ref": 0.9999999999999994,
+     "rand_fehler": 0.0,
+     "sekunden": 0.01,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 22420,
+   "fassung": "sep",
+   "netz": "sd_010",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.2500975634951596,
+     "miou_pred": 0.2815149729933034,
+     "miou_ref": 0.2186801539970158,
+     "rand_fehler": 0.7813198460029867,
+     "sekunden": 0.005,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.15932452854127235,
+     "miou_pred": 0.15573890107086313,
+     "miou_ref": 0.16291015601168157,
+     "rand_fehler": 0.37470100470363205,
+     "sekunden": 0.004,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.009031493845566608,
+     "miou_pred": 0.004328469674004418,
+     "miou_ref": 0.013734518017128798,
+     "rand_fehler": 0.2178564223606277,
+     "sekunden": 0.011,
+     "teile": 22420,
+     "teile_verh": 4484.0
+    },
+    "kmeans": {
+     "miou": 0.44082921892051496,
+     "miou_pred": 0.5059614282690584,
+     "miou_ref": 0.37569700957197155,
+     "rand_fehler": 0.3537884578343088,
+     "sekunden": 0.475,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 1.0000000000000013,
+     "miou_pred": 1.0000000000000013,
+     "miou_ref": 1.0000000000000013,
+     "rand_fehler": 0.0,
+     "sekunden": 0.04,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.44082921892051496,
+     "miou_pred": 0.5059614282690584,
+     "miou_ref": 0.37569700957197155,
+     "rand_fehler": 0.3537884578343088,
+     "sekunden": 0.503,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000013,
+     "miou_pred": 1.0000000000000013,
+     "miou_ref": 1.0000000000000013,
+     "rand_fehler": 0.0,
+     "sekunden": 0.009,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 28948,
+   "fassung": "mrg",
+   "netz": "sd_010",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.27606171035073745,
+     "miou_pred": 0.3153255919377475,
+     "miou_ref": 0.23679782876372743,
+     "rand_fehler": 0.7632021712362732,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.16281008419807447,
+     "miou_pred": 0.15979719050144722,
+     "miou_ref": 0.16582297789470168,
+     "rand_fehler": 0.37787425750930204,
+     "sekunden": 0.007,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.005457255612060317,
+     "miou_pred": 0.00201199213462691,
+     "miou_ref": 0.008902519089493724,
+     "rand_fehler": 0.23638572655332288,
+     "sekunden": 0.021,
+     "teile": 28948,
+     "teile_verh": 5789.6
+    },
+    "kmeans": {
+     "miou": 0.47389984179639455,
+     "miou_pred": 0.5530919949955612,
+     "miou_ref": 0.394707688597228,
+     "rand_fehler": 0.33860409468077307,
+     "sekunden": 0.681,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.27606171035073745,
+     "miou_pred": 0.3153255919377475,
+     "miou_ref": 0.23679782876372743,
+     "rand_fehler": 0.7632021712362732,
+     "sekunden": 0.264,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.47389984179639455,
+     "miou_pred": 0.5530919949955612,
+     "miou_ref": 0.394707688597228,
+     "rand_fehler": 0.33860409468077307,
+     "sekunden": 0.801,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.005,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 12624,
+   "fassung": "sep",
+   "netz": "sd_011",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3965144293739747,
+     "miou_pred": 0.47410267941924183,
+     "miou_ref": 0.31892617932870754,
+     "rand_fehler": 0.6810738206712924,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.26255334835538213,
+     "miou_pred": 0.2743800358719711,
+     "miou_ref": 0.25072666083879325,
+     "rand_fehler": 0.4610673999851417,
+     "sekunden": 0.003,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.026545234729255008,
+     "miou_pred": 0.014422283710296155,
+     "miou_ref": 0.03866818574821386,
+     "rand_fehler": 0.31288761019043476,
+     "sekunden": 0.007,
+     "teile": 12624,
+     "teile_verh": 3156.0
+    },
+    "kmeans": {
+     "miou": 0.4358799412221094,
+     "miou_pred": 0.4500836799446072,
+     "miou_ref": 0.42167620249961163,
+     "rand_fehler": 0.42725805135201134,
+     "sekunden": 0.16,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 1.0,
+     "miou_pred": 1.0,
+     "miou_ref": 1.0,
+     "rand_fehler": 0.0,
+     "sekunden": 0.028,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.4358799412221094,
+     "miou_pred": 0.4500836799446072,
+     "miou_ref": 0.42167620249961163,
+     "rand_fehler": 0.42725805135201134,
+     "sekunden": 0.128,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 1.0,
+     "miou_pred": 1.0,
+     "miou_ref": 1.0,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 15334,
+   "fassung": "mrg",
+   "netz": "sd_011",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4071364163106963,
+     "miou_pred": 0.4864668264782661,
+     "miou_ref": 0.3278060061431265,
+     "rand_fehler": 0.6721939938568727,
+     "sekunden": 0.003,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.2871119222800552,
+     "miou_pred": 0.2963084909953417,
+     "miou_ref": 0.2779153535647688,
+     "rand_fehler": 0.4329621328266469,
+     "sekunden": 0.003,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.024211470674856232,
+     "miou_pred": 0.010155378114422381,
+     "miou_ref": 0.038267563235290084,
+     "rand_fehler": 0.32334292358961825,
+     "sekunden": 0.005,
+     "teile": 15334,
+     "teile_verh": 3833.5
+    },
+    "kmeans": {
+     "miou": 0.45100412575175014,
+     "miou_pred": 0.4701271984412361,
+     "miou_ref": 0.43188105306226415,
+     "rand_fehler": 0.4135512011979301,
+     "sekunden": 0.144,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 0.4071364163106963,
+     "miou_pred": 0.4864668264782661,
+     "miou_ref": 0.3278060061431265,
+     "rand_fehler": 0.6721939938568727,
+     "sekunden": 0.028,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "meshcut": {
+     "miou": 0.45100412575175014,
+     "miou_pred": 0.4701271984412361,
+     "miou_ref": 0.43188105306226415,
+     "rand_fehler": 0.4135512011979301,
+     "sekunden": 0.162,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 0.9999999999999996,
+     "miou_pred": 0.9999999999999996,
+     "miou_ref": 0.9999999999999996,
+     "rand_fehler": 0.0,
+     "sekunden": 0.004,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 3536,
+   "fassung": "sep",
+   "netz": "sd_012",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.6047801462279114,
+     "miou_pred": 0.6589989562675086,
+     "miou_ref": 0.5505613361883142,
+     "rand_fehler": 0.4494386638116839,
+     "sekunden": 0.0,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.4030530757076414,
+     "miou_pred": 0.40698170373018616,
+     "miou_ref": 0.39912444768509653,
+     "rand_fehler": 0.49955781033242347,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.007288456387680587,
+     "miou_pred": 0.0035143871102937107,
+     "miou_ref": 0.011062525665067463,
+     "rand_fehler": 0.5488745775669264,
+     "sekunden": 0.001,
+     "teile": 3536,
+     "teile_verh": 1768.0
+    },
+    "kmeans": {
+     "miou": 0.7150272840506244,
+     "miou_pred": 0.7411328968278799,
+     "miou_ref": 0.688921671273369,
+     "rand_fehler": 0.2869859430636828,
+     "sekunden": 0.021,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.9999999999999987,
+     "miou_pred": 0.9999999999999987,
+     "miou_ref": 0.9999999999999987,
+     "rand_fehler": 0.0,
+     "sekunden": 0.005,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.7150272840506244,
+     "miou_pred": 0.7411328968278799,
+     "miou_ref": 0.688921671273369,
+     "rand_fehler": 0.2869859430636828,
+     "sekunden": 0.019,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 0.9999999999999987,
+     "miou_pred": 0.9999999999999987,
+     "miou_ref": 0.9999999999999987,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 4068,
+   "fassung": "mrg",
+   "netz": "sd_012",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.6147993726419477,
+     "miou_pred": 0.6710693204710452,
+     "miou_ref": 0.5585294248128503,
+     "rand_fehler": 0.44147057518714994,
+     "sekunden": 0.002,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.39208879077788444,
+     "miou_pred": 0.4038083346536536,
+     "miou_ref": 0.38036924690211527,
+     "rand_fehler": 0.4998943086425322,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.007597813407877113,
+     "miou_pred": 0.003396522150862115,
+     "miou_ref": 0.011799104664892111,
+     "rand_fehler": 0.5568989114278647,
+     "sekunden": 0.001,
+     "teile": 4068,
+     "teile_verh": 2034.0
+    },
+    "kmeans": {
+     "miou": 0.7486638139197177,
+     "miou_pred": 0.7690043179928588,
+     "miou_ref": 0.7283233098465767,
+     "rand_fehler": 0.25422739905479325,
+     "sekunden": 0.036,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.6147993726419477,
+     "miou_pred": 0.6710693204710452,
+     "miou_ref": 0.5585294248128503,
+     "rand_fehler": 0.44147057518714994,
+     "sekunden": 0.009,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "meshcut": {
+     "miou": 0.7486638139197177,
+     "miou_pred": 0.7690043179928588,
+     "miou_ref": 0.7283233098465767,
+     "rand_fehler": 0.25422739905479325,
+     "sekunden": 0.031,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.001,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 4658,
+   "fassung": "sep",
+   "netz": "sd_013",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5912520846104679,
+     "miou_pred": 0.6666803679995198,
+     "miou_ref": 0.5158238012214159,
+     "rand_fehler": 0.4841761987785843,
+     "sekunden": 0.001,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.27836745564354937,
+     "miou_pred": 0.2900116369846259,
+     "miou_ref": 0.2667232743024728,
+     "rand_fehler": 0.505366559008042,
+     "sekunden": 0.002,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.03442428160568985,
+     "miou_pred": 0.018795220682809113,
+     "miou_ref": 0.0500533425285706,
+     "rand_fehler": 0.5042808857358195,
+     "sekunden": 0.006,
+     "teile": 4658,
+     "teile_verh": 1552.6666666666667
+    },
+    "kmeans": {
+     "miou": 0.5838547998379938,
+     "miou_pred": 0.574328879803793,
+     "miou_ref": 0.5933807198721947,
+     "rand_fehler": 0.36650661481412916,
+     "sekunden": 0.035,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.027,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5838547998379938,
+     "miou_pred": 0.574328879803793,
+     "miou_ref": 0.5933807198721947,
+     "rand_fehler": 0.36650661481412916,
+     "sekunden": 0.039,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.001,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 5636,
+   "fassung": "mrg",
+   "netz": "sd_013",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 3,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.5983652388191563,
+     "miou_pred": 0.6746963172430942,
+     "miou_ref": 0.5220341603952184,
+     "rand_fehler": 0.47796583960478334,
+     "sekunden": 0.008,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "boese_vertauscht": {
+     "miou": 0.2889913187953037,
+     "miou_pred": 0.29327443167034456,
+     "miou_ref": 0.2847082059202629,
+     "rand_fehler": 0.507063169553669,
+     "sekunden": 0.001,
+     "teile": 3,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.03405580385591286,
+     "miou_pred": 0.017045128310348243,
+     "miou_ref": 0.05106647940147747,
+     "rand_fehler": 0.5113057843897385,
+     "sekunden": 0.002,
+     "teile": 5636,
+     "teile_verh": 1878.6666666666667
+    },
+    "kmeans": {
+     "miou": 0.5851810606604325,
+     "miou_pred": 0.5738932951070903,
+     "miou_ref": 0.5964688262137747,
+     "rand_fehler": 0.36421767744765965,
+     "sekunden": 0.057,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "komponenten": {
+     "miou": 0.5983652388191563,
+     "miou_pred": 0.6746963172430942,
+     "miou_ref": 0.5220341603952184,
+     "rand_fehler": 0.47796583960478334,
+     "sekunden": 0.015,
+     "teile": 1,
+     "teile_verh": 0.3333333333333333
+    },
+    "meshcut": {
+     "miou": 0.5851810606604325,
+     "miou_pred": 0.5738932951070903,
+     "miou_ref": 0.5964688262137747,
+     "rand_fehler": 0.36421767744765965,
+     "sekunden": 0.046,
+     "teile": 2,
+     "teile_verh": 0.6666666666666666
+    },
+    "referenz": {
+     "miou": 1.000000000000001,
+     "miou_pred": 1.000000000000001,
+     "miou_ref": 1.000000000000001,
+     "rand_fehler": 0.0,
+     "sekunden": 0.001,
+     "teile": 3,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 18192,
+   "fassung": "sep",
+   "netz": "sd_014",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3198641349243311,
+     "miou_pred": 0.36222487363629374,
+     "miou_ref": 0.2775033962123684,
+     "rand_fehler": 0.7224966037876294,
+     "sekunden": 0.004,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.18521757683287354,
+     "miou_pred": 0.18231228815474768,
+     "miou_ref": 0.18812286551099944,
+     "rand_fehler": 0.4085821066504726,
+     "sekunden": 0.005,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.006951131007576699,
+     "miou_pred": 0.004036896093898674,
+     "miou_ref": 0.009865365921254724,
+     "rand_fehler": 0.2764130498271385,
+     "sekunden": 0.007,
+     "teile": 18192,
+     "teile_verh": 3638.4
+    },
+    "kmeans": {
+     "miou": 0.5662689400159544,
+     "miou_pred": 0.6042143653226544,
+     "miou_ref": 0.5283235147092543,
+     "rand_fehler": 0.3507923940976351,
+     "sekunden": 0.131,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.9999999999999988,
+     "miou_pred": 0.9999999999999988,
+     "miou_ref": 0.9999999999999988,
+     "rand_fehler": -9.842407321260465e-17,
+     "sekunden": 0.039,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5662689400159544,
+     "miou_pred": 0.6042143653226544,
+     "miou_ref": 0.5283235147092543,
+     "rand_fehler": 0.3507923940976351,
+     "sekunden": 0.133,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999988,
+     "miou_pred": 0.9999999999999988,
+     "miou_ref": 0.9999999999999988,
+     "rand_fehler": -9.842407321260465e-17,
+     "sekunden": 0.004,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 18280,
+   "fassung": "mrg",
+   "netz": "sd_014",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.33070047171087624,
+     "miou_pred": 0.3774741730413323,
+     "miou_ref": 0.28392677038042025,
+     "rand_fehler": 0.71607322961958,
+     "sekunden": 0.005,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.19528412259322103,
+     "miou_pred": 0.1953242848519679,
+     "miou_ref": 0.1952439603344742,
+     "rand_fehler": 0.39578205586632553,
+     "sekunden": 0.004,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.006610302590948011,
+     "miou_pred": 0.003214135819473675,
+     "miou_ref": 0.010006469362422348,
+     "rand_fehler": 0.28301325327041205,
+     "sekunden": 0.026,
+     "teile": 18280,
+     "teile_verh": 3656.0
+    },
+    "kmeans": {
+     "miou": 0.5816168275535311,
+     "miou_pred": 0.6186453429058757,
+     "miou_ref": 0.5445883122011864,
+     "rand_fehler": 0.33152664404945975,
+     "sekunden": 0.135,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.33070047171087624,
+     "miou_pred": 0.3774741730413323,
+     "miou_ref": 0.28392677038042025,
+     "rand_fehler": 0.71607322961958,
+     "sekunden": 0.035,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.5816168275535311,
+     "miou_pred": 0.6186453429058757,
+     "miou_ref": 0.5445883122011864,
+     "rand_fehler": 0.33152664404945975,
+     "sekunden": 0.156,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 41668,
+   "fassung": "sep",
+   "netz": "sd_015",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4454472534954612,
+     "miou_pred": 0.4979377155800515,
+     "miou_ref": 0.3929567914108709,
+     "rand_fehler": 0.6070432085891332,
+     "sekunden": 0.008,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.3241074598844162,
+     "miou_pred": 0.32037326760621987,
+     "miou_ref": 0.3278416521626125,
+     "rand_fehler": 0.5047929719748584,
+     "sekunden": 0.008,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.017125695230045986,
+     "miou_pred": 0.009533453195516791,
+     "miou_ref": 0.02471793726457518,
+     "rand_fehler": 0.38955392726149757,
+     "sekunden": 0.022,
+     "teile": 41668,
+     "teile_verh": 10417.0
+    },
+    "kmeans": {
+     "miou": 0.776290904298599,
+     "miou_pred": 0.8230959917074797,
+     "miou_ref": 0.7294858168897184,
+     "rand_fehler": 0.1606850405931735,
+     "sekunden": 0.56,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 1.0000000000000024,
+     "miou_pred": 1.0000000000000024,
+     "miou_ref": 1.0000000000000024,
+     "rand_fehler": 0.0,
+     "sekunden": 0.077,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.776290904298599,
+     "miou_pred": 0.8230959917074797,
+     "miou_ref": 0.7294858168897184,
+     "rand_fehler": 0.1606850405931735,
+     "sekunden": 0.584,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 1.0000000000000024,
+     "miou_pred": 1.0000000000000024,
+     "miou_ref": 1.0000000000000024,
+     "rand_fehler": 0.0,
+     "sekunden": 0.007,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 41474,
+   "fassung": "mrg",
+   "netz": "sd_015",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4475434949300143,
+     "miou_pred": 0.49727780288500867,
+     "miou_ref": 0.3978091869750199,
+     "rand_fehler": 0.6021908130249852,
+     "sekunden": 0.005,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.31983591121480964,
+     "miou_pred": 0.3174295216937464,
+     "miou_ref": 0.3222423007358729,
+     "rand_fehler": 0.5009252303445668,
+     "sekunden": 0.008,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.01764411992764444,
+     "miou_pred": 0.009752940042409534,
+     "miou_ref": 0.025535299812879348,
+     "rand_fehler": 0.39421330617108225,
+     "sekunden": 0.018,
+     "teile": 41474,
+     "teile_verh": 10368.5
+    },
+    "kmeans": {
+     "miou": 0.8089711519649063,
+     "miou_pred": 0.8551754695533651,
+     "miou_ref": 0.7627668343764475,
+     "rand_fehler": 0.1327179234184119,
+     "sekunden": 0.343,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 0.4475434949300143,
+     "miou_pred": 0.49727780288500867,
+     "miou_ref": 0.3978091869750199,
+     "rand_fehler": 0.6021908130249852,
+     "sekunden": 0.164,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "meshcut": {
+     "miou": 0.8089711519649063,
+     "miou_pred": 0.8551754695533651,
+     "miou_ref": 0.7627668343764475,
+     "rand_fehler": 0.1327179234184119,
+     "sekunden": 0.344,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 1.0000000000000033,
+     "miou_pred": 1.0000000000000033,
+     "miou_ref": 1.0000000000000033,
+     "rand_fehler": 1.295876096145855e-16,
+     "sekunden": 0.006,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 37912,
+   "fassung": "sep",
+   "netz": "sd_016",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3146478832819062,
+     "miou_pred": 0.36128211232860385,
+     "miou_ref": 0.2680136542352085,
+     "rand_fehler": 0.731986345764794,
+     "sekunden": 0.005,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.2521953400365561,
+     "miou_pred": 0.26242357447541126,
+     "miou_ref": 0.24196710559770096,
+     "rand_fehler": 0.5259822677668975,
+     "sekunden": 0.012,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.004104618076076117,
+     "miou_pred": 0.002322504275995274,
+     "miou_ref": 0.00588673187615696,
+     "rand_fehler": 0.2672578097081389,
+     "sekunden": 0.015,
+     "teile": 37912,
+     "teile_verh": 9478.0
+    },
+    "kmeans": {
+     "miou": 0.5018021071822233,
+     "miou_pred": 0.5485260119988641,
+     "miou_ref": 0.45507820236558244,
+     "rand_fehler": 0.3792631691257605,
+     "sekunden": 0.282,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 1.0000000000000016,
+     "miou_pred": 1.0000000000000016,
+     "miou_ref": 1.0000000000000016,
+     "rand_fehler": 0.0,
+     "sekunden": 0.072,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5018021071822233,
+     "miou_pred": 0.5485260119988641,
+     "miou_ref": 0.45507820236558244,
+     "rand_fehler": 0.3792631691257605,
+     "sekunden": 0.251,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 1.0000000000000016,
+     "miou_pred": 1.0000000000000016,
+     "miou_ref": 1.0000000000000016,
+     "rand_fehler": 0.0,
+     "sekunden": 0.004,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 40420,
+   "fassung": "mrg",
+   "netz": "sd_016",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 4,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.3253726412230681,
+     "miou_pred": 0.3760517906668972,
+     "miou_ref": 0.274693491779239,
+     "rand_fehler": 0.7253065082207604,
+     "sekunden": 0.009,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "boese_vertauscht": {
+     "miou": 0.24041773783353246,
+     "miou_pred": 0.24563756170302953,
+     "miou_ref": 0.2351979139640354,
+     "rand_fehler": 0.48921187241516745,
+     "sekunden": 0.011,
+     "teile": 4,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.004078204647696981,
+     "miou_pred": 0.001891174275069374,
+     "miou_ref": 0.0062652350203245884,
+     "rand_fehler": 0.2740662995055988,
+     "sekunden": 0.029,
+     "teile": 40420,
+     "teile_verh": 10105.0
+    },
+    "kmeans": {
+     "miou": 0.5075392627616593,
+     "miou_pred": 0.5565166016131357,
+     "miou_ref": 0.458561923910183,
+     "rand_fehler": 0.36590540998503435,
+     "sekunden": 0.457,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "komponenten": {
+     "miou": 0.3253726412230681,
+     "miou_pred": 0.3760517906668972,
+     "miou_ref": 0.274693491779239,
+     "rand_fehler": 0.7253065082207604,
+     "sekunden": 0.14,
+     "teile": 1,
+     "teile_verh": 0.25
+    },
+    "meshcut": {
+     "miou": 0.5075392627616593,
+     "miou_pred": 0.5565166016131357,
+     "miou_ref": 0.458561923910183,
+     "rand_fehler": 0.36590540998503435,
+     "sekunden": 0.444,
+     "teile": 2,
+     "teile_verh": 0.5
+    },
+    "referenz": {
+     "miou": 0.9999999999999996,
+     "miou_pred": 0.9999999999999996,
+     "miou_ref": 0.9999999999999996,
+     "rand_fehler": 7.925489756253903e-17,
+     "sekunden": 0.01,
+     "teile": 4,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 41518,
+   "fassung": "sep",
+   "netz": "sd_017",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.41957549687953977,
+     "miou_pred": 0.5135506355302847,
+     "miou_ref": 0.3256003582287949,
+     "rand_fehler": 0.6743996417712053,
+     "sekunden": 0.006,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.29072745126787936,
+     "miou_pred": 0.3155258387607861,
+     "miou_ref": 0.26592906377497266,
+     "rand_fehler": 0.508335634287875,
+     "sekunden": 0.011,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.005069957688834647,
+     "miou_pred": 0.0029885485919687754,
+     "miou_ref": 0.007151366785700519,
+     "rand_fehler": 0.3242918767780506,
+     "sekunden": 0.027,
+     "teile": 41518,
+     "teile_verh": 8303.6
+    },
+    "kmeans": {
+     "miou": 0.5343047569163112,
+     "miou_pred": 0.5819321178910206,
+     "miou_ref": 0.4866773959416017,
+     "rand_fehler": 0.3110943534350234,
+     "sekunden": 0.57,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.152,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5343047569163112,
+     "miou_pred": 0.5819321178910206,
+     "miou_ref": 0.4866773959416017,
+     "rand_fehler": 0.3110943534350234,
+     "sekunden": 0.571,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 1.0000000000000002,
+     "miou_pred": 1.0000000000000002,
+     "miou_ref": 1.0000000000000002,
+     "rand_fehler": 0.0,
+     "sekunden": 0.011,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 40980,
+   "fassung": "mrg",
+   "netz": "sd_017",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 5,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.4316351675492041,
+     "miou_pred": 0.526905175832957,
+     "miou_ref": 0.3363651592654512,
+     "rand_fehler": 0.6636348407345476,
+     "sekunden": 0.006,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "boese_vertauscht": {
+     "miou": 0.29484584061019303,
+     "miou_pred": 0.3166953548034113,
+     "miou_ref": 0.2729963264169748,
+     "rand_fehler": 0.5104478103618648,
+     "sekunden": 0.009,
+     "teile": 5,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0050627531235638845,
+     "miou_pred": 0.002463951600705775,
+     "miou_ref": 0.007661554646421994,
+     "rand_fehler": 0.33531887732803933,
+     "sekunden": 0.023,
+     "teile": 40980,
+     "teile_verh": 8196.0
+    },
+    "kmeans": {
+     "miou": 0.47076810082137155,
+     "miou_pred": 0.4739253539294344,
+     "miou_ref": 0.4676108477133087,
+     "rand_fehler": 0.3741100636981966,
+     "sekunden": 0.585,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "komponenten": {
+     "miou": 0.4316351675492041,
+     "miou_pred": 0.526905175832957,
+     "miou_ref": 0.3363651592654512,
+     "rand_fehler": 0.6636348407345476,
+     "sekunden": 0.197,
+     "teile": 1,
+     "teile_verh": 0.2
+    },
+    "meshcut": {
+     "miou": 0.47076810082137155,
+     "miou_pred": 0.4739253539294344,
+     "miou_ref": 0.4676108477133087,
+     "rand_fehler": 0.3741100636981966,
+     "sekunden": 0.651,
+     "teile": 2,
+     "teile_verh": 0.4
+    },
+    "referenz": {
+     "miou": 0.9999999999999993,
+     "miou_pred": 0.9999999999999993,
+     "miou_ref": 0.9999999999999993,
+     "rand_fehler": 0.0,
+     "sekunden": 0.01,
+     "teile": 5,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 38560,
+   "fassung": "sep",
+   "netz": "sd_018",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.6905421020519509,
+     "miou_pred": 0.7530329035480191,
+     "miou_ref": 0.6280513005558825,
+     "rand_fehler": 0.37194869944411396,
+     "sekunden": 0.007,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.5127799069656829,
+     "miou_pred": 0.5131046958259932,
+     "miou_ref": 0.5124551181053726,
+     "rand_fehler": 0.4671540939268512,
+     "sekunden": 0.008,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0016228900719179702,
+     "miou_pred": 0.00037351338643017493,
+     "miou_ref": 0.0028722667574057653,
+     "rand_fehler": 0.627847787715927,
+     "sekunden": 0.011,
+     "teile": 38560,
+     "teile_verh": 19280.0
+    },
+    "kmeans": {
+     "miou": 0.9596026774635833,
+     "miou_pred": 0.9599812318358536,
+     "miou_ref": 0.959224123091313,
+     "rand_fehler": 0.04067535081512334,
+     "sekunden": 0.287,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.9999999999999974,
+     "miou_pred": 0.9999999999999974,
+     "miou_ref": 0.9999999999999974,
+     "rand_fehler": 0.0,
+     "sekunden": 0.113,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.9596026774635833,
+     "miou_pred": 0.9599812318358536,
+     "miou_ref": 0.959224123091313,
+     "rand_fehler": 0.04067535081512334,
+     "sekunden": 0.284,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 0.9999999999999974,
+     "miou_pred": 0.9999999999999974,
+     "miou_ref": 0.9999999999999974,
+     "rand_fehler": 0.0,
+     "sekunden": 0.01,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 39018,
+   "fassung": "mrg",
+   "netz": "sd_018",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.691071360164581,
+     "miou_pred": 0.7535586958484392,
+     "miou_ref": 0.6285840244807228,
+     "rand_fehler": 0.37141597551927485,
+     "sekunden": 0.006,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.496402919840261,
+     "miou_pred": 0.49540080135976694,
+     "miou_ref": 0.4974050383207551,
+     "rand_fehler": 0.4761389387670884,
+     "sekunden": 0.006,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0016387075335593756,
+     "miou_pred": 0.00037600461536329584,
+     "miou_ref": 0.002901410451755455,
+     "rand_fehler": 0.6283801487978568,
+     "sekunden": 0.026,
+     "teile": 39018,
+     "teile_verh": 19509.0
+    },
+    "kmeans": {
+     "miou": 0.9679257526504459,
+     "miou_pred": 0.968200486492728,
+     "miou_ref": 0.9676510188081636,
+     "rand_fehler": 0.032252548224841714,
+     "sekunden": 0.303,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.691071360164581,
+     "miou_pred": 0.7535586958484392,
+     "miou_ref": 0.6285840244807228,
+     "rand_fehler": 0.37141597551927485,
+     "sekunden": 0.122,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "meshcut": {
+     "miou": 0.9679257526504459,
+     "miou_pred": 0.968200486492728,
+     "miou_ref": 0.9676510188081636,
+     "rand_fehler": 0.032252548224841714,
+     "sekunden": 0.287,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 0.9999999999999982,
+     "miou_pred": 0.9999999999999982,
+     "miou_ref": 0.9999999999999982,
+     "rand_fehler": 0.0,
+     "sekunden": 0.005,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 9416,
+   "fassung": "sep",
+   "netz": "sd_019",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.64663771245157,
+     "miou_pred": 0.707315768863889,
+     "miou_ref": 0.5859596560392509,
+     "rand_fehler": 0.4140403439607498,
+     "sekunden": 0.001,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.5616472714048155,
+     "miou_pred": 0.5833610010487625,
+     "miou_ref": 0.5399335417608686,
+     "rand_fehler": 0.4480617680896851,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0013644383251636845,
+     "miou_pred": 0.0010015152654090302,
+     "miou_ref": 0.0017273613849183391,
+     "rand_fehler": 0.5852746702439723,
+     "sekunden": 0.002,
+     "teile": 9416,
+     "teile_verh": 4708.0
+    },
+    "kmeans": {
+     "miou": 0.5946606846316256,
+     "miou_pred": 0.5812649813007721,
+     "miou_ref": 0.6080563879624791,
+     "rand_fehler": 0.3804609007482594,
+     "sekunden": 0.064,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.015,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "meshcut": {
+     "miou": 0.5946606846316256,
+     "miou_pred": 0.5812649813007721,
+     "miou_ref": 0.6080563879624791,
+     "rand_fehler": 0.3804609007482594,
+     "sekunden": 0.053,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 1.0000000000000004,
+     "miou_pred": 1.0000000000000004,
+     "miou_ref": 1.0000000000000004,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  },
+  {
+   "dreiecke": 14354,
+   "fassung": "mrg",
+   "netz": "sd_019",
+   "rundlauf_bitgleich": true,
+   "teile_ref": 2,
+   "werte": {
+    "alles_ein_teil": {
+     "miou": 0.6722188287688038,
+     "miou_pred": 0.7344778929619016,
+     "miou_ref": 0.609959764575706,
+     "rand_fehler": 0.39004023542429395,
+     "sekunden": 0.002,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "boese_vertauscht": {
+     "miou": 0.46965208826058424,
+     "miou_pred": 0.46900521198655853,
+     "miou_ref": 0.47029896453460995,
+     "rand_fehler": 0.4832768522743977,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "jedes_dreieck": {
+     "miou": 0.0014382840141276745,
+     "miou_pred": 0.0010234459878782388,
+     "miou_ref": 0.00185312204037711,
+     "rand_fehler": 0.6092344293474963,
+     "sekunden": 0.002,
+     "teile": 14354,
+     "teile_verh": 7177.0
+    },
+    "kmeans": {
+     "miou": 0.6365824652691867,
+     "miou_pred": 0.6194607507726837,
+     "miou_ref": 0.6537041797656898,
+     "rand_fehler": 0.3483262820082396,
+     "sekunden": 0.091,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "komponenten": {
+     "miou": 0.6722188287688038,
+     "miou_pred": 0.7344778929619016,
+     "miou_ref": 0.609959764575706,
+     "rand_fehler": 0.39004023542429395,
+     "sekunden": 0.28,
+     "teile": 1,
+     "teile_verh": 0.5
+    },
+    "meshcut": {
+     "miou": 0.6365824652691867,
+     "miou_pred": 0.6194607507726837,
+     "miou_ref": 0.6537041797656898,
+     "rand_fehler": 0.3483262820082396,
+     "sekunden": 0.087,
+     "teile": 2,
+     "teile_verh": 1.0
+    },
+    "referenz": {
+     "miou": 0.9999999999999999,
+     "miou_pred": 0.9999999999999999,
+     "miou_ref": 0.9999999999999999,
+     "rand_fehler": 0.0,
+     "sekunden": 0.002,
+     "teile": 2,
+     "teile_verh": 1.0
+    }
+   }
+  }
+ ],
+ "methods": [
+  "alles_ein_teil",
+  "jedes_dreieck",
+  "komponenten",
+  "referenz",
+  "boese_vertauscht",
+  "kmeans",
+  "meshcut"
+ ],
+ "set": "dev"
+}

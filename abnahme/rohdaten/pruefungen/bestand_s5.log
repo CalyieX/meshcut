@@ -1,0 +1,25 @@
+103 Ausgaben erfasst mit C:\Users\borro\meshcut-ki-niveau\kkmeshcut.py
+Urteil geaendert (Geometrie gleich): 21
+  remove:beetle_0.03.obj: unsicher -> nicht ok (1 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:beetle_0.06.obj: unsicher -> nicht ok (1 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:cheburashka_0.03.obj: unsicher -> unsicher (die Fuellung faltet sich am Lochrand um 178 Grad: dort liegt vermutlich eine Kante, die di)
+  remove:cheburashka_0.06.obj: unsicher -> nicht ok (die Fuellung schneidet sich selbst oder die Flaeche daneben (3 Dreieckspaare); 12 Dreiecke)
+  remove:cow_0.01.obj: unsicher -> nicht ok (die Fuellung schneidet sich selbst oder die Flaeche daneben (1 Dreieckspaare); 3 Dreiecke )
+  remove:cow_0.03.obj: unsicher -> nicht ok (4 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:cow_0.06.obj: unsicher -> nicht ok (6 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:fandisk_0.01.obj: ok -> nicht ok (1 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:fandisk_0.03.obj: unsicher -> nicht ok (1 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:fandisk_0.06.obj: unsicher -> nicht ok (2 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:homer_0.01.obj: unsicher -> nicht ok (1 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:homer_0.06.obj: nicht ok -> nicht ok (die Fuellung schneidet sich selbst oder die Flaeche daneben (18 Dreieckspaare); 17 Dreieck)
+  remove:rocker-arm_0.01.obj: unsicher -> nicht ok (6 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:rocker-arm_0.03.obj: unsicher -> nicht ok (4 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:rocker-arm_0.06.obj: unsicher -> nicht ok (die Fuellung schneidet sich selbst oder die Flaeche daneben (3 Dreieckspaare); 18 Dreiecke)
+  remove:spot_0.06.obj: unsicher -> nicht ok (2 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:suzanne_0.01.obj: unsicher -> unsicher (die Oberflaeche knickt an der Fuellung sichtbar ab (im Mittel 27 Grad); die Flaeche um das)
+  remove:suzanne_0.03.obj: unsicher -> unsicher (die Fuellung faltet sich am Lochrand um 91 Grad: dort liegt vermutlich eine Kante, die die)
+  remove:suzanne_0.06.obj: unsicher -> nicht ok (2 Dreiecke der Fuellung liegen falsch herum (gegen ihre Nachbarn); die Fuellung faltet sic)
+  remove:teapot_0.03.obj: unsicher -> nicht ok (die Fuellung schneidet sich selbst oder die Flaeche daneben (17 Dreieckspaare); 5 Dreiecke)
+  remove:teapot_0.06.obj: ok -> unsicher (die Fuellung faltet sich am Lochrand um 95 Grad: dort liegt vermutlich eine Kante, die die)
+Dateien abweichend: 0
+bestand exit 0

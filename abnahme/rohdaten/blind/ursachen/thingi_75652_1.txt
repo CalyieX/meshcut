@@ -1,0 +1,6 @@
+ok None
+Loch: Rand 90, Dreiecke 534, neue Punkte 223, Befund Werkzeug (0, 0), >90 zur Wahrheit 1
+  Dreieck 486: zur Wahrheit 91.0 Grad, Randpunkte 1, Winkel zu Nachbarn [0.0, 0.0, 0.0], Flaeche 0.0195, naechstes Wahrheitsdreieck-Abstand 0.128
+  Winkel zur Wahrheit: Median 16.7, 90% 36.9, max 91.0
+  Randkanten-Winkel Fuellung/Rest (groesste): [(20.4, 526), (16.2, 524), (15.5, 2), (15.1, 533), (13.7, 431), (12.4, 531)] von 90
+  Dreieck 486: naechstes gegenlaeufig 0.1279, naechstes gleichlaeufig 0.176 (Winkel 84.4), Diagonale 54.34

@@ -1,0 +1,12 @@
+ki3 fueller: Vertrag aus                 GETOETET     FAILED tests/test_filler.py::test_broken_filler_output_is_rejected_with_the_reason[edge_missing-Randkante] | erial und UV der Umgebung uebernommen... 27 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt\n')
+ki3 fueller: Schnitte nicht gezaehlt     GETOETET     FAILED tests/test_filler.py::test_filler_that_pokes_through_the_model_is_not_ok | che knickt an der Fuellung sichtbar ab...el 33 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt'
+ki3 fueller: umgeklappt nicht gezaehlt   GETOETET     FAILED tests/test_filler.py::test_filler_with_triangles_folded_back_is_not_ok | die Oberflaeche knickt an der Fuellung...el 77 Grad); das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt'
+ki3 fueller: Randkante egal              GETOETET     FAILED tests/test_filler.py::test_contract_unit - AssertionError: assert False | C:\Users\borro\AppData\Local\Temp\mut_n2lm1vi4\tests\test_filler.py:172: AssertionError: assert False
+ki3 fueller: Befehl immer builtin        GETOETET     FAILED tests/test_filler.py::test_broken_filler_output_is_rejected_with_the_reason[edge_missing-Randkante] | erial und UV der Umgebung uebernommen...unsicher - das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt\n')
+ki3 pmp: Randlaenge egal                 GETOETET     FAILED tests/test_filler_pmp.py::test_long_rim_falls_back_to_builtin_with_a_note | terial und UV der Umgebung uebernommen...unsicher - das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt\n'
+ki3 pmp: entarteter Rand egal            GETOETET     FAILED tests/test_filler_pmp.py::test_degenerate_rim_triangle_is_not_faired_and_unsure | 'unsicher', 'nicht ok') and 'entartete Dreiecke' in 'das Loch ist gross (4 % der Oberflaeche) und die Umgebung gewoelbt: die Mitte der Fuellung ist geschaetzt')
+ki3 pmp: Umklappen nach Glaetten egal    UEBERLEBT    
+ki3 pmp: Grenzwinkel 0                   GETOETET     FAILED tests/test_filler_pmp.py::test_degenerate_ring_finds_a_sliver - assert... | C:\Users\borro\AppData\Local\Temp\mut_r7fmf30d\tests\test_filler_pmp.py:207: assert (False)
+
+9 Mutanten, 8 getoetet, 1 ueberlebt/ungueltig
+  -> ki3 pmp: Umklappen nach Glaetten egal

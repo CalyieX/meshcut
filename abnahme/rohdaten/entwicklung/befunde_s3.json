@@ -1,0 +1,299 @@
+[
+ {
+  "modell": "alligator",
+  "anteil": 0.01,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "alligator",
+  "anteil": 0.03,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "alligator",
+  "anteil": 0.06,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "beetle",
+  "anteil": 0.01,
+  "verdict": "unsicher",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "beetle",
+  "anteil": 0.03,
+  "verdict": "nicht ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 1,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "beetle",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 1,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "cheburashka",
+  "anteil": 0.01,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "cheburashka",
+  "anteil": 0.03,
+  "verdict": "unsicher",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 30
+ },
+ {
+  "modell": "cheburashka",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 12,
+  "schnitte_werkzeug": 3,
+  "umgeklappt_wahrheit": 36
+ },
+ {
+  "modell": "cow",
+  "anteil": 0.01,
+  "verdict": "nicht ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 3,
+  "schnitte_werkzeug": 1,
+  "umgeklappt_wahrheit": 2
+ },
+ {
+  "modell": "cow",
+  "anteil": 0.03,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 4,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 10
+ },
+ {
+  "modell": "cow",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 6,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 26
+ },
+ {
+  "modell": "fandisk",
+  "anteil": 0.01,
+  "verdict": "nicht ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 1,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 1
+ },
+ {
+  "modell": "fandisk",
+  "anteil": 0.03,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 1,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 4
+ },
+ {
+  "modell": "fandisk",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 2,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 34
+ },
+ {
+  "modell": "homer",
+  "anteil": 0.01,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 1,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 12
+ },
+ {
+  "modell": "homer",
+  "anteil": 0.03,
+  "verdict": "unsicher",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "homer",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 17,
+  "schnitte_werkzeug": 18,
+  "umgeklappt_wahrheit": 200
+ },
+ {
+  "modell": "rocker-arm",
+  "anteil": 0.01,
+  "verdict": "nicht ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 6,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 4
+ },
+ {
+  "modell": "rocker-arm",
+  "anteil": 0.03,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 4,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 5
+ },
+ {
+  "modell": "rocker-arm",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 18,
+  "schnitte_werkzeug": 3,
+  "umgeklappt_wahrheit": 158
+ },
+ {
+  "modell": "spot",
+  "anteil": 0.01,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "spot",
+  "anteil": 0.03,
+  "verdict": "unsicher",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "spot",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 2,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 1
+ },
+ {
+  "modell": "suzanne",
+  "anteil": 0.01,
+  "verdict": "unsicher",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "suzanne",
+  "anteil": 0.03,
+  "verdict": "unsicher",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "suzanne",
+  "anteil": 0.06,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 2,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 1
+ },
+ {
+  "modell": "teapot",
+  "anteil": 0.01,
+  "verdict": "unsicher",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "teapot",
+  "anteil": 0.03,
+  "verdict": "nicht ok",
+  "gut_alt": false,
+  "umgeklappt_werkzeug": 5,
+  "schnitte_werkzeug": 17,
+  "umgeklappt_wahrheit": 12
+ },
+ {
+  "modell": "teapot",
+  "anteil": 0.06,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "woody",
+  "anteil": 0.01,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "woody",
+  "anteil": 0.03,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ },
+ {
+  "modell": "woody",
+  "anteil": 0.06,
+  "verdict": "ok",
+  "gut_alt": true,
+  "umgeklappt_werkzeug": 0,
+  "schnitte_werkzeug": 0,
+  "umgeklappt_wahrheit": 0
+ }
+]

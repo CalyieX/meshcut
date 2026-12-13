@@ -1,0 +1,9 @@
+offene Kanten nicht gezaehlt             GETOETET     FAILED tests/test_core.py::test_open_mesh_cut_through_the_hole_is_refused_and_no_cap_works | C:\Users\borro\AppData\Local\Temp\mut_3ogl48yb\tests\test_core.py:157: AssertionError: Regex pattern did not match.
+wasserdicht-Pruefung vor Schnitt weg     GETOETET     FAILED tests/test_open_cut.py::test_non_manifold_edges_are_still_refused - Fa... | C:\Users\borro\AppData\Local\Temp\mut_a1nyjco0\tests\test_open_cut.py:108: Failed: DID NOT RAISE MeshcutError
+ki2 Schleifenpruefung aus                GETOETET     FAILED tests/test_core.py::test_open_mesh_cut_through_the_hole_is_refused_and_no_cap_works | C:\Users\borro\AppData\Local\Temp\mut_65t7vdlh\tests\test_core.py:157: AssertionError: Regex pattern did not match.
+ki2 alte Loecher als Schnittkanten       UEBERLEBT    
+ki2 verify offene Kanten nicht gezaehlt  GETOETET     FAILED tests/test_open_cut.py::test_verify_notices_an_extra_open_edge_in_a_holed_split | C:\Users\borro\AppData\Local\Temp\mut_i54suf0x\tests\test_open_cut.py:95: assert (not True)
+Hinweis nicht wasserdicht                GETOETET     FAILED tests/test_mutants.py::test_non_watertight_part_gets_a_hint - Assertio... | cht' in '2 Teile + meshcut.json in C:\\Users\\borro\\AppData\\Local\\Temp\\pytest-of-borro\\pytest-218\\test_non_watertight_part_gets_0\\o geschrieben (obj).\n'
+
+6 Mutanten, 5 getoetet, 1 ueberlebt/ungueltig
+  -> ki2 alte Loecher als Schnittkanten

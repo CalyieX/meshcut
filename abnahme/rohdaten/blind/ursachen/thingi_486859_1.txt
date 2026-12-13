@@ -1,0 +1,8 @@
+ok None
+Loch: Rand 62, Dreiecke 252, neue Punkte 96, Befund Werkzeug (0, 0), >90 zur Wahrheit 2
+  Dreieck 188: zur Wahrheit 178.0 Grad, Randpunkte 0, Winkel zu Nachbarn [2.8, 0.5, 1.9], Flaeche 0.000806, naechstes Wahrheitsdreieck-Abstand 0.0302
+  Dreieck 240: zur Wahrheit 177.1 Grad, Randpunkte 0, Winkel zu Nachbarn [3.5, 0.2, 2.4], Flaeche 0.00086, naechstes Wahrheitsdreieck-Abstand 0.033
+  Winkel zur Wahrheit: Median 6.3, 90% 13.2, max 178.0
+  Randkanten-Winkel Fuellung/Rest (groesste): [(13.0, 25), (11.6, 0), (11.5, 21), (11.0, 2), (10.9, 1), (9.3, 24)] von 62
+  Dreieck 188: naechstes gegenlaeufig 0.03016, naechstes gleichlaeufig 0.03238 (Winkel 1.0), Diagonale 3.505
+  Dreieck 240: naechstes gegenlaeufig 0.03297, naechstes gleichlaeufig 0.03454 (Winkel 1.3), Diagonale 3.505
