@@ -1356,6 +1356,8 @@ def read_3mf(data):
             budget.triangles(len(P))
             if M is not None:
                 P = (np.concatenate([P.reshape(-1, 3), np.ones((P.size // 3, 1))], axis=1) @ M)[:, :3].reshape(-1, 3, 3)
+                if np.linalg.det(M[:3, :3]) < 0:                # Spiegelung der gesamten Instanz: Volumenvorzeichen erhalten
+                    P = P[:, [0, 2, 1]]
             out.append(P)
         if comps is not None:
             for c in comps:

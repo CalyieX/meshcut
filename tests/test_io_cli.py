@@ -72,20 +72,42 @@ def test_obj_variants(tmp_path):
         mc.load_mesh(tmp_path / "r.obj")
 
 
-def test_3mf_transform_and_components(tmp_path):
+def cube_3mf(tmp_path, component_transform, items):
     m = shapes.cube(1.0)
     xml = ['<?xml version="1.0"?><model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>',
            '<object id="1"><mesh><vertices>']
     xml += ['<vertex x="%r" y="%r" z="%r"/>' % tuple(float(x) for x in v) for v in m.V]
     xml += ['</vertices><triangles>'] + ['<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(f) for f in m.F]
-    xml += ['</triangles></mesh></object><object id="2"><components><component objectid="1" transform="1 0 0 0 1 0 0 0 1 10 0 0"/></components></object>',
-            '</resources><build><item objectid="2" transform="2 0 0 0 2 0 0 0 2 0 5 0"/></build></model>']
+    xml += ['</triangles></mesh></object><object id="2"><components>',
+            f'<component objectid="1" transform="{component_transform}"/></components></object>',
+            f'</resources><build>{items}</build></model>']
     bio = io.BytesIO()
     with zipfile.ZipFile(bio, "w") as z:
         z.writestr("3D/3dmodel.model", "".join(xml))
-    (tmp_path / "t.3mf").write_bytes(bio.getvalue())
-    t = mc.load_mesh(tmp_path / "t.3mf")
+    path = tmp_path / "t.3mf"
+    path.write_bytes(bio.getvalue())
+    return path
+
+
+def test_3mf_transform_and_components(tmp_path):
+    path = cube_3mf(tmp_path, "1 0 0 0 1 0 0 0 1 10 0 0", '<item objectid="2" transform="2 0 0 0 2 0 0 0 2 0 5 0"/>')
+    t = mc.load_mesh(path)
     assert np.allclose(t.V.min(0), [20, 5, 0]) and np.allclose(t.V.max(0), [22, 7, 2])
+
+
+def test_3mf_reflections_preserve_winding_per_instance(tmp_path):
+    # Dasselbe Netz, gespiegelt am Bauteil, am Build-Item, an beiden und gar nicht.
+    mirror_x = "-1 0 0 0 1 0 0 0 1 4 0 0"
+    mirror_y = "1 0 0 0 -1 0 0 0 1 0 4 0"
+    path = cube_3mf(tmp_path, mirror_x,
+                    f'<item objectid="2"/><item objectid="1" transform="{mirror_y}"/>'
+                    f'<item objectid="2" transform="{mirror_y}"/><item objectid="1"/>')
+    meshes = mc.read_meshes(path)
+    assert np.allclose([m.V.min(0) for m in meshes], [[3, 0, 0], [0, 3, 0], [3, 3, 0], [0, 0, 0]])
+    assert [mc.volume_area(m.V, m.F)[0] for m in meshes] == pytest.approx([1.0] * 4)
+    cut = mc.split_planes(meshes[0], [mc.parse_plane("x=3.5")])
+    assert [mc.volume_area(p.V, p.F)[0] for p in cut.parts] == pytest.approx([0.5, 0.5])
+    assert all(mc.mesh_stats(p.V, p.F)["watertight"] for p in cut.parts)
 
 
 def test_glb_node_transform(tmp_path):
